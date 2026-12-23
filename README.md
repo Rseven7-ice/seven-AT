@@ -27,9 +27,9 @@ node lan-server.mjs
 
 默认监听 `172.16.30.30:43870`（以 `lan-server.mjs` 配置为准）。
 
-## GitHub Pages（可选）
+## 在线访问
 
-在仓库 `Settings → Pages` 中把 Source 设为 `Deploy from a branch`，分支选 `main`，目录选 `/ (root)`。部署后主看板地址通常为：
+GitHub Pages 已开启（`main` 分支根目录）：
 
 https://rseven7-ice.github.io/seven-AT/
 
