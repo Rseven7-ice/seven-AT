@@ -187,9 +187,20 @@ async function main(){
     log('只读服务启动中，PID',pid);
     const svc=await verifyService();
     result.service=svc;
+    try{
+      const ghScript=path.join(RO_DIR,'sync-github.mjs');
+      if(fs.existsSync(ghScript)){
+        log('开始同步 GitHub');
+        const gr=spawnSync(NODE,[ghScript],{cwd:WORKSPACE,encoding:'utf8',timeout:180000});
+        if(gr.stdout) log('GitHub 同步输出:',String(gr.stdout).trim().split('\n').slice(-6).join(' | '));
+        if(gr.stderr) log('GitHub 同步错误:',String(gr.stderr).trim().slice(0,600));
+        result.github={ok:gr.status===0,exit:gr.status};
+        if(gr.status!==0) log('GitHub 同步未成功，保留本地看板更新');
+      }
+    }catch(e){result.github={ok:false,error:e.message};log('GitHub 同步异常:',e.message);}
     result.ok=true;
     result.finishedAt=nowLocal();
-    log('自动更新完成', {ok:true,snapshot:after.snapshot,pid,service:svc.status});
+    log('自动更新完成', {ok:true,snapshot:after.snapshot,pid,service:svc.status,github:result.github});
     fs.writeFileSync(STATUS,JSON.stringify(result,null,2),'utf8');
     process.exitCode=0;
   }catch(e){
