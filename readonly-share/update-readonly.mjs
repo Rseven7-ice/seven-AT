@@ -1,0 +1,203 @@
+/* ATPROSS 只读分享版自动更新器
+ * 1) 从当前主看板重新构建只读分享版 HTML
+ * 2) 校验只读防护存在
+ * 3) 重启只读局域网服务（仅监听内网、只读 GET）
+ * 4) 校验服务可访问且只读
+ * 5) 写入 last-update.json 与 update.log
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync, spawn} from 'node:child_process';
+import http from 'node:http';
+import {fileURLToPath} from 'node:url';
+
+const RO_DIR = fileURLToPath(new URL('.', import.meta.url));
+const WORKSPACE = path.dirname(RO_DIR);
+const MAIN_DIR = path.join(WORKSPACE, '加拿大看板_20261216');
+const MAIN_HTML = path.join(MAIN_DIR, 'ATPROSS运营看板.html');
+const RO_INDEX = path.join(RO_DIR, 'index.html');
+const RO_HTML = path.join(RO_DIR, 'ATPROSS运营看板-只读分享版.html');
+const BUILD_PY = path.join(RO_DIR, 'build-readonly.py');
+const SERVER = path.join(RO_DIR, 'lan-server.mjs');
+const DAILY_SCRIPT = path.join(WORKSPACE, 'daily-note', 'update-daily.mjs');
+const PP_SCRIPT = path.join(WORKSPACE, 'product-performance', 'update-product-performance.mjs');
+const NODE = process.env.ATPROSS_NODE || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe';
+const PY = process.env.ATPROSS_PY || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe';
+const POWERSHELL = process.env.ATPROSS_POWERSHELL || 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
+const HOST = process.env.ATPROSS_RO_HOST || '172.16.30.30';
+const PORT = Number(process.env.ATPROSS_RO_PORT || 43870);
+const LOG = path.join(RO_DIR, 'update.log');
+const STATUS = path.join(RO_DIR, 'last-update.json');
+
+function nowLocal(){const d=new Date();return d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});}
+function log(...a){
+  const line='['+new Date().toISOString()+'] '+a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ');
+  fs.appendFileSync(LOG,line+'\n','utf8');
+  console.log(line);
+}
+function readSnapshot(){
+  try{
+    const html=fs.readFileSync(MAIN_HTML,'utf8');
+    const m=html.match(/"generated_at":"([^"]+)"/);
+    return {snapshot:m?m[1]:'', mtime:fs.statSync(MAIN_HTML).mtime.toISOString()};
+  }catch(e){return {snapshot:'',mtime:''};}
+}
+function todayBeijing(){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+async function waitForFreshMain(maxMinutes){
+  const today=todayBeijing();
+  const maxMs=Math.max(0,Number(maxMinutes||0))*60000;
+  const started=Date.now();
+  let info=readSnapshot();
+  while(true){
+    const date=info.snapshot?String(info.snapshot).slice(0,10):'';
+    if(date===today) return info;
+    if(Date.now()-started>=maxMs){
+      throw new Error('主看板今日数据尚未生成：期望 '+today+'，当前快照 '+(info.snapshot||'未知')+'；为避免发布旧数据，未重建只读版');
+    }
+    log('等待主看板今日数据：期望',today,'当前',info.snapshot||'无','，已等待',Math.round((Date.now()-started)/1000)+'秒');
+    await sleep(60000);
+    info=readSnapshot();
+  }
+}
+function runProductPerformance(){
+  if(!fs.existsSync(PP_SCRIPT)){log('未找到产品表现脚本，跳过');return null;}
+  log('开始产品表现抓取');
+  const r=spawnSync(NODE,[PP_SCRIPT],{cwd:path.dirname(PP_SCRIPT),encoding:'utf8',timeout:420000});
+  if(r.stdout) log('产品表现输出:',String(r.stdout).trim().split('\n').slice(-10).join(' | '));
+  if(r.stderr) log('产品表现错误:',String(r.stderr).trim().slice(0,800));
+  if(r.error) throw r.error;
+  if(r.status!==0) throw new Error('update-product-performance.mjs 退出码 '+r.status);
+  const jf=path.join(path.dirname(PP_SCRIPT),'product_performance.json');
+  if(!fs.existsSync(jf)) throw new Error('产品表现未生成 product_performance.json');
+  const ds=JSON.parse(fs.readFileSync(jf,'utf8'));
+  if(!ds.skus||!ds.skus.length) throw new Error('产品表现数据为空');
+  log('产品表现完成:',ds.meta.current.label,'SKU',ds.meta.sku_count);
+  return ds;
+}
+function runDaily(){
+  if(!fs.existsSync(DAILY_SCRIPT)){log('未找到每日抓取脚本，跳过');return;}
+  log('开始每日一句/跨境速递抓取');
+  const r=spawnSync(NODE,[DAILY_SCRIPT],{cwd:path.dirname(DAILY_SCRIPT),encoding:'utf8',timeout:180000});
+  if(r.stdout) log('每日抓取输出:',String(r.stdout).trim().split('\n').slice(-8).join(' | '));
+  if(r.stderr) log('每日抓取错误:',String(r.stderr).trim().slice(0,500));
+  if(r.error) throw r.error;
+  if(r.status!==0) throw new Error('update-daily.mjs 退出码 '+r.status);
+  const dataFile=path.join(path.dirname(DAILY_SCRIPT),'daily-brief.json');
+  if(!fs.existsSync(dataFile)) throw new Error('每日抓取未生成 daily-brief.json');
+  const brief=JSON.parse(fs.readFileSync(dataFile,'utf8'));
+  if(!brief.quote||!brief.news) throw new Error('每日抓取数据不完整');
+  log('每日抓取完成:',brief.date,brief.quote.text,' | ',brief.news.title);
+}
+function runBuild(){
+  log('开始重建只读分享版');
+  const r=spawnSync(PY,[BUILD_PY],{cwd:RO_DIR,encoding:'utf8',timeout:120000});
+  if(r.stdout) log('构建输出:',String(r.stdout).trim());
+  if(r.stderr) log('构建错误:',String(r.stderr).trim());
+  if(r.error) throw r.error;
+  if(r.status!==0) throw new Error('build-readonly.py 退出码 '+r.status);
+  const html=fs.readFileSync(RO_INDEX,'utf8');
+  const checks={
+    guard:html.includes('atpross-readonly-guard'),
+    readonlyFlag:html.includes('__ATPROSS_READONLY__'),
+    banner:html.includes('只读分享版'),
+    style:html.includes('atpross-readonly-style'),
+    ui:html.includes('atpross-readonly-ui')
+  };
+  for(const [k,v] of Object.entries(checks)) if(!v) throw new Error('只读版校验失败：缺少 '+k);
+  log('只读版校验通过',checks);
+  return html.length;
+}
+function stopServer(){
+  const ps="Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -like '*lan-server.mjs*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }";
+  try{
+    const r=spawnSync(POWERSHELL,['-NoProfile','-ExecutionPolicy','Bypass','-Command',ps],{encoding:'utf8',timeout:30000});
+    if(r.stderr) log('停止旧服务提示:',String(r.stderr).trim().slice(0,300));
+  }catch(e){log('停止旧服务失败:',e.message)}
+}
+function startServer(){
+  const env={...process.env,ATPROSS_RO_HOST:HOST,ATPROSS_RO_PORT:String(PORT)};
+  const p=spawn(NODE,[SERVER],{cwd:WORKSPACE,detached:true,stdio:'ignore',env});
+  p.unref();
+  return p.pid;
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function httpGet(pathname,timeout=2200){
+  return new Promise((resolve,reject)=>{
+    const req=http.get({host:HOST,port:PORT,path:pathname,timeout},res=>{
+      let body='';res.setEncoding('utf8');res.on('data',c=>body+=c);
+      res.on('end',()=>resolve({status:res.statusCode,body}));
+    });
+    req.on('timeout',()=>req.destroy(new Error('timeout')));
+    req.on('error',reject);
+  });
+}
+function httpStatus(method,pathname,timeout=2200){
+  return new Promise((resolve,reject)=>{
+    const req=http.request({host:HOST,port:PORT,path:pathname,method,timeout,headers:{'Content-Type':'application/json'}},res=>{
+      res.resume();res.on('end',()=>resolve(res.statusCode));
+    });
+    req.on('timeout',()=>req.destroy(new Error('timeout')));
+    req.on('error',reject);
+    if(method!=='GET'&&method!=='HEAD') req.write('{}');
+    req.end();
+  });
+}
+async function verifyService(){
+  let lastErr='';
+  for(let i=0;i<16;i++){
+    try{
+      const st=await httpGet('/api/status');
+      if(st.status!==200) throw new Error('status HTTP '+st.status);
+      const j=JSON.parse(st.body);
+      if(j.readOnly!==true||j.writes!==false) throw new Error('status 不是只读服务');
+      const root=await httpGet('/');
+      if(root.status!==200) throw new Error('首页 HTTP '+root.status);
+      if(!root.body.includes('只读分享版')||!root.body.includes('atpross-readonly-guard')) throw new Error('首页缺少只读防护');
+      const post=await httpStatus('POST','/');
+      const storage=await httpStatus('POST','/ca-storage');
+      if(post!==405||storage!==405) throw new Error('写入接口未拒绝 POST（'+post+'/'+storage+'）');
+      return {ok:true,status:200,post,storage,api:j};
+    }catch(e){lastErr=e.message;await sleep(500);}
+  }
+  throw new Error('服务校验失败：'+lastErr);
+}
+async function main(){
+  const started=nowLocal();
+  let result={ok:false,startedAt:started,url:`http://${HOST}:${PORT}/`};
+  try{
+    const before=readSnapshot();
+    log('主看板当前快照:',before.snapshot,'mtime',before.mtime);
+    runDaily();
+    result.dailyBrief=JSON.parse(fs.readFileSync(path.join(path.dirname(DAILY_SCRIPT),'daily-brief.json'),'utf8'));
+    const ppDs=runProductPerformance();if(ppDs)result.productPerformance={period:ppDs.meta.current.label,skus:ppDs.meta.sku_count};
+    const fresh=await waitForFreshMain(process.env.ATPROSS_RO_WAIT_MIN || 15);
+    result.mainSnapshot=fresh.snapshot;
+    log('主看板今日快照就绪:',fresh.snapshot,'mtime',fresh.mtime);
+    const size=runBuild();
+    const after=readSnapshot();
+    result.snapshot=after.snapshot;
+    result.readonlyBytes=size;
+    log('只读分享版已重建，字符数',size);
+    stopServer();
+    await sleep(450);
+    const pid=startServer();
+    result.serverPid=pid;
+    log('只读服务启动中，PID',pid);
+    const svc=await verifyService();
+    result.service=svc;
+    result.ok=true;
+    result.finishedAt=nowLocal();
+    log('自动更新完成', {ok:true,snapshot:after.snapshot,pid,service:svc.status});
+    fs.writeFileSync(STATUS,JSON.stringify(result,null,2),'utf8');
+    process.exitCode=0;
+  }catch(e){
+    result.error=e.message;
+    result.finishedAt=nowLocal();
+    log('自动更新失败',e.message);
+    try{fs.writeFileSync(STATUS,JSON.stringify(result,null,2),'utf8')}catch{}
+    process.exitCode=1;
+  }
+}
+main();
