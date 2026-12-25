@@ -89,11 +89,20 @@ function runProductPerformance(){
   return ds;
 }
 function ensureRiskStore(){
+  // 真正的健康检查：GET /api/risk/ping 返回 200 才算在线；失败才拉起服务（避免误判导致重复启动 EADDRINUSE）
   try{
-    const req=http.get({host:'127.0.0.1',port:43864,path:'/api/risk/ping',timeout:1200},res=>{res.resume();});
-    req.on('error',()=>{try{const p=spawn(NODE,[RISK_SERVER],{cwd:path.join(WORKSPACE,'risk-store'),detached:true,stdio:'ignore',windowsHide:true});p.unref();log('危险预警共享记录服务已拉起, PID',p.pid);}catch(e){log('风险记录服务启动失败',e.message)}});
-    req.on('timeout',()=>{req.destroy();});
+    const chk=http.get({host:'127.0.0.1',port:43864,path:'/api/risk/ping',timeout:2500},res=>{res.resume();res.on('end',()=>{if(res.statusCode!==200){startRiskStore();}});});
+    chk.on('error',()=>startRiskStore());
+    chk.on('timeout',()=>{chk.destroy(new Error('timeout'));});
   }catch(e){log('风险记录服务检查异常',e.message)}
+}
+function startRiskStore(){
+  try{
+    // 再次确认端口未被占用（可能另一个实例刚好启动），避免 EADDRINUSE 噪音
+    const chk=http.get({host:'127.0.0.1',port:43864,path:'/api/risk/ping',timeout:800},res=>{res.resume();});
+    chk.on('error',()=>{try{const p=spawn(NODE,[RISK_SERVER],{cwd:path.join(WORKSPACE,'risk-store'),detached:true,stdio:'ignore',windowsHide:true});p.unref();log('危险预警共享记录服务已拉起, PID',p.pid);}catch(e){log('风险记录服务启动失败',e.message)}});
+    chk.on('timeout',()=>{chk.destroy();});
+  }catch(e){log('风险记录服务启动异常',e.message)}
 }
 function runFinanceSync(){
   if(!fs.existsSync(FINANCE_SCRIPT)){log('未找到利润细分同步脚本，跳过');return null;}
