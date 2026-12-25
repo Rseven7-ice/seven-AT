@@ -31,6 +31,7 @@ const RISK_SERVER = path.join(WORKSPACE, 'risk-store', 'server.mjs');
 const LARK_KEEPALIVE = path.join(WORKSPACE, 'lark-auth', 'keepalive.mjs');
 const ADS_SCRIPT = path.join(WORKSPACE, 'stock-sync', 'update-ads.mjs');
 const LOCK_FILE = path.join(RO_DIR, 'update.lock');
+const ZIP_SCRIPT = path.join(RO_DIR, 'build-zip.py');
 const DSH_ENV = process.env.ATPROSS_DSH_ENV || 'C:\\Users\\Administrator\\.dsh\\.env';
 const NODE = process.env.ATPROSS_NODE || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe';
 const PY = process.env.ATPROSS_PY || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe';
@@ -112,10 +113,18 @@ function runProfitSync(){
   if(r.error||r.status!==0){log('利润自动刷新失败，保留原数据，不阻断发布');return null;}
   return {ok:true};
 }
+function runBuildZip(){
+  try{
+    const r=spawnSync(PY,[ZIP_SCRIPT],{cwd:WORKSPACE,encoding:'utf8',timeout:120000});
+    if(r.stdout) log('ZIP 重建:',String(r.stdout).trim().slice(-120));
+    if(r.stderr) log('ZIP 重建错误:',String(r.stderr).trim().slice(0,300));
+    return r.status===0;
+  }catch(e){log('ZIP 重建异常:',e.message);return false;}
+}
 function runAdsSync(){
   if(!fs.existsSync(ADS_SCRIPT)){log('未找到广告自动刷新脚本，跳过');return null;}
   log('开始广告数据自动刷新（领星广告活动报告，近14天）');
-  const r=spawnSync(NODE,[ADS_SCRIPT,'--apply'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
+  const r=spawnSync(NODE,[ADS_SCRIPT,'--apply','--no-zip'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
   if(r.stdout) log('广告刷新输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
   if(r.stderr) log('广告刷新错误:',String(r.stderr).trim().slice(0,800));
   if(r.error||r.status!==0){log('广告自动刷新失败，保留原数据，不阻断发布');return null;}
@@ -281,6 +290,7 @@ async function main(){
     const financeSync=runFinanceSync();if(financeSync)result.financeSync=financeSync;
     ensureRiskStore();
     const csync=runCompetitorSync();if(csync)result.competitorSync={ok:csync.ok,date:csync.date||null,skipped:!!csync.skipped,file:csync.file||null};
+    result.zipBuilt=runBuildZip();
     const fresh=await waitForFreshMain(process.env.ATPROSS_RO_WAIT_MIN || 15);
     result.mainSnapshot=fresh.snapshot;
     log('主看板今日快照就绪:',fresh.snapshot,'mtime',fresh.mtime);
