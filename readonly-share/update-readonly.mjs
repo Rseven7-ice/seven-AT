@@ -22,6 +22,7 @@ const SERVER = path.join(RO_DIR, 'lan-server.mjs');
 const DAILY_SCRIPT = path.join(WORKSPACE, 'daily-note', 'update-daily.mjs');
 const PP_SCRIPT = path.join(WORKSPACE, 'product-performance', 'update-product-performance.mjs');
 const FEISHU_SCRIPT = path.join(WORKSPACE, 'weekly-sync', 'sync-feishu.mjs');
+const COMP_SCRIPT = path.join(WORKSPACE, 'competitor-sync', 'sync-competitor.mjs');
 const NODE = process.env.ATPROSS_NODE || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe';
 const PY = process.env.ATPROSS_PY || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe';
 const POWERSHELL = process.env.ATPROSS_POWERSHELL || 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
@@ -76,6 +77,16 @@ function runProductPerformance(){
   if(!ds.skus||!ds.skus.length) throw new Error('产品表现数据为空');
   log('产品表现完成:',ds.meta.current.label,'SKU',ds.meta.sku_count);
   return ds;
+}
+function runCompetitorSync(){
+  if(!fs.existsSync(COMP_SCRIPT)){log('未找到竞品自动导入脚本，跳过');return null;}
+  log('开始竞品动作自动导入（卖家精灵 BSR 导出文件）');
+  const r=spawnSync(NODE,[COMP_SCRIPT],{cwd:WORKSPACE,encoding:'utf8',timeout:180000});
+  if(r.stdout) log('竞品导入输出:',String(r.stdout).trim().split('\n').slice(-5).join(' | '));
+  if(r.stderr) log('竞品导入错误:',String(r.stderr).trim().slice(0,600));
+  if(r.error){log('竞品导入异常（不阻断发布）:',r.error.message);return null;}
+  if(r.status!==0){log('竞品导入失败，退出码',r.status,'（保留上次快照，不阻断发布）');return null;}
+  try{const st=JSON.parse(fs.readFileSync(path.join(WORKSPACE,'competitor-sync','last-sync.json'),'utf8'));return st;}catch{return null;}
 }
 function runFeishuSync(){
   if(!fs.existsSync(FEISHU_SCRIPT)){log('未找到飞书同步脚本，跳过');return null;}
@@ -184,6 +195,7 @@ async function main(){
     result.dailyBrief=JSON.parse(fs.readFileSync(path.join(path.dirname(DAILY_SCRIPT),'daily-brief.json'),'utf8'));
     const ppDs=runProductPerformance();if(ppDs)result.productPerformance={period:ppDs.meta.current.label,skus:ppDs.meta.sku_count};
     const fsync=runFeishuSync();if(fsync)result.feishuSync={ok:fsync.ok,cnTime:fsync.cnTime};
+    const csync=runCompetitorSync();if(csync)result.competitorSync={ok:csync.ok,date:csync.date||null,skipped:!!csync.skipped,file:csync.file||null};
     const fresh=await waitForFreshMain(process.env.ATPROSS_RO_WAIT_MIN || 15);
     result.mainSnapshot=fresh.snapshot;
     log('主看板今日快照就绪:',fresh.snapshot,'mtime',fresh.mtime);
