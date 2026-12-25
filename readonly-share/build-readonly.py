@@ -118,15 +118,13 @@ ro_script = r'''<script id="atpross-readonly-ui">
     'btnRefresh','inv-sync','inv-copy','pb-sync','pb-import','pb-reset','pb-rename',
     'pb-syncGo','pb-seriesSave','pb-cardSave','pb-cardDelete','pb-seriesNew',
     'pc-reset','pc-sync','sf-open-save',
-    'w2-upload','w2-file','w2-reset','w2-plan-reset','spf-file','spf-preview-btn',
-    'pdu-data','pdu-dim','mo-upload','mo-reset','mo-go','pdu-go',
+    'w2-upload','w2-file','w2-reset','w2-plan-reset',    'pdu-data','pdu-dim','pdu-go',
     'comp-up-file','comp-analyze-btn','comp-up-reset','low-file','low-paste',
     'low-paste-btn','low-run','low-tpl','low-export'
   ];
   var WRITE_CLASSES=['pf-price-input','w2-plan-input','ut-input'];
   var WRITE_SELECTORS='#pb-cardSave,#pb-cardDelete,#pb-seriesSave,#pb-syncGo,#pb-sync,#pb-import,#pb-reset,#pb-rename,'+
-    #pc-reset,#pc-sync,#w2-upload,#w2-reset,#w2-file,#spf-file,#spf-preview-btn,'+
-    '#pdu-data,#pdu-dim,#mo-upload,#mo-reset,#mo-go,#pdu-go,#comp-up-file,#comp-analyze-btn,#comp-up-reset,'+
+    #pc-reset,#pc-sync,#w2-upload,#w2-reset,#w2-file,    '#pdu-data,#pdu-dim,#pdu-go,#comp-up-file,#comp-analyze-btn,#comp-up-reset,'+
     '#low-file,#low-paste,#low-paste-btn,#low-run,#low-tpl,#low-export,#btnRefresh,#inv-sync,#inv-copy,'+
     '.pf-price-input,.w2-plan-input,.ut-input,.pf-to-pc-btn,.pc-btn,.pb-btn.primary,#pc-sync,#pc-reset';
   function all(sel,root){
