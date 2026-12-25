@@ -2007,6 +2007,22 @@ table .pf-price-input:focus,input.pf-price-input:focus{border-color:var(--blue)!
 .dsb .dsb-warn{color:#a26a08;font-weight:600}
 .dsb[hidden]{display:none!important}
 </style>
+<style id="atpross-profit-neg">
+
+/* ===== 利润情况：负数红色 + 加大字号（2026-12-25） ===== */
+/* 全局 table td{color:#3d5e74!important} 与 .kpi .val{color:var(--ink)!important} 会盖掉红/绿语义色，这里在利润模块内提高优先级恢复 */
+#mod-profit .ad-neg{color:#d92d20!important;font-weight:700}
+#mod-profit .ad-pos{color:#157f5f!important;font-weight:600}
+/* 利润表：SC利润、利润率 负数加粗放大；正数轻微加重便于对比 */
+#mod-profit #pf-tbl tbody td.ad-neg{color:#d92d20!important;font-size:15.5px!important;font-weight:700!important;letter-spacing:.1px}
+#mod-profit #pf-tbl tbody td.ad-pos{color:#157f5f!important;font-weight:600!important}
+/* 利润拆解明细：SC利润/利润率 行同样的负数语义 */
+#mod-profit #pf-detail .season-tbl td.ad-neg{color:#d92d20!important;font-size:15px!important;font-weight:700!important}
+#mod-profit #pf-detail .season-tbl td.ad-pos{color:#157f5f!important;font-weight:600!important}
+/* 顶部 KPI：SC利润合计 / 平均利润率为负时红色（给这两个卡加语义类） */
+#mod-profit #pf-kpis .kpi.kpi-neg .val{color:#d92d20!important}
+#mod-profit #pf-kpis .kpi.kpi-pos .val{color:#157f5f!important}
+</style>
 </head>
 <body data-page-node-id="ogavHDH3iARgEQRRH40txS">
 <div data-page-node-id="1o6bTZX1Oyc03jXYBEMIQZ" class="pw-gate" id="pwGate">
@@ -5656,7 +5672,7 @@ function pfKpis(rows){
     ['SC 利润合计','C$'+fmt(sc,2),'逐 SKU 单件利润之和',sc>=0?'var(--green)':'var(--red)'],
     ['平均利润率',fmt(avgRate,2)+'%','SC 利润÷成交额',avgRate>=0?'var(--green)':'var(--red)']
   ];
-  $('pf-kpis').innerHTML=kp.map(function(x){return '<div class="kpi"><div class="lab">'+x[0]+'</div><div class="val" style="color:'+x[3]+'">'+x[1]+'</div><div class="sub">'+x[2]+'</div></div>';}).join('');
+  $('pf-kpis').innerHTML=kp.map(function(x,i){var negCls=(i>=3&&x[3]==='var(--red)')?' kpi-neg':(i>=3?' kpi-pos':'');return '<div class="kpi'+negCls+'"><div class="lab">'+x[0]+'</div><div class="val">'+x[1]+'</div><div class="sub">'+x[2]+'</div></div>';}).join('');
 }
 function pfRows(){
   var out=[];
