@@ -117,7 +117,7 @@ ro_script = r'''<script id="atpross-readonly-ui">
   var WRITE_IDS=[
     'btnRefresh','inv-sync','inv-copy','pb-sync','pb-import','pb-reset','pb-rename',
     'pb-syncGo','pb-seriesSave','pb-cardSave','pb-cardDelete','pb-seriesNew',
-    'op-save','op-clear','pc-reset','pc-sync','sf-open-save',
+    'pc-reset','pc-sync','sf-open-save',
     'w2-upload','w2-file','w2-reset','w2-plan-reset','spf-file','spf-preview-btn',
     'pdu-data','pdu-dim','mo-upload','mo-reset','mo-go','pdu-go',
     'comp-up-file','comp-analyze-btn','comp-up-reset','low-file','low-paste',
@@ -125,7 +125,7 @@ ro_script = r'''<script id="atpross-readonly-ui">
   ];
   var WRITE_CLASSES=['pf-price-input','w2-plan-input','ut-input'];
   var WRITE_SELECTORS='#pb-cardSave,#pb-cardDelete,#pb-seriesSave,#pb-syncGo,#pb-sync,#pb-import,#pb-reset,#pb-rename,'+
-    '#op-save,#op-clear,#pc-reset,#pc-sync,#w2-upload,#w2-reset,#w2-file,#spf-file,#spf-preview-btn,'+
+    #pc-reset,#pc-sync,#w2-upload,#w2-reset,#w2-file,#spf-file,#spf-preview-btn,'+
     '#pdu-data,#pdu-dim,#mo-upload,#mo-reset,#mo-go,#pdu-go,#comp-up-file,#comp-analyze-btn,#comp-up-reset,'+
     '#low-file,#low-paste,#low-paste-btn,#low-run,#low-tpl,#low-export,#btnRefresh,#inv-sync,#inv-copy,'+
     '.pf-price-input,.w2-plan-input,.ut-input,.pf-to-pc-btn,.pc-btn,.pb-btn.primary,#pc-sync,#pc-reset';
@@ -174,8 +174,6 @@ ro_script = r'''<script id="atpross-readonly-ui">
     all('#mod-risk input,#mod-risk textarea,#mod-risk select',root).forEach(lock);
     all('#mod-risk [data-rk-set],#mod-risk [data-rk-save]',root).forEach(hide);
     all('#mod-risk [data-rk-open]',root).forEach(function(b){if(b.textContent.trim()==='处理')b.textContent='查看'});
-    // oplog form: view/export history, no new record
-    all('#mod-oplog input,#mod-oplog textarea,#mod-oplog select',root).forEach(lock);
     // storage fee module uses Shadow DOM; harden recursively
     all('*',root).forEach(function(host){if(host.shadowRoot)hardenShadow(host.shadowRoot)});
   }
