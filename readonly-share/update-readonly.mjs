@@ -23,6 +23,8 @@ const DAILY_SCRIPT = path.join(WORKSPACE, 'daily-note', 'update-daily.mjs');
 const PP_SCRIPT = path.join(WORKSPACE, 'product-performance', 'update-product-performance.mjs');
 const FEISHU_SCRIPT = path.join(WORKSPACE, 'weekly-sync', 'sync-feishu.mjs');
 const COMP_SCRIPT = path.join(WORKSPACE, 'competitor-sync', 'sync-competitor.mjs');
+const STOCK_FETCH = path.join(WORKSPACE, 'stock-sync', 'fetch-stock.mjs');
+const STOCK_APPLY = path.join(WORKSPACE, 'stock-sync', 'apply-stock.py');
 const NODE = process.env.ATPROSS_NODE || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe';
 const PY = process.env.ATPROSS_PY || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe';
 const POWERSHELL = process.env.ATPROSS_POWERSHELL || 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
@@ -77,6 +79,19 @@ function runProductPerformance(){
   if(!ds.skus||!ds.skus.length) throw new Error('产品表现数据为空');
   log('产品表现完成:',ds.meta.current.label,'SKU',ds.meta.sku_count);
   return ds;
+}
+function runStockSync(){
+  if(!fs.existsSync(STOCK_FETCH)||!fs.existsSync(STOCK_APPLY)){log('未找到库存自动同步脚本，跳过');return null;}
+  log('开始库存动销自动刷新（领星 ERP 只读）');
+  let r=spawnSync(NODE,[STOCK_FETCH],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
+  if(r.stdout) log('领星拉取输出:',String(r.stdout).trim().split('\n').slice(-5).join(' | '));
+  if(r.stderr) log('领星拉取错误:',String(r.stderr).trim().slice(0,600));
+  if(r.error||r.status!==0){log('领星拉取失败，保留原数据，不阻断发布');return null;}
+  r=spawnSync(PY,[STOCK_APPLY,'publish'],{cwd:WORKSPACE,encoding:'utf8',timeout:300000});
+  if(r.stdout) log('库存合并输出:',String(r.stdout).trim().split('\n').slice(-4).join(' | '));
+  if(r.stderr) log('库存合并错误:',String(r.stderr).trim().slice(0,800));
+  if(r.error||r.status!==0){log('库存合并失败，保留原数据，不阻断发布');return null;}
+  return {ok:true};
 }
 function runCompetitorSync(){
   if(!fs.existsSync(COMP_SCRIPT)){log('未找到竞品自动导入脚本，跳过');return null;}
@@ -195,6 +210,7 @@ async function main(){
     result.dailyBrief=JSON.parse(fs.readFileSync(path.join(path.dirname(DAILY_SCRIPT),'daily-brief.json'),'utf8'));
     const ppDs=runProductPerformance();if(ppDs)result.productPerformance={period:ppDs.meta.current.label,skus:ppDs.meta.sku_count};
     const fsync=runFeishuSync();if(fsync)result.feishuSync={ok:fsync.ok,cnTime:fsync.cnTime};
+    const stockSync=runStockSync();if(stockSync)result.stockSync=stockSync;
     const csync=runCompetitorSync();if(csync)result.competitorSync={ok:csync.ok,date:csync.date||null,skipped:!!csync.skipped,file:csync.file||null};
     const fresh=await waitForFreshMain(process.env.ATPROSS_RO_WAIT_MIN || 15);
     result.mainSnapshot=fresh.snapshot;
