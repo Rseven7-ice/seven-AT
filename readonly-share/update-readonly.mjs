@@ -25,6 +25,11 @@ const FEISHU_SCRIPT = path.join(WORKSPACE, 'weekly-sync', 'sync-feishu.mjs');
 const COMP_SCRIPT = path.join(WORKSPACE, 'competitor-sync', 'sync-competitor.mjs');
 const STOCK_FETCH = path.join(WORKSPACE, 'stock-sync', 'fetch-stock.mjs');
 const STOCK_APPLY = path.join(WORKSPACE, 'stock-sync', 'apply-stock.py');
+const PROFIT_SCRIPT = path.join(WORKSPACE, '加拿大看板_20261216', 'profit-price-refresh.mjs');
+const FINANCE_SCRIPT = path.join(WORKSPACE, 'finance-sync', 'sync-finance.mjs');
+const RISK_SERVER = path.join(WORKSPACE, 'risk-store', 'server.mjs');
+const LARK_KEEPALIVE = path.join(WORKSPACE, 'lark-auth', 'keepalive.mjs');
+const DSH_ENV = process.env.ATPROSS_DSH_ENV || 'C:\\Users\\Administrator\\.dsh\\.env';
 const NODE = process.env.ATPROSS_NODE || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe';
 const PY = process.env.ATPROSS_PY || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe';
 const POWERSHELL = process.env.ATPROSS_POWERSHELL || 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
@@ -80,6 +85,31 @@ function runProductPerformance(){
   log('产品表现完成:',ds.meta.current.label,'SKU',ds.meta.sku_count);
   return ds;
 }
+function ensureRiskStore(){
+  try{
+    const req=http.get({host:'127.0.0.1',port:43864,path:'/api/risk/ping',timeout:1200},res=>{res.resume();});
+    req.on('error',()=>{try{const p=spawn(NODE,[RISK_SERVER],{cwd:path.join(WORKSPACE,'risk-store'),detached:true,stdio:'ignore',windowsHide:true});p.unref();log('危险预警共享记录服务已拉起, PID',p.pid);}catch(e){log('风险记录服务启动失败',e.message)}});
+    req.on('timeout',()=>{req.destroy();});
+  }catch(e){log('风险记录服务检查异常',e.message)}
+}
+function runFinanceSync(){
+  if(!fs.existsSync(FINANCE_SCRIPT)){log('未找到利润细分同步脚本，跳过');return null;}
+  log('开始利润细分自动同步（飞书财务数据源）');
+  const r=spawnSync(NODE,[FINANCE_SCRIPT],{cwd:WORKSPACE,encoding:'utf8',timeout:180000});
+  if(r.stdout) log('利润细分输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
+  if(r.stderr) log('利润细分错误:',String(r.stderr).trim().slice(0,600));
+  if(r.error||r.status!==0){log('利润细分同步失败，保留旧快照，不阻断发布');return null;}
+  try{const st=JSON.parse(fs.readFileSync(path.join(WORKSPACE,'finance-sync','last-sync.json'),'utf8'));return {ok:true,skus:st.skus,spus:st.spus,anomalies:st.anomalies};}catch{return {ok:true};}
+}
+function runProfitSync(){
+  if(!fs.existsSync(PROFIT_SCRIPT)){log('未找到利润自动刷新脚本，跳过');return null;}
+  log('开始利润情况自动刷新（领星90天成交价 + 最新库存/近7日销量）');
+  const r=spawnSync(NODE,['--env-file='+DSH_ENV, PROFIT_SCRIPT, '--apply'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
+  if(r.stdout) log('利润刷新输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
+  if(r.stderr) log('利润刷新错误:',String(r.stderr).trim().slice(0,800));
+  if(r.error||r.status!==0){log('利润自动刷新失败，保留原数据，不阻断发布');return null;}
+  return {ok:true};
+}
 function runStockSync(){
   if(!fs.existsSync(STOCK_FETCH)||!fs.existsSync(STOCK_APPLY)){log('未找到库存自动同步脚本，跳过');return null;}
   log('开始库存动销自动刷新（领星 ERP 只读）');
@@ -102,6 +132,14 @@ function runCompetitorSync(){
   if(r.error){log('竞品导入异常（不阻断发布）:',r.error.message);return null;}
   if(r.status!==0){log('竞品导入失败，退出码',r.status,'（保留上次快照，不阻断发布）');return null;}
   try{const st=JSON.parse(fs.readFileSync(path.join(WORKSPACE,'competitor-sync','last-sync.json'),'utf8'));return st;}catch{return null;}
+}
+function runLarkKeepalive(){
+  if(!fs.existsSync(LARK_KEEPALIVE)){log('未找到飞书授权保活脚本，跳过');return null;}
+  const r=spawnSync(NODE,[LARK_KEEPALIVE],{cwd:WORKSPACE,encoding:'utf8',timeout:60000});
+  if(r.stdout) log('飞书授权保活:',String(r.stdout).trim().split('\n').slice(-2).join(' | '));
+  if(r.stderr) log('飞书授权保活错误:',String(r.stderr).trim().slice(0,400));
+  if(r.error||r.status!==0){log('飞书授权保活失败（不阻断发布）');return null;}
+  try{const st=JSON.parse(fs.readFileSync(path.join(WORKSPACE,'lark-auth','last-keepalive.json'),'utf8'));return {ok:st.ok,refreshed:st.refreshed,refreshDaysLeft:st.refreshDaysLeft,warning:st.warning||''};}catch{return {ok:true};}
 }
 function runFeishuSync(){
   if(!fs.existsSync(FEISHU_SCRIPT)){log('未找到飞书同步脚本，跳过');return null;}
@@ -209,8 +247,12 @@ async function main(){
     runDaily();
     result.dailyBrief=JSON.parse(fs.readFileSync(path.join(path.dirname(DAILY_SCRIPT),'daily-brief.json'),'utf8'));
     const ppDs=runProductPerformance();if(ppDs)result.productPerformance={period:ppDs.meta.current.label,skus:ppDs.meta.sku_count};
+    const larkKeep=runLarkKeepalive();if(larkKeep)result.larkKeepalive=larkKeep;
     const fsync=runFeishuSync();if(fsync)result.feishuSync={ok:fsync.ok,cnTime:fsync.cnTime};
     const stockSync=runStockSync();if(stockSync)result.stockSync=stockSync;
+    const profitSync=runProfitSync();if(profitSync)result.profitSync=profitSync;
+    const financeSync=runFinanceSync();if(financeSync)result.financeSync=financeSync;
+    ensureRiskStore();
     const csync=runCompetitorSync();if(csync)result.competitorSync={ok:csync.ok,date:csync.date||null,skipped:!!csync.skipped,file:csync.file||null};
     const fresh=await waitForFreshMain(process.env.ATPROSS_RO_WAIT_MIN || 15);
     result.mainSnapshot=fresh.snapshot;
