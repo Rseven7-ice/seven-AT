@@ -29,6 +29,8 @@ const PROFIT_SCRIPT = path.join(WORKSPACE, '加拿大看板_20261216', 'profit-p
 const FINANCE_SCRIPT = path.join(WORKSPACE, 'finance-sync', 'sync-finance.mjs');
 const RISK_SERVER = path.join(WORKSPACE, 'risk-store', 'server.mjs');
 const LARK_KEEPALIVE = path.join(WORKSPACE, 'lark-auth', 'keepalive.mjs');
+const ADS_SCRIPT = path.join(WORKSPACE, 'stock-sync', 'update-ads.mjs');
+const LOCK_FILE = path.join(RO_DIR, 'update.lock');
 const DSH_ENV = process.env.ATPROSS_DSH_ENV || 'C:\\Users\\Administrator\\.dsh\\.env';
 const NODE = process.env.ATPROSS_NODE || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe';
 const PY = process.env.ATPROSS_PY || 'C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe';
@@ -109,6 +111,15 @@ function runProfitSync(){
   if(r.stderr) log('利润刷新错误:',String(r.stderr).trim().slice(0,800));
   if(r.error||r.status!==0){log('利润自动刷新失败，保留原数据，不阻断发布');return null;}
   return {ok:true};
+}
+function runAdsSync(){
+  if(!fs.existsSync(ADS_SCRIPT)){log('未找到广告自动刷新脚本，跳过');return null;}
+  log('开始广告数据自动刷新（领星广告活动报告，近14天）');
+  const r=spawnSync(NODE,[ADS_SCRIPT,'--apply'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
+  if(r.stdout) log('广告刷新输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
+  if(r.stderr) log('广告刷新错误:',String(r.stderr).trim().slice(0,800));
+  if(r.error||r.status!==0){log('广告自动刷新失败，保留原数据，不阻断发布');return null;}
+  try{const st=JSON.parse(fs.readFileSync(path.join(WORKSPACE,'stock-sync','last-ads-sync.json'),'utf8'));return {ok:true,date_max:st.date_max,dailyRows:st.dailyRows};}catch{return {ok:true};}
 }
 function runStockSync(){
   if(!fs.existsSync(STOCK_FETCH)||!fs.existsSync(STOCK_APPLY)){log('未找到库存自动同步脚本，跳过');return null;}
@@ -238,8 +249,23 @@ async function verifyService(){
   }
   throw new Error('服务校验失败：'+lastErr);
 }
+function acquireLock(){
+  try{
+    if(fs.existsSync(LOCK_FILE)){
+      const st=fs.statSync(LOCK_FILE);const age=(Date.now()-st.mtimeMs)/1000;
+      let pid=null;try{pid=Number(fs.readFileSync(LOCK_FILE,'utf8').trim());}catch{}
+      let alive=false;if(pid){try{process.kill(pid,0);alive=true;}catch(e){alive=(e.code==='EPERM');}}
+      if(alive&&age<3600){log('已有更新流程在运行（PID '+pid+'，'+Math.round(age)+'s），本次退出避免并发写入');return false;}
+      log('发现过期锁文件（PID '+pid+' 不存活或超时），清理后继续');
+    }
+    fs.writeFileSync(LOCK_FILE,String(process.pid),'utf8');return true;
+  }catch(e){log('获取锁异常，继续执行:',e.message);return true;}
+}
+function releaseLock(){try{if(fs.existsSync(LOCK_FILE)&&fs.readFileSync(LOCK_FILE,'utf8').trim()===String(process.pid))fs.unlinkSync(LOCK_FILE);}catch{}}
+
 async function main(){
   const started=nowLocal();
+  if(!acquireLock()){process.exitCode=0;return;}
   let result={ok:false,startedAt:started,url:`http://${HOST}:${PORT}/`};
   try{
     const before=readSnapshot();
@@ -250,6 +276,7 @@ async function main(){
     const larkKeep=runLarkKeepalive();if(larkKeep)result.larkKeepalive=larkKeep;
     const fsync=runFeishuSync();if(fsync)result.feishuSync={ok:fsync.ok,cnTime:fsync.cnTime};
     const stockSync=runStockSync();if(stockSync)result.stockSync=stockSync;
+    const adsSync=runAdsSync();if(adsSync)result.adsSync=adsSync;
     const profitSync=runProfitSync();if(profitSync)result.profitSync=profitSync;
     const financeSync=runFinanceSync();if(financeSync)result.financeSync=financeSync;
     ensureRiskStore();
@@ -284,13 +311,16 @@ async function main(){
     result.finishedAt=nowLocal();
     log('自动更新完成', {ok:true,snapshot:after.snapshot,pid,service:svc.status,github:result.github});
     fs.writeFileSync(STATUS,JSON.stringify(result,null,2),'utf8');
+    releaseLock();
     process.exitCode=0;
   }catch(e){
     result.error=e.message;
     result.finishedAt=nowLocal();
     log('自动更新失败',e.message);
     try{fs.writeFileSync(STATUS,JSON.stringify(result,null,2),'utf8')}catch{}
+    releaseLock();
     process.exitCode=1;
   }
 }
+process.on('exit',releaseLock);
 main();
