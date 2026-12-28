@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "repo": "Rseven7-ice/seven-AT",
+  "branch": "codex-v2",
+  "publishedAt": "2026-12-28T10:14:46.046Z",
+  "fingerprint": "744c99f9ae70afe55700b6221b74c303493a02877577a5ab492f28ffd85d26df",
+  "templateMtime": "2026-12-28T08:41:25.745Z",
+  "files": {
+    "cart_watch_alerts.json": {
+      "bytes": 3592,
+      "sha256": "f8f1b7038b331a128bd5474b17f23f036bd934118f880717707033ab93297f27"
+    },
+    "cart_watch_data.js": {
+      "bytes": 75603,
+      "sha256": "6de08a9aaab09ad3c10ad2797ade00a7e0f97b319358c7fc7f4d393e73b371cf"
+    },
+    "cart_watch_snapshots.json": {
+      "bytes": 61605,
+      "sha256": "51460d8015fecda7bdae79a2cb06262af0d29dda9892a5741b0c62fd9853b9d5"
+    },
+    "cart_watch_watchlist.json": {
+      "bytes": 3494,
+      "sha256": "45fbb4ea19bdf3ea08b1f082e9c740ca77e33095659179e080de36c30cc1efd8"
+    },
+    "cart-watch-worker.mjs": {
+      "bytes": 19388,
+      "sha256": "fac001c1b9e8e34d31938bf2ff4a8523ee78499dfe6831a1e3a68182ce7f6674"
+    },
+    "cartwatch.js": {
+      "bytes": 23254,
+      "sha256": "8891bd8c142ae98bc9c38c0a1fa9eff6c3ace100a8426be71d07aedbed534d97"
+    },
+    "v2-enhancements.js": {
+      "bytes": 37018,
+      "sha256": "1041a61d88413db88336c1a8a95aa84faabfff9ad3f68ade6f20201ff048d62f"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "name": "ATPROSS 加拿大站购物车监控清单",
+    "site": "CA",
+    "timezone": "Asia/Shanghai",
+    "schedule": ["09:00", "12:00", "15:00", "18:00"],
+    "price_fields": ["display", "deal", "prime", "strikethrough"],
+    "note": "以 dashboard_data.json 的库存快照为初始库存；后续巡检沿用清单中的 ASIN，避免历史混用。空字符串表示西柚未返回，不表示 0。"
+  },
+  "items": [
+    {"sku": "AT-PB26-14P", "asin": "B0GHRH9X1K", "inventory": 60, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-04P", "asin": "B0GHQMWCLJ", "inventory": 51, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-07B", "asin": "B0GHR29KVR", "inventory": 51, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB-01", "asin": "B0CYC249W4", "inventory": 46, "inventory_at": "2026-12-28", "asin_source": "dashboard_fallback"},
+    {"sku": "AT-PB25-03", "asin": "B0DTGD8K27", "inventory": 39, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-03P", "asin": "B0GHQHVYN1", "inventory": 32, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-09B", "asin": "B0H3P9S7V7", "inventory": 25, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-02P", "asin": "B0GHQQMHXR", "inventory": 17, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-19M", "asin": "B0GJSKVS7H", "inventory": 15, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-21M", "asin": "B0GJPW2DBT", "inventory": 14, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-09P", "asin": "B0H3P74VHP", "inventory": 13, "inventory_at": "2026-12-28", "asin_source": "dashboard_live", "note": "历史候选 B0H3P74V59 未混合使用，待确认。"},
+    {"sku": "AT-PB26-15P", "asin": "B0GJQ6L5MG", "inventory": 13, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-05B", "asin": "B0GHQVHTMW", "inventory": 12, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-23M", "asin": "B0GJSCPQ97", "inventory": 12, "inventory_at": "2026-12-28", "asin_source": "dashboard_fallback"},
+    {"sku": "AT-PB25-03PS", "asin": "B0GXYSYYBC", "inventory": 8, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-03B", "asin": "B0GHQMPYKT", "inventory": 5, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB25-07", "asin": "B0DTGFP3CL", "inventory": 2, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-05P", "asin": "B0GHQGGGMB", "inventory": 2, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB-03", "asin": "B0CYBXRBM2", "inventory": 1, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB25-05", "asin": "B0DTGDH7T9", "inventory": 0, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-01B", "asin": "B0GHQBKLGN", "inventory": 0, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-01P", "asin": "B0GHQMXRDR", "inventory": 0, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"},
+    {"sku": "AT-PB26-02B", "asin": "B0GHR1BGR7", "inventory": 0, "inventory_at": "2026-12-28", "asin_source": "dashboard_live"}
+  ]
+}

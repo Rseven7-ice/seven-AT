@@ -1,0 +1,2496 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "created_at": "2026-12-28T16:20:00+08:00",
+    "source": "xiyou.get_asin_info_trends",
+    "note": "初始基线只收录西柚已返回的 2026-12-25 与 2026-12-26 两个数据日；checked_at 为 null，不伪造历史检查时刻。空字符串表示西柚未返回。",
+    "dates": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26"
+    ],
+    "checks": [
+      {
+        "run_id": "ca93f632-2252-49b8-b8ca-6ca6f6025947",
+        "checked_at": "2026-12-28T16:45:11+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-26",
+        "failures": [],
+        "duration_ms": 1913
+      },
+      {
+        "run_id": "7dc05c65-ec9e-4c2d-b63f-00797c761ad6",
+        "checked_at": "2026-12-28T17:56:39+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-26",
+        "failures": [],
+        "duration_ms": 1782
+      },
+      {
+        "run_id": "88d05e61-b132-4b08-8144-31746cf4da44",
+        "checked_at": "2026-12-28T17:57:27+08:00",
+        "status": "partial",
+        "success_count": 17,
+        "failure_count": 6,
+        "data_date_max": "2026-12-26",
+        "failures": [
+          {
+            "asin": "B0GHQGGGMB",
+            "sku": "AT-PB26-05P",
+            "error": "西柚返回中没有可识别的数据日/价格"
+          },
+          {
+            "asin": "B0CYBXRBM2",
+            "sku": "AT-PB-03",
+            "error": "西柚返回中没有可识别的数据日/价格"
+          },
+          {
+            "asin": "B0DTGDH7T9",
+            "sku": "AT-PB25-05",
+            "error": "西柚返回中没有可识别的数据日/价格"
+          },
+          {
+            "asin": "B0GHQBKLGN",
+            "sku": "AT-PB26-01B",
+            "error": "西柚返回中没有可识别的数据日/价格"
+          },
+          {
+            "asin": "B0GHQMXRDR",
+            "sku": "AT-PB26-01P",
+            "error": "西柚返回中没有可识别的数据日/价格"
+          },
+          {
+            "asin": "B0GHR1BGR7",
+            "sku": "AT-PB26-02B",
+            "error": "西柚返回中没有可识别的数据日/价格"
+          }
+        ],
+        "duration_ms": 1997
+      },
+      {
+        "run_id": "93a433a9-d59b-4f17-9bd3-84e8b0acbc27",
+        "checked_at": "2026-12-28T17:57:55+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-26",
+        "failures": [],
+        "duration_ms": 1768
+      },
+      {
+        "run_id": "b79d3fc4-0297-4d5b-94c7-ef4260e209ad",
+        "checked_at": "2026-12-28T18:00:00+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-26",
+        "failures": [],
+        "duration_ms": 1840
+      }
+    ],
+    "updated_at": "2026-12-28T18:00:00+08:00"
+  },
+  "records": [
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "219.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "249.99"
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "249.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "249.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "219.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-25",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-26",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "269.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "259.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "229.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "229.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "229.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "229.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "299.99"
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "249.99"
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "249.99"
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "249.99"
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "249.99"
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "249.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "229.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "249.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "329.99",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "329.99",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "239.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "319.99",
+        "deal": "319.99",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "319.99",
+        "deal": "319.99",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "319.99",
+        "deal": "319.99",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "319.99",
+        "deal": "319.99",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "369.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "329.99",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "329.99",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "329.99",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "329.99",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "379.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.00"
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "259.99",
+        "deal": "259.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "259.99",
+        "deal": "259.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "259.99",
+        "deal": "259.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "269.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "269.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "269.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "269.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "269.99",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "199.99",
+        "deal": "199.99",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-19",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "209.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-20",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "209.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-21",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "209.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-22",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "209.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-23",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-24",
+      "checked_at": "2026-12-28T16:45:11+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    }
+  ]
+}
