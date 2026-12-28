@@ -118,8 +118,8 @@ function runProfitSync(){
   log('开始利润情况自动刷新（领星90天成交价 + 最新库存/近7日销量）');
   const r=spawnSync(NODE,['--env-file='+DSH_ENV, PROFIT_SCRIPT, '--apply'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
   if(r.stdout) log('利润刷新输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
-  if(r.stderr) log('利润刷新错误:',String(r.stderr).trim().slice(0,800));
-  if(r.error||r.status!==0){log('利润自动刷新失败，保留原数据，不阻断发布');return null;}
+  if(r.stderr) log('利润刷新错误:',String(r.stderr).trim().slice(0,1200));
+  if(r.error||r.status!==0){log('利润自动刷新失败，保留原数据，不阻断发布', r.error?r.error.message:('exit='+r.status), '| stdout tail:',String(r.stdout||'').trim().split('\n').slice(-2).join(' | ').slice(0,300));return null;}
   return {ok:true};
 }
 function runBuildZip(){
