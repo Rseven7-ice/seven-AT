@@ -22,6 +22,7 @@ const FILES = [
   ['加拿大看板_20261216/daily_sales.json', 'daily_sales.json'],
   ['加拿大看板_20261216/profit_prices.json', 'profit_prices.json'],
   ['加拿大看板_20261216/ship_alerts.json', 'ship_alerts.json'],
+  ['加拿大看板_20261216/v2-enhancements.js', 'v2-enhancements.js'],
   ['readonly-share/index.html', 'readonly-share/index.html'],
   ['readonly-share/ATPROSS运营看板-只读分享版.html', 'readonly-share/ATPROSS运营看板-只读分享版.html'],
   ['readonly-share/build-readonly.py', 'readonly-share/build-readonly.py'],
