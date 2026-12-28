@@ -115,12 +115,16 @@ function runFinanceSync(){
 }
 function runProfitSync(){
   if(!fs.existsSync(PROFIT_SCRIPT)){log('未找到利润自动刷新脚本，跳过');return null;}
-  log('开始利润情况自动刷新（领星90天成交价 + 最新库存/近7日销量）');
-  const r=spawnSync(NODE,['--env-file='+DSH_ENV, PROFIT_SCRIPT, '--apply'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
-  if(r.stdout) log('利润刷新输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
-  if(r.stderr) log('利润刷新错误:',String(r.stderr).trim().slice(0,1200));
-  if(r.error||r.status!==0){log('利润自动刷新失败，保留原数据，不阻断发布', r.error?r.error.message:('exit='+r.status), '| stdout tail:',String(r.stdout||'').trim().split('\n').slice(-2).join(' | ').slice(0,300));return null;}
-  return {ok:true};
+  for(let attempt=1;attempt<=2;attempt++){
+    log('开始利润情况自动刷新（领星90天成交价 + 最新库存/近7日销量）'+(attempt>1?' · 第2次尝试':''));
+    const r=spawnSync(NODE,['--env-file='+DSH_ENV, PROFIT_SCRIPT, '--apply'],{cwd:WORKSPACE,encoding:'utf8',timeout:600000});
+    if(r.stdout) log('利润刷新输出:',String(r.stdout).trim().split('\n').slice(-3).join(' | '));
+    if(r.stderr) log('利润刷新错误:',String(r.stderr).trim().slice(0,1200));
+    if(!r.error&&r.status===0) return {ok:true,attempt};
+    log('利润自动刷新失败（第'+attempt+'次），保留原数据', r.error?r.error.message:('exit='+r.status), '| stdout tail:',String(r.stdout||'').trim().split('\n').slice(-2).join(' | ').slice(0,300));
+    if(attempt===1){log('30 秒后重试利润刷新…');spawnSync(PY,['-c','import time; time.sleep(30)'],{timeout:40000});}
+  }
+  log('利润自动刷新两次均失败，保留原数据，不阻断发布');return null;
 }
 function runBuildZip(){
   try{
@@ -273,7 +277,8 @@ function acquireLock(){
       const st=fs.statSync(LOCK_FILE);const age=(Date.now()-st.mtimeMs)/1000;
       let pid=null;try{pid=Number(fs.readFileSync(LOCK_FILE,'utf8').trim());}catch{}
       let alive=false;if(pid){try{process.kill(pid,0);alive=true;}catch(e){alive=(e.code==='EPERM');}}
-      if(alive&&age<3600){log('已有更新流程在运行（PID '+pid+'，'+Math.round(age)+'s），本次退出避免并发写入');return false;}
+      // 任务最长执行时间 ≤20 分钟；锁超过 45 分钟一定视为陈旧（即使 PID 被复用）
+      if(alive&&age<2700){log('已有更新流程在运行（PID '+pid+'，'+Math.round(age)+'s），本次退出避免并发写入');return false;}
       log('发现过期锁文件（PID '+pid+' 不存活或超时），清理后继续');
     }
     fs.writeFileSync(LOCK_FILE,String(process.pid),'utf8');return true;
@@ -341,5 +346,8 @@ async function main(){
     process.exitCode=1;
   }
 }
+for(const sig of ['SIGINT','SIGTERM','SIGHUP','SIGBREAK']){try{process.on(sig,()=>{try{log('收到信号 '+sig+'，释放锁并退出');}catch{}releaseLock();process.exit(1);});}catch{}}
+process.on('uncaughtException',e=>{try{log('未捕获异常，释放锁并退出：'+String(e&&e.stack||e).slice(0,600));}catch{}releaseLock();process.exit(1);});
+process.on('unhandledRejection',e=>{try{log('未处理 Promise 拒绝，释放锁并退出：'+String(e&&e.stack||e).slice(0,600));}catch{}releaseLock();process.exit(1);});
 process.on('exit',releaseLock);
 main();
