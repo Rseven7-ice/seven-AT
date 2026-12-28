@@ -247,7 +247,7 @@
     var lastState = last ? (last.status === 'ok' ? '成功' : (last.status === 'partial' ? '部分成功' : '失败')) : '尚未执行';
     var currentDate = view.dataDates.length ? view.dataDates[view.dataDates.length - 1] : '—';
     var html = '<div class="cw-wrap">';
-    html += '<section class="cw-panel"><div class="cw-head"><div><h3>购物车巡检概览</h3><div class="cw-sub">每天 09:00 / 12:00 / 15:00 / 18:00（Asia/Shanghai）检查加拿大站价格形态</div></div><span class="cw-badge cw-' + (last && last.status === 'ok' ? 'normal' : 'pending') + '">' + (last && last.status === 'ok' ? '● 巡检正常' : '? 待确认') + '</span></div><div class="cw-kpis" style="margin-top:12px">';
+    html += '<section class="cw-panel"><div class="cw-head"><div><h3>购物车巡检概览（GitHub测试）</h3><div class="cw-sub">每天 09:00 / 12:00 / 15:00 / 18:00（Asia/Shanghai）检查加拿大站价格形态</div></div><span class="cw-badge cw-' + (last && last.status === 'ok' ? 'normal' : 'pending') + '">' + (last && last.status === 'ok' ? '● 巡检正常' : '? 待确认') + '</span></div><div class="cw-kpis" style="margin-top:12px">';
     html += '<div class="cw-kpi"><span>监控 ASIN</span><b>' + view.counts.total + '</b></div>';
     html += '<div class="cw-kpi cw-hot"><span>高优先级疑似掉购物车</span><b>' + view.counts.high + '</b></div>';
     html += '<div class="cw-kpi cw-hot"><span>疑似掉购物车</span><b>' + view.counts.out + '</b></div>';
