@@ -78,9 +78,21 @@ function main() {
     const st = run(['status', '--porcelain']);
     const dirty = String(st.stdout || '').trim().length > 0;
     if (!dirty) {
-      result.ok = true;
-      result.note = '无文件变化，无需提交';
-      log('GitHub 同步完成：无变化');
+      // 工作区干净不代表远程已收到：上次 push 可能失败，本地仍有领先 origin/main 的提交。
+      let ahead = 0;
+      try { const cnt = run(['rev-list', '--count', 'origin/main..main']); ahead = parseInt(String(cnt.stdout || '0').trim(), 10) || 0; } catch {}
+      if (ahead > 0) {
+        log('本地有 ' + ahead + ' 个提交尚未推送到远端，重试 push');
+        const push = run(['push', 'origin', 'main']);
+        if (push.status !== 0) throw new Error('git push 失败，退出码 ' + push.status);
+        result.ok = true;
+        result.note = '已补推 ' + ahead + ' 个待推送提交';
+        log('GitHub 同步完成：已补推待推送提交');
+      } else {
+        result.ok = true;
+        result.note = '无文件变化，无需提交';
+        log('GitHub 同步完成：无变化');
+      }
     } else {
       const d = new Date();
       const stamp = d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
