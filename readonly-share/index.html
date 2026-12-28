@@ -7871,6 +7871,13 @@ const STYLE=`<style>
 .sa-bar-col.late .sa-bar-fill:not(.zero){background:linear-gradient(180deg,#8cc8eb,#4a9bce)}
 .sa-bar-lab{font-size:12px;font-weight:650;margin-top:7px;color:#254a68}
 .sa-bar-arr{font-size:10.5px;color:var(--sa-mut)}
+.sa-bar-col[data-shipmonth]{cursor:pointer;border-radius:10px;transition:background-color .15s ease,transform .12s ease;outline:none}
+.sa-bar-col[data-shipmonth]:hover{background:rgba(0,119,200,.07)}
+.sa-bar-col[data-shipmonth]:hover .sa-bar-fill:not(.zero){filter:brightness(1.08)}
+.sa-bar-col[data-shipmonth]:active{transform:translateY(1px)}
+.sa-bar-col[data-shipmonth]:focus-visible{box-shadow:0 0 0 2px #2d8fd1;background:rgba(0,119,200,.07)}
+.sa-chart-hint{color:#2d8fd1;font-weight:600}
+@media(prefers-reduced-motion:reduce){.sa-bar-col[data-shipmonth]{transition:none}}
 .sa-mini{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
 .sa-mini thead th{position:static;cursor:default;background:#f2f7fb;color:#456177;font-weight:650;font-size:11px;text-align:right;padding:7px 8px;border-bottom:1px solid #dfe8f0;z-index:auto}
 .sa-mini tbody td{padding:6px 8px;border-bottom:1px solid #eef2f6;text-align:right;color:#24405a}
@@ -8058,11 +8065,11 @@ function paintChart(){
  const max=Math.max.apply(null,ships.concat([1]));
  const sum=ships.reduce((a,b)=>a+(b||0),0);
  const totalEl=$('sa-ship-total');if(totalEl)totalEl.textContent=nf(sum);
- let html='<div class="sa-chart-meta"><span>发货量（件）</span><span>峰值 '+nf(max)+' 件</span></div><div class="sa-bars" role="img" aria-label="2027 年 2 至 7 月发货排程柱状图">';
+ let html='<div class="sa-chart-meta"><span>发货量（件）</span><span>峰值 '+nf(max)+' 件 <span class="sa-chart-hint">· 点击柱子看明细</span></span></div><div class="sa-bars" role="group" aria-label="2027 年 2 至 7 月发货排程柱状图，点击柱子查看当月发货明细">';
  ships.forEach((v,i)=>{
   const cls=i===0?'urgent':i>=4?'late':'';
   const h=v?Math.max(2,Math.round(v/max*100)):2;
-  html+='<div class="sa-bar-col '+cls+'" title="'+(i+2)+' 月发货 '+nf(v)+' 件，'+(i+4)+' 月到仓">'
+  html+='<div class="sa-bar-col '+cls+'" data-shipmonth="'+(i+2)+'" data-arrival="'+(i+4)+'" role="button" tabindex="0" aria-label="查看 '+(i+2)+' 月发货明细：'+nf(v)+' 件，'+(i+4)+' 月到仓" title="'+(i+2)+' 月发货 '+nf(v)+' 件，'+(i+4)+' 月到仓 · 点击看明细">'
    +'<div class="sa-bar-val">'+(v?nf(v):'0')+'</div>'
    +'<div class="sa-bar-track"><div class="sa-bar-fill'+(v?'':' zero')+'" style="--i:'+i+';height:'+h+'%"></div></div>'
    +'<div class="sa-bar-lab">'+(i+2)+' 月</div><div class="sa-bar-arr">'+(i+4)+' 月到</div></div>';
@@ -8274,7 +8281,25 @@ function paintKb(){
  if(!state.kb)return;
  const key=state.kb,skus=(data.skus||[]).slice(),t=data.totals||{},monthly=data.monthly||[];
  let title='',sub='',cards=[],bars='',table='';
- if(key==='gap'){
+ const shipm=/^shipm-(\d+)$/.exec(String(key||''));
+ if(shipm){
+  const m=Number(shipm[1]),idx=m-2,arrM=m+2;
+  const shipsTot=t.ships||[];
+  const yearTot=shipsTot.reduce((a,b)=>a+(b||0),0);
+  const rows=skus.filter(s=>Number(((s.ships||[])[idx])||0)>0).sort((a,b)=>((b.ships||[])[idx]||0)-((a.ships||[])[idx]||0));
+  const tot=rows.reduce((a,s)=>a+Number((s.ships||[])[idx]||0),0);
+  const row=tot?null:(data.monthly||[]).find(x=>monthNum(x.month)===arrM);
+  title=m+' 月发货明细';
+  sub='当月发货 '+nf(tot)+' 件 · 共 '+rows.length+' 款 SKU · '+arrM+' 月到仓；按当月发货件数从高到低排序';
+  cards=[['当月发货',nf(tot)+' 件'],['涉及 SKU',rows.length+' 款'],['占全年发货',(yearTot?(tot/yearTot*100).toFixed(1):'0.0')+'%'],['其中 FBA 为 0',nf(rows.filter(s=>!s.fbaTotal).length)+' 款']];
+  const headers=['SKU','类型','当月发货','占全年','FBA 合计','首次断货','风险','备注'];
+  if(!rows.length){
+   table='<div class="sa-empty">'+m+' 月没有发货计划（0 件）'+(row?'；该月到仓 '+nf(row.arrival)+' 件，计划销量 '+nf(row.demand)+' 件，月末库存 '+nf(row.ending)+' 件、安全线差额 '+(row.buffer>0?'+':'')+nf(row.buffer)+' 件。':'。')+'</div>';
+  }else{
+   table=kbTable(headers,rows,function(s){const v=Number((s.ships||[])[idx])||0;return [esc(s.sku),esc(s.type||'—'),'<b>'+nf(v)+'</b>',(yearTot?(v/yearTot*100).toFixed(1):'0.0')+'%',nf(s.fbaTotal),s.firstOut?esc(s.firstOut)+' 月':'—',riskBadge(s.risk),esc(s.note||'—')];});
+   table='<div class="sa-sub" style="margin-top:2px">合计 '+nf(tot)+' 件 · '+rows.length+' 款；其中 FBA 为 0 的 '+nf(rows.filter(s=>!s.fbaTotal).length)+' 款、高风险 '+nf(rows.filter(s=>s.risk==='高').length)+' 款</div>'+table;
+  }
+ }else if(key==='gap'){
   const rows=skus.filter(s=>(s.gap||0)>0).sort((a,b)=>(b.gap||0)-(a.gap||0));
   title='2027 缺口明细';sub='共 '+rows.length+' 款 SKU 存在缺口，按缺口件数从大到小排列；合计缺口 '+nf(t.gap)+' 件';
   cards=[['缺口 SKU',rows.length+' 款'],['缺口合计',nf(t.gap)+' 件'],['最大单款缺口',nf(Math.max(...rows.map(s=>s.gap||0)))+' 件'],['平均缺口',nf(rows.length?Math.round(t.gap/rows.length):0)+' 件/款']];
@@ -8367,6 +8392,11 @@ function bind(){
  const kmask=$('sa-kb-mask'),kclose=$('sa-kb-close');
  if(kmask)kmask.addEventListener('click',closeKb);
  if(kclose)kclose.addEventListener('click',closeKb);
+ const chart=$('sa-chart');
+ if(chart){
+  chart.addEventListener('click',e=>{const col=e.target.closest('.sa-bar-col[data-shipmonth]');if(col)openKb('shipm-'+col.dataset.shipmonth,col);});
+  chart.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const col=e.target.closest('.sa-bar-col[data-shipmonth]');if(!col)return;e.preventDefault();openKb('shipm-'+col.dataset.shipmonth,col);});
+ }
 }
 function sortBy(key){
  if(state.sort===key)state.dir=-state.dir;
