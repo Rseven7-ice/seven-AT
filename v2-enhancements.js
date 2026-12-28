@@ -632,4 +632,3 @@
   V2._diagnostics = function () { return { version: V2.version, module: activeModule(), ctx: V2.ctx(), profitMissing: activeModule() === "profitdetail" }; };
 
 })();
-
