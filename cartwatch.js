@@ -1,4 +1,3 @@
-// local-codex-e2e-test 1798453948
 (function (global) {
   'use strict';
 
