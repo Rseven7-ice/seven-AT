@@ -2,8 +2,8 @@
   "schema": 1,
   "repo": "Rseven7-ice/seven-AT",
   "branch": "codex-v2",
-  "publishedAt": "2026-12-28T10:14:46.046Z",
-  "fingerprint": "744c99f9ae70afe55700b6221b74c303493a02877577a5ab492f28ffd85d26df",
+  "publishedAt": "2026-12-28T10:19:56.571Z",
+  "fingerprint": "2d998c0d2d32b1a4afaa94661694b0084acfb3c045688a1d75cbf628cd7a5181",
   "templateMtime": "2026-12-28T08:41:25.745Z",
   "files": {
     "cart_watch_alerts.json": {
@@ -28,11 +28,15 @@
     },
     "cartwatch.js": {
       "bytes": 23254,
-      "sha256": "8891bd8c142ae98bc9c38c0a1fa9eff6c3ace100a8426be71d07aedbed534d97"
+      "sha256": "9803d8f36e222be481a9dcd859f8c25d22457842b3a939625f3a9d7229f2eee8"
+    },
+    "index.html": {
+      "bytes": 2694783,
+      "sha256": "fed4f547e688ab16401e8bdeaf30e61d41247d336e6411ca73a674a99f0cfd75"
     },
     "v2-enhancements.js": {
       "bytes": 37018,
-      "sha256": "1041a61d88413db88336c1a8a95aa84faabfff9ad3f68ade6f20201ff048d62f"
+      "sha256": "78d141f8f46a6f9b667f2f47f3eebf5a6130da96c797f0b3230387ccaa68fddf"
     }
   }
 }
