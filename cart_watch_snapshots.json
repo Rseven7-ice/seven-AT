@@ -126,9 +126,19 @@
         "data_date_max": "2026-12-27",
         "failures": [],
         "duration_ms": 2111
+      },
+      {
+        "run_id": "ed97ff3d-bb6e-4246-9645-476629d28a1e",
+        "checked_at": "2026-12-29T17:50:01+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-27",
+        "failures": [],
+        "duration_ms": 2766
       }
     ],
-    "updated_at": "2026-12-29T15:00:01+08:00"
+    "updated_at": "2026-12-29T17:50:01+08:00"
   },
   "records": [
     {
