@@ -6851,11 +6851,11 @@ function sfRender(){
    if(state.loading||disposed||!host.getClientRects().length)return;
    update({loading:true,loadError:''});
    try{
-    const {products,prices,bands,links,fba}=await call({action:'load'});
+    const {products,fba,fbaAge,bands,prices,links}=await call({action:'load'});
     const model={products,prices,bands};
     if(!validModel(model))throw Error(t('invalidModel'));
     // Read the current draft after await, including edits made in flight.
-    update({model,fba,links:links||{},x:fillDefaults(state.x,model,manualPrice),loaded:clock(),loading:false});
+    update({model,fba,fbaAge,links:links||{},x:fillDefaults(state.x,model,manualPrice),loaded:clock(),loading:false});
    }catch(e){update({loading:false,loadError:message(e)})}
   }
   async function flush(){
