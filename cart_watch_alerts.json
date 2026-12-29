@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2026-12-28T18:00:00+08:00",
+    "updated_at": "2026-12-29T17:50:01+08:00",
     "note": "疑似风险，不等于已确认掉购物车；最终需 Seller Central Buy Box 或 SP-API 核验。"
   },
   "alerts": [
@@ -9,40 +9,43 @@
       "event_key": "B0GHQMWCLJ:price:2026-12-25:2026-12-26",
       "asin": "B0GHQMWCLJ",
       "type": "price",
-      "status": "active",
+      "status": "resolved",
       "title": "价格变化",
       "reason": "价格形态相对上一数据日发生变化",
       "from_date": "2026-12-25",
       "to_date": "2026-12-26",
       "started_at": "2026-12-28T16:45:11+08:00",
       "last_seen_at": "2026-12-28T18:00:00+08:00",
-      "created_at": "2026-12-28T16:45:11+08:00"
+      "created_at": "2026-12-28T16:45:11+08:00",
+      "resolved_at": "2026-12-29T09:00:01+08:00"
     },
     {
       "event_key": "B0GHR29KVR:price:2026-12-25:2026-12-26",
       "asin": "B0GHR29KVR",
       "type": "price",
-      "status": "active",
+      "status": "resolved",
       "title": "价格变化",
       "reason": "价格形态相对上一数据日发生变化",
       "from_date": "2026-12-25",
       "to_date": "2026-12-26",
       "started_at": "2026-12-28T16:45:11+08:00",
       "last_seen_at": "2026-12-28T18:00:00+08:00",
-      "created_at": "2026-12-28T16:45:11+08:00"
+      "created_at": "2026-12-28T16:45:11+08:00",
+      "resolved_at": "2026-12-29T09:00:01+08:00"
     },
     {
       "event_key": "B0GHQHVYN1:out:2026-12-25:2026-12-26",
       "asin": "B0GHQHVYN1",
       "type": "out",
-      "status": "active",
+      "status": "resolved",
       "title": "疑似掉购物车",
       "reason": "展示 / Deal / Prime 价格全部为空，疑似掉购物车",
       "from_date": "2026-12-25",
       "to_date": "2026-12-26",
       "started_at": "2026-12-28T16:45:11+08:00",
       "last_seen_at": "2026-12-28T18:00:00+08:00",
-      "created_at": "2026-12-28T16:45:11+08:00"
+      "created_at": "2026-12-28T16:45:11+08:00",
+      "resolved_at": "2026-12-29T09:00:01+08:00"
     },
     {
       "event_key": "B0H3P9S7V7:price:2026-12-25:2026-12-26",
@@ -61,27 +64,30 @@
       "event_key": "B0GJQ6L5MG:out:2026-12-25:2026-12-26",
       "asin": "B0GJQ6L5MG",
       "type": "out",
-      "status": "active",
+      "status": "resolved",
       "title": "疑似掉购物车",
       "reason": "展示 / Deal / Prime 价格全部为空，疑似掉购物车",
       "from_date": "2026-12-25",
       "to_date": "2026-12-26",
       "started_at": "2026-12-28T16:45:11+08:00",
       "last_seen_at": "2026-12-28T18:00:00+08:00",
-      "created_at": "2026-12-28T16:45:11+08:00"
+      "created_at": "2026-12-28T16:45:11+08:00",
+      "resolved_at": "2026-12-29T09:00:01+08:00",
+      "resolved_reason": "价格从空白恢复为有效价格"
     },
     {
       "event_key": "B0GHQVHTMW:price:2026-12-25:2026-12-26",
       "asin": "B0GHQVHTMW",
       "type": "price",
-      "status": "active",
+      "status": "resolved",
       "title": "价格变化",
       "reason": "价格形态相对上一数据日发生变化",
       "from_date": "2026-12-25",
       "to_date": "2026-12-26",
       "started_at": "2026-12-28T16:45:11+08:00",
       "last_seen_at": "2026-12-28T18:00:00+08:00",
-      "created_at": "2026-12-28T16:45:11+08:00"
+      "created_at": "2026-12-28T16:45:11+08:00",
+      "resolved_at": "2026-12-29T09:00:01+08:00"
     },
     {
       "event_key": "B0GHQMPYKT:promo:2026-12-25:2026-12-26",
@@ -97,6 +103,45 @@
       "created_at": "2026-12-28T16:45:11+08:00",
       "resolved_at": "2026-12-28T16:45:11+08:00",
       "resolved_reason": "价格从空白恢复为有效价格"
+    },
+    {
+      "event_key": "B0H3P9S7V7:out:2026-12-26:2026-12-27",
+      "asin": "B0H3P9S7V7",
+      "type": "out",
+      "status": "active",
+      "title": "疑似掉购物车",
+      "reason": "展示 / Deal / Prime 价格全部为空，疑似掉购物车",
+      "from_date": "2026-12-26",
+      "to_date": "2026-12-27",
+      "started_at": "2026-12-29T09:00:01+08:00",
+      "last_seen_at": "2026-12-29T09:00:01+08:00",
+      "created_at": "2026-12-29T09:00:01+08:00"
+    },
+    {
+      "event_key": "B0GXYSYYBC:out:2026-12-26:2026-12-27",
+      "asin": "B0GXYSYYBC",
+      "type": "out",
+      "status": "active",
+      "title": "疑似掉购物车",
+      "reason": "展示 / Deal / Prime 价格全部为空，疑似掉购物车",
+      "from_date": "2026-12-26",
+      "to_date": "2026-12-27",
+      "started_at": "2026-12-29T09:00:01+08:00",
+      "last_seen_at": "2026-12-29T17:50:01+08:00",
+      "created_at": "2026-12-29T09:00:01+08:00"
+    },
+    {
+      "event_key": "B0GHQMPYKT:out:2026-12-26:2026-12-27",
+      "asin": "B0GHQMPYKT",
+      "type": "out",
+      "status": "active",
+      "title": "疑似掉购物车",
+      "reason": "展示 / Deal / Prime 价格全部为空，疑似掉购物车",
+      "from_date": "2026-12-26",
+      "to_date": "2026-12-27",
+      "started_at": "2026-12-29T09:00:01+08:00",
+      "last_seen_at": "2026-12-29T17:50:01+08:00",
+      "created_at": "2026-12-29T09:00:01+08:00"
     }
   ]
 }
