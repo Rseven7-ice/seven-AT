@@ -1805,6 +1805,23 @@ body .app .sidebar .nav::-webkit-scrollbar-thumb{background:#4c7fa2;border-radiu
 .pp-link-lg{white-space:nowrap;cursor:pointer}
 .pp-link-lg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .pp-link-chart{position:relative;padding:2px 18px 4px}
+.pp-link-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px}
+.pp-link-charts>.pp-link-chart{padding:8px 10px 10px;border:1px solid #e1edf6;border-radius:11px;background:#fff;min-width:0}
+.pp-link-chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 4px;padding:0 2px}
+.pp-link-chart-title{font-size:13px;font-weight:800;color:#174969}
+.pp-link-chart-unit{font-size:10.5px;color:#8096a8}
+.pp-link-chart-tip{display:none;position:absolute;z-index:5;pointer-events:none;background:#143552;color:#fff;padding:7px 9px;border-radius:8px;font-size:11px;line-height:1.55;box-shadow:0 6px 18px rgba(20,45,74,.18);max-width:250px}
+.pp-link-chart-tip.show{display:block}
+.pp-link-chart-tip b{display:block;margin-bottom:3px;font-size:11.5px}
+.pp-link-chart-tip .row{display:flex;justify-content:space-between;gap:14px;white-space:nowrap}
+.pp-link-chart-tip .row i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.pp-link-chart-tip.focus{min-width:200px;max-width:280px;background:#0f2f49;border:1px solid rgba(125,190,235,.35);box-shadow:0 8px 22px rgba(10,32,55,.28);padding:10px 12px}
+.pp-link-chart-tip.focus b{font-size:11.5px;color:#bcd9f0;margin-bottom:5px}
+.pp-link-chart-tip .lk-metric{border-top:1px solid rgba(255,255,255,.16);margin-top:5px;padding-top:5px;font-size:12px;align-items:baseline}
+.pp-link-chart-tip .lk-val{font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.pp-link-chart-tip .lk-sub{font-size:10px;color:rgba(210,230,245,.62);margin-top:3px}
+.pp-link-chart-tip .lk-sku{font-weight:800}
+.pp-link-chart-tip .lk-focus-tag{font-size:10px;color:#8fd2ff;border:1px solid rgba(143,210,255,.35);border-radius:999px;padding:1px 6px}
 .pp-link-chart svg{display:block;width:100%;height:auto;overflow:visible}
 .pp-link-tip{display:none;position:absolute;z-index:5;pointer-events:none;background:#143552;color:#fff;padding:7px 9px;border-radius:8px;font-size:11px;line-height:1.55;box-shadow:0 6px 18px rgba(20,45,74,.18);max-width:250px}
 .pp-link-tip.show{display:block}
@@ -1854,7 +1871,7 @@ body .app .sidebar .nav::-webkit-scrollbar-thumb{background:#4c7fa2;border-radiu
 @media(max-width:720px){.pp-lf-cells{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-link-focus{margin:2px 10px 8px}}
 @media(prefers-reduced-motion:reduce){.pp-link-focus{animation:none}}
 @media(max-width:900px){.pp-link-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-link-bottom{grid-template-columns:1fr}}
-@media(max-width:640px){.pp-link-tabs{padding:10px 12px 4px}.pp-link-summary{margin:0 12px 10px}.pp-link-chart{padding:2px 10px 4px}.pp-link-bottom{padding:0 12px 6px}.pp-link-legend{margin:0 12px 2px}}
+@media(max-width:640px){.pp-link-tabs{padding:10px 12px 4px}.pp-link-summary{margin:0 12px 10px}.pp-link-chart{padding:2px 10px 4px}.pp-link-charts{grid-template-columns:1fr}.pp-link-bottom{padding:0 12px 6px}.pp-link-legend{margin:0 12px 2px}}
 
 #sg-export-xlsx{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}
 #sg-export-xlsx:hover{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
@@ -5359,7 +5376,7 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-30T07:21:11.696Z","source"
     {key:'adConv', name:'广告转化', unit:'%', conv:true}
   ];
   var LINK_PALETTE=['#0077c8','#e07b26','#1b9e77','#7b5cc8','#d64c68','#2d8f96','#b58a2b','#5b7fa8','#9673a8','#3d7a5c','#c05a2e','#3a6ea5','#a86b2d','#4f8f6f','#8d4f7a','#2f7f99','#b55b5b','#6e7d3a','#7a6bb0','#4d8f9a'];
-  var linkState={cat:null, metric:'natClicks', selected:{}, hidden:{}, focus:null, _escHandler:null};
+  var linkState={cat:null, metrics:['natClicks'], selected:{}, hidden:{}, focus:null, _escHandler:null};
   function linkMetricValue(sk,d,key){
     var v=trendVals(sk,d);
     return v[key];
@@ -5367,6 +5384,25 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-30T07:21:11.696Z","source"
   function linkFmt(v,metric){if(v==null||!isFinite(v))return '—';return metric&&metric.conv?nf(v,2)+'%':nf(v,0)}
   function linkDaysFor(sk){return trendDays(sk)}
   function linkDayFor(sk,date){var ds=linkDaysFor(sk);for(var i=0;i<ds.length;i++){if(ds[i].date===date)return ds[i]}return null}
+  function linkSelectedMetrics(){
+    var picked=LINK_METRICS.filter(function(m){return linkState.metrics&&linkState.metrics.indexOf(m.key)>=0});
+    if(!picked.length){picked=[LINK_METRICS[0]];linkState.metrics=[picked[0].key]}
+    return picked;
+  }
+  function linkMetricChartSvg(metric,sub,days,colorOf,focusSku,linkCat){
+    var W=620,H=320,pl=46,pr=18,pt=18,pb=32,iw=W-pl-pr,ih=H-pt-pb;
+    var vals=[];(focusSku?sub.filter(function(sk){return sk.sku===focusSku}):sub).forEach(function(sk){linkDaysFor(sk).forEach(function(d){var v=linkMetricValue(sk,d,metric.key);if(v!=null&&isFinite(v))vals.push(Number(v))})});
+    var maxV=Math.max(1,Math.max.apply(null,vals.length?vals:[1])*1.15);if(metric.conv&&!focusSku)maxV=Math.max(100,maxV);maxV=Math.ceil(maxV/5)*5;
+    var x=function(i){return pl+iw*(days.length>1?i/(days.length-1):.5)};
+    var y=function(v){return pt+ih-(Number(v)/maxV)*ih};
+    var grid='';for(var gi=0;gi<=4;gi++){var gv=maxV*gi/4;grid+='<line x1="'+pl+'" y1="'+y(gv).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y(gv).toFixed(1)+'" stroke="#e4edf5"/><text x="'+(pl-9)+'" y="'+(y(gv)+4).toFixed(1)+'" text-anchor="end" fill="#7b93a8" font-size="11">'+(metric.conv?nf(gv,0)+'%':nf(gv,0))+'</text>'}
+    var xlabels=days.map(function(d,i){return '<text x="'+x(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="#7b93a8" font-size="11">'+d.date.slice(5)+'</text>'}).join('');
+    var series='',hits='',clipId='pp-link-clip-'+metric.key;
+    sub.forEach(function(sk){var color=colorOf[sk.sku];var focusOn=!!focusSku&&focusSku===sk.sku;var dim=!!focusSku&&!focusOn;var pts=[];days.forEach(function(d0,i){var d=linkDayFor(sk,d0.date)||d0;var v=linkMetricValue(sk,d,metric.key);if(v==null||!isFinite(v))return;var vy=dim?Math.max(0,Math.min(maxV,v)):v;pts.push([x(i),y(vy),v,i])});if(!pts.length)return;var path=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');series+='<path class="pp-link-line'+(focusOn?' focus':'')+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(focusOn?'3.4':'1.9')+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+(dim?'.15':(focusOn?'1':'.86'))+'"'+(dim?' clip-path="url(#'+clipId+')"':'')+'/>';pts.forEach(function(p){series+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(focusOn?'4.2':'2.8')+'" fill="#fff" stroke="'+color+'" stroke-width="'+(focusOn?'2.3':'1.7')+'" opacity="'+(dim?'.15':'1')+'"><title>'+esc(sk.sku)+' '+esc(days[p[3]].date)+' '+metric.name+' '+linkFmt(p[2],metric)+'</title></circle>'});hits+='<path class="pp-link-hit" data-link-line="'+esc(sk.sku)+'" d="'+path+'" fill="none" stroke="#000" stroke-opacity="0" stroke-width="'+(focusOn?'20':'14')+'" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:stroke;cursor:pointer"><title>点击'+(focusOn?'退出放大':'放大查看')+' '+esc(sk.sku)+'</title></path>'});
+    var clipDef='<defs><clipPath id="'+clipId+'"><rect x="'+pl+'" y="'+pt+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
+    var guide='<line class="pp-link-guide" data-link-guide="'+metric.key+'" x1="0" x2="0" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="#9fb6c9" stroke-dasharray="3 3" opacity="0"/>';
+    return '<svg class="'+(focusSku?'is-focus':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(linkCat)+' '+esc(metric.name)+' SKU趋势对比">'+clipDef+grid+guide+series+hits+xlabels+'</svg>';
+  }
   function renderLinkTrends(){
     var section=document.getElementById('pp-link-section');if(!section)return;
     var all=rows();if(!all.length)return;
@@ -5375,9 +5411,10 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-30T07:21:11.696Z","source"
     if(catsArr.indexOf(linkCat)<0)linkCat=catsArr[0]||'';
     linkState.cat=linkCat;state.linkCat=linkCat;
     var list=all.filter(function(sk){return sk._cat===linkCat});
-    // stable order by selected metric total desc
-    var metricSel=LINK_METRICS.filter(function(m){return m.key===linkState.metric})[0]||LINK_METRICS[0];
-    function totalFor(sk){return linkDaysFor(sk).reduce(function(t,d){var v=linkMetricValue(sk,d,linkState.metric);return t+(Number(v)||0)},0)}
+    // stable order by the first selected metric total desc
+    var selectedMetrics=linkSelectedMetrics();
+    var primaryMetric=selectedMetrics[0];
+    function totalFor(sk){return linkDaysFor(sk).reduce(function(t,d){var v=linkMetricValue(sk,d,primaryMetric.key);return t+(Number(v)||0)},0)}
     var sorted=list.slice().sort(function(a,b){return totalFor(b)-totalFor(a)||String(a.sku).localeCompare(String(b.sku))});
     var colorOf={};sorted.forEach(function(sk,i){colorOf[sk.sku]=LINK_PALETTE[i%LINK_PALETTE.length]});
     if(!linkState.selected[linkCat])linkState.selected[linkCat]=list.map(function(sk){return sk.sku});
@@ -5392,72 +5429,72 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-30T07:21:11.696Z","source"
     var totalAd=list.reduce(function(t,sk){return t+linkDaysFor(sk).reduce(function(a,d){return a+(Number(d.adClicks)||0)},0)},0);
     var summary='<div class="pp-link-sum"><span>当前链接</span><b>'+esc(linkCat)+'</b></div><div class="pp-link-sum"><span>SKU 数</span><b>'+list.length+'</b></div><div class="pp-link-sum"><span>近7天自然点击</span><b>'+nf(totalNat,0)+'</b></div><div class="pp-link-sum"><span>近7天广告点击</span><b>'+nf(totalAd,0)+'</b></div>';
     var tabs='<div class="pp-link-tabs"><span class="lab">链接</span>'+catsArr.map(function(c){return '<button type="button" class="pp-link-tab'+(c===linkCat?' on':'')+'" data-link-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
-    var mets='<div class="pp-link-metrics"><span class="lab" style="font-size:11px;color:#7890a4;margin-right:2px">指标</span>'+LINK_METRICS.map(function(m){return '<button type="button" class="pp-link-met'+(m.key===linkState.metric?' on':'')+'" data-link-metric="'+m.key+'">'+m.name+'</button>'}).join('')+'</div>';
+    var mets='<div class="pp-link-metrics"><span class="lab" style="font-size:11px;color:#7890a4;margin-right:2px">指标（可多选）</span>'+LINK_METRICS.map(function(m){return '<button type="button" class="pp-link-met'+(linkState.metrics.indexOf(m.key)>=0?' on':'')+'" data-link-metric="'+m.key+'" aria-pressed="'+(linkState.metrics.indexOf(m.key)>=0?'true':'false')+'">'+m.name+'</button>'}).join('')+'</div>';
     var skuButtons=sorted.map(function(sk){var on=selected.indexOf(sk.sku)>=0;return '<button type="button" class="pp-link-sku '+(on?'on':'off')+'" data-link-sku="'+esc(sk.sku)+'" title="点击显示/隐藏 '+esc(sk.sku)+'"><i style="background:'+colorOf[sk.sku]+'"></i>'+esc(sk.sku)+'</button>'}).join('');
     var legend=sub.map(function(sk){return '<span class="pp-link-lg'+(focusSku===sk.sku?' on':'')+'" data-link-sku="'+esc(sk.sku)+'"><i style="background:'+colorOf[sk.sku]+'"></i>'+esc(sk.sku)+'</span>'}).join('');
     var focusBox='';
     if(focusSku){
       var fsk=sub.filter(function(sk){return sk.sku===focusSku})[0];
       if(fsk){
-        var tiles=LINK_METRICS.map(function(mm){var sum=0,n=0;days.forEach(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,mm.key):null;if(v!=null&&isFinite(v)){sum+=Number(v);n++}});var val=mm.conv?(n?sum/n:null):sum;return '<div class="pp-lf-cell'+(mm.key===linkState.metric?' cur':'')+'"><span class="k">'+mm.name+'</span><b>'+linkFmt(val,mm)+'</b><i>'+(mm.conv?'7日均值':'7日合计')+'</i></div>'}).join('');
-        var daily=days.map(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,linkState.metric):null;return '<div class="pp-lf-day'+(v==null?' miss':'')+'"><span>'+esc(d0.date.slice(5))+'</span><b>'+linkFmt(v,metricSel)+'</b></div>'}).join('');
-        focusBox='<div class="pp-link-focus" id="pp-link-focus"><div class="pp-lf-head"><span class="pp-lf-dot" style="background:'+colorOf[fsk.sku]+'"></span><span class="pp-lf-sku">'+esc(fsk.sku)+'</span><span class="pp-lf-badge">已放大 · 聚焦单条</span><button type="button" class="pp-lf-exit" data-link-unfocus="1" aria-label="退出放大">✕ 退出放大</button></div><div class="pp-lf-cells">'+tiles+'</div><div class="pp-lf-daily"><span class="pp-lf-dlabel">'+metricSel.name+' · 逐日</span>'+daily+'</div><div class="pp-lf-hint">纵轴已按该 SKU 数值重新缩放，其他折线变淡；点击其他线可切换，点同一条或按 Esc 退出。</div></div>';
+        var tiles=LINK_METRICS.map(function(mm){var sum=0,n=0;days.forEach(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,mm.key):null;if(v!=null&&isFinite(v)){sum+=Number(v);n++}});var val=mm.conv?(n?sum/n:null):sum;return '<div class="pp-lf-cell'+(linkState.metrics.indexOf(mm.key)>=0?' cur':'')+'"><span class="k">'+mm.name+'</span><b>'+linkFmt(val,mm)+'</b><i>'+(mm.conv?'7日均值':'7日合计')+'</i></div>'}).join('');
+        var dailyGroups=selectedMetrics.map(function(mm){var daily=days.map(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,mm.key):null;return '<div class="pp-lf-day'+(v==null?' miss':'')+'"><span>'+esc(d0.date.slice(5))+'</span><b>'+linkFmt(v,mm)+'</b></div>'}).join('');return '<div class="pp-lf-daily"><span class="pp-lf-dlabel">'+mm.name+' · 逐日</span>'+daily+'</div>'}).join('');
+        focusBox='<div class="pp-link-focus" id="pp-link-focus"><div class="pp-lf-head"><span class="pp-lf-dot" style="background:'+colorOf[fsk.sku]+'"></span><span class="pp-lf-sku">'+esc(fsk.sku)+'</span><span class="pp-lf-badge">已放大 · 聚焦单条</span><button type="button" class="pp-lf-exit" data-link-unfocus="1" aria-label="退出放大">✕ 退出放大</button></div><div class="pp-lf-cells">'+tiles+'</div>'+dailyGroups+'<div class="pp-lf-hint">每张指标图都已按该 SKU 数值重新缩放，其他折线变淡；点击其他线可切换，点同一条或按 Esc 退出。</div></div>';
       }
     }
-    // chart geometry
-    var W=1100,H=360,pl=48,pr=22,pt=22,pb=34,iw=W-pl-pr,ih=H-pt-pb;
-    var vals=[];(focusSku?sub.filter(function(sk){return sk.sku===focusSku}):sub).forEach(function(sk){linkDaysFor(sk).forEach(function(d){var v=linkMetricValue(sk,d,linkState.metric);if(v!=null&&isFinite(v))vals.push(Number(v))})});
-    var maxV=Math.max(1,Math.max.apply(null,vals.length?vals:[1])*1.15);if(metricSel.conv&&!focusSku)maxV=Math.max(100,maxV);
-    maxV=Math.ceil(maxV/5)*5;
-    var x=function(i){return pl+iw*(days.length>1?i/(days.length-1):.5)};
-    var y=function(v){return pt+ih-(Number(v)/maxV)*ih};
-    var grid='';for(var gi=0;gi<=4;gi++){var gv=maxV*gi/4;grid+='<line x1="'+pl+'" y1="'+y(gv).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y(gv).toFixed(1)+'" stroke="#e4edf5"/><text x="'+(pl-10)+'" y="'+(y(gv)+4).toFixed(1)+'" text-anchor="end" fill="#7b93a8" font-size="12">'+(metricSel.conv?nf(gv,0)+'%':nf(gv,0))+'</text>'}
-    var xlabels=days.map(function(d,i){return '<text x="'+x(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" fill="#7b93a8" font-size="12">'+d.date.slice(5)+'</text>'}).join('');
-    var series='',hits='';sub.forEach(function(sk){var color=colorOf[sk.sku];var focusOn=!!focusSku&&focusSku===sk.sku;var dim=!!focusSku&&!focusOn;var pts=[];days.forEach(function(d0,i){var d=linkDayFor(sk,d0.date)||d0;var v=linkMetricValue(sk,d,linkState.metric);if(v==null||!isFinite(v))return;var vy=dim?Math.max(0,Math.min(maxV,v)):v;pts.push([x(i),y(vy),v,i])});if(!pts.length)return;var path=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');series+='<path class="pp-link-line'+(focusOn?' focus':'')+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(focusOn?'3.6':'2')+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+(dim?'.15':(focusOn?'1':'.86'))+'"'+(dim?' clip-path="url(#pp-link-clip)"':'')+'/>';pts.forEach(function(p){series+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(focusOn?'4.4':'3')+'" fill="#fff" stroke="'+color+'" stroke-width="'+(focusOn?'2.4':'1.8')+'" opacity="'+(dim?'.15':'1')+'"><title>'+esc(sk.sku)+' '+esc(days[p[3]].date)+' '+metricSel.name+' '+linkFmt(p[2],metricSel)+'</title></circle>'});hits+='<path class="pp-link-hit" data-link-line="'+esc(sk.sku)+'" d="'+path+'" fill="none" stroke="#000" stroke-opacity="0" stroke-width="'+(focusOn?'20':'14')+'" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:stroke;cursor:pointer"><title>点击'+(focusOn?'退出放大':'放大查看')+' '+esc(sk.sku)+'</title></path>'});
-    var clipDef='<defs><clipPath id="pp-link-clip"><rect x="'+pl+'" y="'+pt+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
-    var guide='<line id="pp-link-guide" x1="0" x2="0" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="#9fb6c9" stroke-dasharray="3 3" opacity="0"/>';
-    var svg='<svg class="'+(focusSku?'is-focus':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(linkCat)+' '+metricSel.name+' SKU趋势对比">'+clipDef+grid+guide+series+hits+xlabels+'</svg>';
-    var info='<div class="pp-link-bottom"><div class="pp-link-panel"><h3>显示 SKU</h3><p>默认展示当前链接内全部 SKU；点击按钮显示或隐藏。每个 SKU 一条线。</p><div class="pp-link-skus">'+skuButtons+'</div><div class="pp-link-actions"><button type="button" class="pp-link-act" data-link-act="all">全选</button><button type="button" class="pp-link-act" data-link-act="nonzero">只看有数据</button><button type="button" class="pp-link-act" data-link-act="none">至少保留 1 个</button></div></div><div class="pp-link-panel"><h3>这张图的读法</h3><p>纵轴：'+metricSel.name+'（'+(metricSel.conv?'%':'次/天')+'）　横轴：近7天（'+days[0].date.slice(5)+' ~ '+days[days.length-1].date.slice(5)+'）</p><p>'+(focusSku?'<b>当前已放大 '+esc(focusSku)+'。</b>鼠标移到图上任意一天，可查看该 SKU 当日该指标的数值；点击其他折线可切换聚焦，点同一条线或按 Esc 退出放大。':'<b>第一眼先看头部 SKU 的线是否持续高于其他 SKU，再看异常拐点。</b>鼠标移到图上任意一天，可查看该日各 SKU 的数值明细；<b>点击任意一条折线可放大聚焦该 SKU</b>；点击下方 SKU 可隐藏或显示对应折线。')+'</p></div></div>';
-    section.innerHTML='<div class="pp-link-head"><div><h3>链接内 SKU 趋势对比</h3><span class="pp-link-sub">先选链接，再看链接里每一个 SKU 的近7天趋势；点击 SKU 可查看右侧详情</span></div><div><span class="pp-link-sub">产品表现 · 链接对比</span></div></div>'+tabs+mets+'<div class="pp-link-summary">'+summary+'</div><div class="pp-link-legend">'+legend+'</div>'+focusBox+'<div class="pp-link-chart">'+svg+'<div class="pp-link-tip" id="pp-link-tip"></div></div>'+info+'<div class="pp-link-note">近7天周期：'+(PP&&PP.meta&&PP.meta.trend?PP.meta.trend.start+' ~ '+PP.meta.trend.end:'—')+'（不含更新当日）· 当前链接 '+esc(linkCat)+' · 显示 '+sub.length+' / '+list.length+' 个 SKU · 每一张图只展示一个指标，颜色对应 SKU。</div>';
+    // 每个已选指标独立一张图、独立纵轴和独立悬停提示
+    var charts='<div class="pp-link-charts">'+selectedMetrics.map(function(mm){
+      return '<div class="pp-link-chart" data-link-chart="'+mm.key+'">'+
+        '<div class="pp-link-chart-head"><span class="pp-link-chart-title">'+mm.name+'</span><span class="pp-link-chart-unit">'+(mm.conv?'%':'次/天')+'</span></div>'+
+        linkMetricChartSvg(mm,sub,days,colorOf,focusSku,linkCat)+
+        '<div class="pp-link-chart-tip" data-link-tip="'+mm.key+'" aria-hidden="true"></div>'+
+      '</div>';
+    }).join('')+'</div>';
+    var info='<div class="pp-link-bottom"><div class="pp-link-panel"><h3>显示 SKU</h3><p>每张图里每个 SKU 一条线，颜色在各指标图之间保持一致；点击按钮显示或隐藏。</p><div class="pp-link-skus">'+skuButtons+'</div><div class="pp-link-actions"><button type="button" class="pp-link-act" data-link-act="all">全选</button><button type="button" class="pp-link-act" data-link-act="nonzero">只看有数据</button><button type="button" class="pp-link-act" data-link-act="none">至少保留 1 个</button></div></div><div class="pp-link-panel"><h3>这些图的读法</h3><p>每个指标单独成图、单独缩放纵轴；横轴：近7天（'+days[0].date.slice(5)+' ~ '+days[days.length-1].date.slice(5)+'）。</p><p>'+(focusSku?'<b>当前已放大 '+esc(focusSku)+'。</b>移入任意一张图可查看该 SKU 当日数值；点击其他折线可切换聚焦，点同一条线或按 Esc 退出放大。':'<b>可以同时选择多个指标作对比。</b>移入任意一张图查看当日各 SKU 明细；<b>点击任意一条折线可放大聚焦该 SKU</b>；点击下方 SKU 可隐藏或显示对应折线。')+'</p></div></div>';
+    section.innerHTML='<div class="pp-link-head"><div><h3>链接内 SKU 趋势对比</h3><span class="pp-link-sub">先选链接，再看链接里每一个 SKU 的近7天趋势；点击 SKU 可查看右侧详情</span></div><div><span class="pp-link-sub">产品表现 · 链接对比</span></div></div>'+tabs+mets+'<div class="pp-link-summary">'+summary+'</div><div class="pp-link-legend">'+legend+'</div>'+focusBox+charts+info+'<div class="pp-link-note">近7天周期：'+(PP&&PP.meta&&PP.meta.trend?PP.meta.trend.start+' ~ '+PP.meta.trend.end:'—')+'（不含更新当日）· 当前链接 '+esc(linkCat)+' · 显示 '+sub.length+' / '+list.length+' 个 SKU · 已选 '+selectedMetrics.length+' 个指标，每张图只展示一个指标，颜色对应 SKU。</div>';
     // bind events
     Array.prototype.forEach.call(section.querySelectorAll('[data-link-cat]'),function(b){b.onclick=function(){linkState.cat=this.getAttribute('data-link-cat');state.linkCat=linkState.cat;renderLinkTrends();}});
-    Array.prototype.forEach.call(section.querySelectorAll('[data-link-metric]'),function(b){b.onclick=function(){linkState.metric=this.getAttribute('data-link-metric');renderLinkTrends();}});
+    Array.prototype.forEach.call(section.querySelectorAll('[data-link-metric]'),function(b){b.onclick=function(){var key=this.getAttribute('data-link-metric');var next=(linkState.metrics||[]).slice();var at=next.indexOf(key);if(at>=0){if(next.length<=1)return;next.splice(at,1)}else next.push(key);linkState.metrics=LINK_METRICS.filter(function(m){return next.indexOf(m.key)>=0}).map(function(m){return m.key});renderLinkTrends();}});
     Array.prototype.forEach.call(section.querySelectorAll('[data-link-sku]'),function(b){b.onclick=function(){var sku=this.getAttribute('data-link-sku');var cur=linkState.selected[linkCat].slice();var i=cur.indexOf(sku);if(i>=0){if(cur.length<=1)return;cur.splice(i,1)}else cur.push(sku);linkState.selected[linkCat]=cur;renderLinkTrends();}});
     Array.prototype.forEach.call(section.querySelectorAll('[data-link-act]'),function(b){b.onclick=function(){var act=this.getAttribute('data-link-act');if(act==='all')linkState.selected[linkCat]=list.map(function(sk){return sk.sku});else if(act==='nonzero'){var nz=list.filter(function(sk){return totalFor(sk)>0}).map(function(sk){return sk.sku});linkState.selected[linkCat]=nz.length?nz:[sorted[0].sku]}renderLinkTrends();}});
     var unf=section.querySelector('[data-link-unfocus]');if(unf)unf.onclick=function(){linkState.focus=null;renderLinkTrends();};
     if(linkState._escHandler){document.removeEventListener('keydown',linkState._escHandler);linkState._escHandler=null;}
     if(focusSku){linkState._escHandler=function(e){if(e.key==='Escape'&&linkState.focus){document.removeEventListener('keydown',linkState._escHandler);linkState._escHandler=null;linkState.focus=null;renderLinkTrends();}};document.addEventListener('keydown',linkState._escHandler);}
-    var chart=section.querySelector('.pp-link-chart'),tip=section.querySelector('#pp-link-tip'),gsvg=chart?chart.querySelector('svg'):null,guideEl=chart?chart.querySelector('#pp-link-guide'):null;
-    if(chart&&gsvg){
-      var hideTip=function(){if(tip)tip.classList.remove('show');if(guideEl)guideEl.setAttribute('opacity','0')};
+    Array.prototype.forEach.call(section.querySelectorAll('.pp-link-chart[data-link-chart]'),function(chart){
+      var metricKey=chart.getAttribute('data-link-chart');
+      var mm=LINK_METRICS.filter(function(m){return m.key===metricKey})[0];
+      var tip=chart.querySelector('.pp-link-chart-tip');
+      var gsvg=chart.querySelector('svg');
+      var guideEl=gsvg?gsvg.querySelector('[data-link-guide]'):null;
+      if(!mm||!tip||!gsvg)return;
+      var W2=620,H2=320,pl2=46,pr2=18,pt2=18,pb2=32,iw2=W2-pl2-pr2,ih2=H2-pt2-pb2;
+      var x2=function(i){return pl2+iw2*(days.length>1?i/(days.length-1):.5)};
+      var hideTip=function(){tip.classList.remove('show');if(guideEl)guideEl.setAttribute('opacity','0')};
       var showAt=function(clientX){
-        var rect=gsvg.getBoundingClientRect();var vx=(clientX-rect.left)/rect.width*W;
-        var idx=Math.round((vx-pl)/iw*(days.length-1));idx=Math.max(0,Math.min(days.length-1,idx));
-        var gx=x(idx);if(guideEl){guideEl.setAttribute('x1',gx);guideEl.setAttribute('x2',gx);guideEl.setAttribute('opacity','.7')}
-        if(tip){
-          if(focusSku){
-            // 聚焦模式：悬停框只展示当前被放大的 SKU，以及该日该指标的数值
-            var frow=null;for(var fi=0;fi<sub.length;fi++){if(sub[fi].sku===focusSku){frow=sub[fi];break}}
-            var fdate=days[idx];var fday=frow?linkDayFor(frow,fdate.date):null;
-            var fval=fday?linkMetricValue(frow,fday,linkState.metric):null;
-            var funit=metricSel.conv?'':' '+(metricSel.unit||'次');
-            tip.innerHTML='<b>'+esc(fdate.date)+' · '+metricSel.name+'</b>'
-              +'<div class="row"><span><i style="background:'+colorOf[focusSku]+'"></i><b class="lk-sku">'+esc(focusSku)+'</b></span><span class="lk-focus-tag">已聚焦</span></div>'
-              +'<div class="row lk-metric"><span>'+metricSel.name+'：</span><span class="lk-val">'+linkFmt(fval,metricSel)+(fval==null?'':funit)+'</span></div>'
-              +'<div class="row lk-sub"><span>'+(fday?'该 SKU 当日数值':'该日无数据')+'</span><span>移出日期可切换</span></div>';
-            tip.classList.add('focus');
-          }else{
-            var rows=[];sub.forEach(function(sk){var d=linkDayFor(sk,days[idx].date)||days[idx];var v=linkMetricValue(sk,d,linkState.metric);rows.push({sku:sk.sku,color:colorOf[sk.sku],v:v})});
-            rows.sort(function(a,b){return (Number(b.v)||0)-(Number(a.v)||0)});
-            var showRows=rows.slice(0,12);var more=rows.length>12?'<div class="row"><span>…还有 '+(rows.length-12)+' 个 SKU</span><span></span></div>':'';
-            tip.innerHTML='<b>'+esc(days[idx].date)+' · '+metricSel.name+'</b>'+showRows.map(function(r){return '<div class="row"><span><i style="background:'+r.color+'"></i>'+esc(r.sku)+'</span><span>'+linkFmt(r.v,metricSel)+'</span></div>'}).join('')+more;
-            tip.classList.remove('focus');
-          }
-          var px=(gx/W)*rect.width;var tw=tip.offsetWidth||160;var left=px+12;if(left+tw>rect.width)left=px-tw-12;if(left<0)left=0;tip.style.left=left+'px';tip.style.top='10px';tip.classList.add('show');
+        var rect=gsvg.getBoundingClientRect();if(!rect.width)return;var vx=(clientX-rect.left)/rect.width*W2;
+        var idx=Math.round((vx-pl2)/iw2*(days.length-1));idx=Math.max(0,Math.min(days.length-1,idx));
+        var gx=x2(idx);if(guideEl){guideEl.setAttribute('x1',gx);guideEl.setAttribute('x2',gx);guideEl.setAttribute('opacity','.7')}
+        if(focusSku){
+          var frow=sub.filter(function(sk){return sk.sku===focusSku})[0];
+          var fdate=days[idx];var fday=frow?linkDayFor(frow,fdate.date):null;
+          var fval=fday?linkMetricValue(frow,fday,mm.key):null;
+          var funit=mm.conv?'':' '+(mm.unit||'次');
+          tip.innerHTML='<b>'+esc(fdate.date)+' · '+mm.name+'</b>'
+            +'<div class="row"><span><i style="background:'+colorOf[focusSku]+'"></i><b class="lk-sku">'+esc(focusSku)+'</b></span><span class="lk-focus-tag">已聚焦</span></div>'
+            +'<div class="row lk-metric"><span>'+mm.name+'：</span><span class="lk-val">'+linkFmt(fval,mm)+(fval==null?'':funit)+'</span></div>'
+            +'<div class="row lk-sub"><span>'+(fday?'该 SKU 当日数值':'该日无数据')+'</span><span>移出日期可切换</span></div>';
+          tip.classList.add('focus');
+        }else{
+          var rows=[];sub.forEach(function(sk){var d=linkDayFor(sk,days[idx].date)||days[idx];var v=linkMetricValue(sk,d,mm.key);rows.push({sku:sk.sku,color:colorOf[sk.sku],v:v})});
+          rows.sort(function(a,b){return (Number(b.v)||0)-(Number(a.v)||0)});
+          var showRows=rows.slice(0,12);var more=rows.length>12?'<div class="row"><span>…还有 '+(rows.length-12)+' 个 SKU</span><span></span></div>':'';
+          tip.innerHTML='<b>'+esc(days[idx].date)+' · '+mm.name+'</b>'+showRows.map(function(r){return '<div class="row"><span><i style="background:'+r.color+'"></i>'+esc(r.sku)+'</span><span>'+linkFmt(r.v,mm)+'</span></div>'}).join('')+more;
+          tip.classList.remove('focus');
         }
+        var px=(gx/W2)*rect.width;var tw=tip.offsetWidth||160;var left=px+12;if(left+tw>rect.width)left=px-tw-12;if(left<0)left=0;
+        tip.style.left=left+'px';tip.style.top='10px';tip.classList.add('show');tip.setAttribute('aria-hidden','false');
       };
-      gsvg.addEventListener('mousemove',function(e){showAt(e.clientX)});gsvg.addEventListener('mouseleave',hideTip);gsvg.addEventListener('click',function(e){var hit=e.target&&e.target.closest?e.target.closest('[data-link-line]'):null;if(hit){var sku=hit.getAttribute('data-link-line');linkState.focus=(linkState.focus===sku)?null:sku;renderLinkTrends();return;}showAt(e.clientX);});
-    }
+      gsvg.addEventListener('pointermove',function(e){showAt(e.clientX)});gsvg.addEventListener('pointerleave',hideTip);gsvg.addEventListener('pointercancel',hideTip);gsvg.addEventListener('touchstart',function(e){if(e.touches&&e.touches[0])showAt(e.touches[0].clientX)},{passive:true});gsvg.addEventListener('touchmove',function(e){if(e.touches&&e.touches[0])showAt(e.touches[0].clientX)},{passive:true});gsvg.addEventListener('touchend',hideTip);gsvg.addEventListener('click',function(e){var hit=e.target&&e.target.closest?e.target.closest('[data-link-line]'):null;if(hit){var sku=hit.getAttribute('data-link-line');linkState.focus=(linkState.focus===sku)?null:sku;renderLinkTrends();return;}showAt(e.clientX);});
+    });
   }
   function linkDays(sk){if(!sk)return [];return trendDays(sk)}
   function renderLinkWrap(){try{renderLinkTrends()}catch(e){}}
