@@ -1,0 +1,784 @@
+{
+  "meta": {
+    "appId": "WJV4btBwAaFN6ksS1mXc9LxznPf",
+    "tableId": "tbl1UgOCaLwp7Exc",
+    "viewId": "vew5GSWBw5",
+    "title": "FBA仓储利用率滚动监控",
+    "evaluationDate": "2026-12-21",
+    "windowStart": "2026-09-22",
+    "windowEnd": "2026-12-21",
+    "windowDays": 91,
+    "source": "库存分类账 · 亚马逊库存分类账 CA 站（库存分类账.csv）",
+    "fetchedAt": "2026-12-23T11:35:24Z",
+    "sheetUpdated": "2026-12-23"
+  },
+  "current": [
+    {
+      "style": "AT-320",
+      "weeks": 13.900500277932183,
+      "stock": 235,
+      "rate": 0,
+      "avgVolume": 45.94692747252746,
+      "days": 91,
+      "shipVolume": 42.9704,
+      "warn": "🟢 安全",
+      "stockDays": 41.60505836575875,
+      "weeklyShip": 3.3054153846153844,
+      "tier": "22 周以内（安全）",
+      "surcharge": 0,
+      "quality": "数据完整",
+      "volume": 0.0836
+    },
+    {
+      "style": "AT-350",
+      "weeks": 18.28755364806867,
+      "stock": 176,
+      "rate": 0,
+      "avgVolume": 33.56356923076923,
+      "days": 91,
+      "shipVolume": 23.8592,
+      "warn": "🟢 安全",
+      "stockDays": 68.7381974248927,
+      "weeklyShip": 1.835323076923077,
+      "tier": "22 周以内（安全）",
+      "surcharge": 0,
+      "quality": "数据完整",
+      "volume": 0.1024
+    },
+    {
+      "style": "AT-366",
+      "weeks": 10.18835304822566,
+      "stock": 55,
+      "rate": 0,
+      "avgVolume": 12.538179120879121,
+      "days": 91,
+      "shipVolume": 15.9983,
+      "warn": "🟢 安全",
+      "stockDays": 31.87898089171975,
+      "weeklyShip": 1.2306384615384616,
+      "tier": "22 周以内（安全）",
+      "surcharge": 0,
+      "quality": "数据完整",
+      "volume": 0.1019
+    }
+  ],
+  "trend": [
+    {
+      "date": "2026-09-28",
+      "AT320": 5.543393975544289,
+      "AT350": 2.4359961501443697,
+      "AT366": 2.8795979469632162
+    },
+    {
+      "date": "2026-10-05",
+      "AT320": 5.962750716332378,
+      "AT350": 2.878944961122122,
+      "AT366": 3.1215999999999995
+    },
+    {
+      "date": "2026-10-12",
+      "AT320": 6.6828298887122415,
+      "AT350": 3.927269084351834,
+      "AT366": 3.5640109890109892
+    },
+    {
+      "date": "2026-10-19",
+      "AT320": 8.580933465739822,
+      "AT350": 5.7115852011882255,
+      "AT366": 4.827008928571428
+    },
+    {
+      "date": "2026-10-26",
+      "AT320": 9.967547292889757,
+      "AT350": 8.296788482834993,
+      "AT366": 5.780596350689808
+    },
+    {
+      "date": "2026-11-02",
+      "AT320": 12.904400606980271,
+      "AT350": 12.291970802919709,
+      "AT366": 7.640144665461121
+    },
+    {
+      "date": "2026-11-09",
+      "AT320": 18.541894060995183,
+      "AT350": 20.422077922077925,
+      "AT366": 10.366386554621847
+    },
+    {
+      "date": "2026-11-16",
+      "AT320": 27.793974732750243,
+      "AT350": 29.49776785714286,
+      "AT366": 13.306277056277056
+    },
+    {
+      "date": "2026-11-23",
+      "AT320": 25.498432601880882,
+      "AT350": 38.25412087912087,
+      "AT366": 12.2
+    },
+    {
+      "date": "2026-11-30",
+      "AT320": 22.342857142857145,
+      "AT350": 30.114906832298136,
+      "AT366": 11.076370170709792
+    },
+    {
+      "date": "2026-12-07",
+      "AT320": 18.818181818181813,
+      "AT350": 27.66543778801843,
+      "AT366": 10.637630662020905
+    },
+    {
+      "date": "2026-12-14",
+      "AT320": 16.372724467756864,
+      "AT350": 23.060790273556233,
+      "AT366": 10.344434706397896
+    },
+    {
+      "date": "2026-12-21",
+      "AT320": 13.900500277932183,
+      "AT350": 18.28755364806867,
+      "AT366": 10.18835304822566
+    }
+  ],
+  "rates": [
+    {
+      "min": 0,
+      "desc": "不收附加费",
+      "tier": "22 周以内（安全）",
+      "rate": 0
+    },
+    {
+      "min": 22,
+      "desc": "库存可卖 5 个月以上",
+      "tier": "22–26 周",
+      "rate": 13
+    },
+    {
+      "min": 26,
+      "desc": "备货明显超卖",
+      "tier": "26–30 周",
+      "rate": 25
+    },
+    {
+      "min": 30,
+      "desc": "旺季前压货常态",
+      "tier": "30–34 周",
+      "rate": 39
+    },
+    {
+      "min": 34,
+      "desc": "滞销信号",
+      "tier": "34–38 周",
+      "rate": 55
+    },
+    {
+      "min": 38,
+      "desc": "顶格",
+      "tier": "38 周以上",
+      "rate": 90
+    }
+  ],
+  "volumes": {
+    "AT-320": 0.0836,
+    "AT-350": 0.1024,
+    "AT-366": 0.1019
+  },
+  "reverse": [
+    {
+      "style": "AT-320",
+      "cap22": 869.8461538461539,
+      "cap26": 1028,
+      "cap30": 1186.1538461538462,
+      "cap34": 1344.3076923076924,
+      "cap38": 1502.4615384615386,
+      "volume": 0.0836,
+      "margin22": 634.8461538461539,
+      "weekShip": 39.53846153846154,
+      "stock": 235,
+      "status": "🟢 余量 635 件"
+    },
+    {
+      "style": "AT-350",
+      "cap22": 394.3076923076923,
+      "cap26": 466,
+      "cap30": 537.6923076923077,
+      "cap34": 609.3846153846154,
+      "cap38": 681.0769230769231,
+      "volume": 0.1024,
+      "margin22": 218.30769230769232,
+      "weekShip": 17.923076923076923,
+      "stock": 176,
+      "status": "🟢 余量 218 件"
+    },
+    {
+      "style": "AT-366",
+      "cap22": 265.6923076923077,
+      "cap26": 314,
+      "cap30": 362.3076923076923,
+      "cap34": 410.6153846153846,
+      "cap38": 458.9230769230769,
+      "volume": 0.1019,
+      "margin22": 210.69230769230768,
+      "weekShip": 12.076923076923077,
+      "stock": 55,
+      "status": "🟢 余量 211 件"
+    }
+  ],
+  "rules": {
+    "formula": "仓储利用率（周）= 过去13周日均在库体积 ÷ 过去13周周均出货体积 = 在库件数 ÷ 周均出货件数",
+    "inventory": "库存分类账 CA 站全部在库状态（可售、预留、不可售）的前向填充余额；不含在途、未签收",
+    "shipping": "库存分类账 Customer Shipments（买家订单出库），不计移除、弃置和库房调拨",
+    "window": "2026-09-22 ~ 2026-12-21，共 91 天，每日连续数据",
+    "note": "判定看滚动13周，收费按当月日均在库体积 × 档位费率；与月度仓储费叠加，不互相替代。本表按 ≥22 周开始计费作保守预警，实际以后台费用预览为准。"
+  },
+  "dailyHistory": [
+    {
+      "date": "2026-09-22",
+      "stockVolume": 116.3913,
+      "shipVolume": 0.3062,
+      "stockUnits": 1273
+    },
+    {
+      "date": "2026-09-23",
+      "stockVolume": 121.5399,
+      "shipVolume": 0.2696,
+      "stockUnits": 1325
+    },
+    {
+      "date": "2026-09-24",
+      "stockVolume": 121.066,
+      "shipVolume": 0.4739,
+      "stockUnits": 1320
+    },
+    {
+      "date": "2026-09-25",
+      "stockVolume": 120.3883,
+      "shipVolume": 0.6777,
+      "stockUnits": 1313
+    },
+    {
+      "date": "2026-09-26",
+      "stockVolume": 121.6294,
+      "shipVolume": 0.1855,
+      "stockUnits": 1325
+    },
+    {
+      "date": "2026-09-27",
+      "stockVolume": 121.3885,
+      "shipVolume": 0.4081,
+      "stockUnits": 1323
+    },
+    {
+      "date": "2026-09-28",
+      "stockVolume": 120.8498,
+      "shipVolume": 0.4551,
+      "stockUnits": 1317
+    },
+    {
+      "date": "2026-09-29",
+      "stockVolume": 119.9688,
+      "shipVolume": 0.881,
+      "stockUnits": 1308
+    },
+    {
+      "date": "2026-09-30",
+      "stockVolume": 118.9849,
+      "shipVolume": 0.7796,
+      "stockUnits": 1298
+    },
+    {
+      "date": "2026-10-01",
+      "stockVolume": 117.6295,
+      "shipVolume": 1.3554,
+      "stockUnits": 1284
+    },
+    {
+      "date": "2026-10-02",
+      "stockVolume": 117.4806,
+      "shipVolume": 0.3532,
+      "stockUnits": 1282
+    },
+    {
+      "date": "2026-10-03",
+      "stockVolume": 117.2946,
+      "shipVolume": 0.2696,
+      "stockUnits": 1280
+    },
+    {
+      "date": "2026-10-04",
+      "stockVolume": 117.4336,
+      "shipVolume": 0.0836,
+      "stockUnits": 1281
+    },
+    {
+      "date": "2026-10-05",
+      "stockVolume": 117.1279,
+      "shipVolume": 0,
+      "stockUnits": 1278
+    },
+    {
+      "date": "2026-10-06",
+      "stockVolume": 115.9303,
+      "shipVolume": 0.9468,
+      "stockUnits": 1265
+    },
+    {
+      "date": "2026-10-07",
+      "stockVolume": 114.1851,
+      "shipVolume": 1.7452,
+      "stockUnits": 1245
+    },
+    {
+      "date": "2026-10-08",
+      "stockVolume": 111.7073,
+      "shipVolume": 2.4778,
+      "stockUnits": 1218
+    },
+    {
+      "date": "2026-10-09",
+      "stockVolume": 110.4439,
+      "shipVolume": 1.1798,
+      "stockUnits": 1204
+    },
+    {
+      "date": "2026-10-10",
+      "stockVolume": 109.8676,
+      "shipVolume": 0.5763,
+      "stockUnits": 1198
+    },
+    {
+      "date": "2026-10-11",
+      "stockVolume": 109.7187,
+      "shipVolume": 0.2508,
+      "stockUnits": 1196
+    },
+    {
+      "date": "2026-10-12",
+      "stockVolume": 109.041,
+      "shipVolume": 0.5758,
+      "stockUnits": 1189
+    },
+    {
+      "date": "2026-10-13",
+      "stockVolume": 108.5023,
+      "shipVolume": 0.5387,
+      "stockUnits": 1183
+    },
+    {
+      "date": "2026-10-14",
+      "stockVolume": 108.3539,
+      "shipVolume": 0.3527,
+      "stockUnits": 1181
+    },
+    {
+      "date": "2026-10-15",
+      "stockVolume": 107.9819,
+      "shipVolume": 0.2696,
+      "stockUnits": 1177
+    },
+    {
+      "date": "2026-10-16",
+      "stockVolume": 107.2112,
+      "shipVolume": 0.7707,
+      "stockUnits": 1168
+    },
+    {
+      "date": "2026-10-17",
+      "stockVolume": 106.8219,
+      "shipVolume": 0.3893,
+      "stockUnits": 1164
+    },
+    {
+      "date": "2026-10-18",
+      "stockVolume": 106.2654,
+      "shipVolume": 0.5565,
+      "stockUnits": 1158
+    },
+    {
+      "date": "2026-10-19",
+      "stockVolume": 106.0146,
+      "shipVolume": 0.3532,
+      "stockUnits": 1155
+    },
+    {
+      "date": "2026-10-20",
+      "stockVolume": 107.1984,
+      "shipVolume": 0.4546,
+      "stockUnits": 1166
+    },
+    {
+      "date": "2026-10-21",
+      "stockVolume": 107.0312,
+      "shipVolume": 0.1672,
+      "stockUnits": 1164
+    },
+    {
+      "date": "2026-10-22",
+      "stockVolume": 106.4272,
+      "shipVolume": 0.8088,
+      "stockUnits": 1157
+    },
+    {
+      "date": "2026-10-23",
+      "stockVolume": 105.7218,
+      "shipVolume": 0.7054,
+      "stockUnits": 1149
+    },
+    {
+      "date": "2026-10-24",
+      "stockVolume": 105.285,
+      "shipVolume": 0.4368,
+      "stockUnits": 1144
+    },
+    {
+      "date": "2026-10-25",
+      "stockVolume": 104.8764,
+      "shipVolume": 0.4086,
+      "stockUnits": 1140
+    },
+    {
+      "date": "2026-10-26",
+      "stockVolume": 104.6553,
+      "shipVolume": 0.5095,
+      "stockUnits": 1138
+    },
+    {
+      "date": "2026-10-27",
+      "stockVolume": 104.0795,
+      "shipVolume": 0.5758,
+      "stockUnits": 1132
+    },
+    {
+      "date": "2026-10-28",
+      "stockVolume": 103.7075,
+      "shipVolume": 0.2884,
+      "stockUnits": 1128
+    },
+    {
+      "date": "2026-10-29",
+      "stockVolume": 103.3365,
+      "shipVolume": 0.371,
+      "stockUnits": 1124
+    },
+    {
+      "date": "2026-10-30",
+      "stockVolume": 102.8819,
+      "shipVolume": 0.4546,
+      "stockUnits": 1119
+    },
+    {
+      "date": "2026-10-31",
+      "stockVolume": 102.8819,
+      "shipVolume": 0,
+      "stockUnits": 1119
+    },
+    {
+      "date": "2026-11-01",
+      "stockVolume": 102.6311,
+      "shipVolume": 0.2508,
+      "stockUnits": 1116
+    },
+    {
+      "date": "2026-11-02",
+      "stockVolume": 102.362,
+      "shipVolume": 0.2691,
+      "stockUnits": 1113
+    },
+    {
+      "date": "2026-11-03",
+      "stockVolume": 102.2784,
+      "shipVolume": 0.1672,
+      "stockUnits": 1112
+    },
+    {
+      "date": "2026-11-04",
+      "stockVolume": 102.0924,
+      "shipVolume": 0.1024,
+      "stockUnits": 1110
+    },
+    {
+      "date": "2026-11-05",
+      "stockVolume": 100.6524,
+      "shipVolume": 0.186,
+      "stockUnits": 1093
+    },
+    {
+      "date": "2026-11-06",
+      "stockVolume": 96.6277,
+      "shipVolume": 0.1672,
+      "stockUnits": 1048
+    },
+    {
+      "date": "2026-11-07",
+      "stockVolume": 94.0697,
+      "shipVolume": 0.186,
+      "stockUnits": 1021
+    },
+    {
+      "date": "2026-11-08",
+      "stockVolume": 97.6393,
+      "shipVolume": 0.2696,
+      "stockUnits": 1061
+    },
+    {
+      "date": "2026-11-09",
+      "stockVolume": 99.1753,
+      "shipVolume": 0,
+      "stockUnits": 1076
+    },
+    {
+      "date": "2026-11-10",
+      "stockVolume": 98.7385,
+      "shipVolume": 0.4368,
+      "stockUnits": 1071
+    },
+    {
+      "date": "2026-11-11",
+      "stockVolume": 99.388,
+      "shipVolume": 0.2884,
+      "stockUnits": 1079
+    },
+    {
+      "date": "2026-11-12",
+      "stockVolume": 99.202,
+      "shipVolume": 0.186,
+      "stockUnits": 1077
+    },
+    {
+      "date": "2026-11-13",
+      "stockVolume": 98.8493,
+      "shipVolume": 0.3527,
+      "stockUnits": 1073
+    },
+    {
+      "date": "2026-11-14",
+      "stockVolume": 99.7323,
+      "shipVolume": 0.371,
+      "stockUnits": 1084
+    },
+    {
+      "date": "2026-11-15",
+      "stockVolume": 99.3608,
+      "shipVolume": 0.3715,
+      "stockUnits": 1080
+    },
+    {
+      "date": "2026-11-16",
+      "stockVolume": 98.4036,
+      "shipVolume": 0.9572,
+      "stockUnits": 1069
+    },
+    {
+      "date": "2026-11-17",
+      "stockVolume": 97.4474,
+      "shipVolume": 0.9562,
+      "stockUnits": 1058
+    },
+    {
+      "date": "2026-11-18",
+      "stockVolume": 96.4907,
+      "shipVolume": 0.9567,
+      "stockUnits": 1047
+    },
+    {
+      "date": "2026-11-19",
+      "stockVolume": 94.8108,
+      "shipVolume": 1.6799,
+      "stockUnits": 1028
+    },
+    {
+      "date": "2026-11-20",
+      "stockVolume": 93.2229,
+      "shipVolume": 1.5879,
+      "stockUnits": 1011
+    },
+    {
+      "date": "2026-11-21",
+      "stockVolume": 90.7258,
+      "shipVolume": 2.4971,
+      "stockUnits": 984
+    },
+    {
+      "date": "2026-11-22",
+      "stockVolume": 88.7011,
+      "shipVolume": 2.0247,
+      "stockUnits": 962
+    },
+    {
+      "date": "2026-11-23",
+      "stockVolume": 86.0363,
+      "shipVolume": 2.5812,
+      "stockUnits": 933
+    },
+    {
+      "date": "2026-11-24",
+      "stockVolume": 85.1543,
+      "shipVolume": 0.7801,
+      "stockUnits": 924
+    },
+    {
+      "date": "2026-11-25",
+      "stockVolume": 83.6035,
+      "shipVolume": 1.5508,
+      "stockUnits": 907
+    },
+    {
+      "date": "2026-11-26",
+      "stockVolume": 82.675,
+      "shipVolume": 0.9285,
+      "stockUnits": 897
+    },
+    {
+      "date": "2026-11-27",
+      "stockVolume": 79.4428,
+      "shipVolume": 3.2322,
+      "stockUnits": 861
+    },
+    {
+      "date": "2026-11-28",
+      "stockVolume": 77.4161,
+      "shipVolume": 2.0267,
+      "stockUnits": 839
+    },
+    {
+      "date": "2026-11-29",
+      "stockVolume": 67.2549,
+      "shipVolume": 3.0096,
+      "stockUnits": 730
+    },
+    {
+      "date": "2026-11-30",
+      "stockVolume": 64.7172,
+      "shipVolume": 2.6213,
+      "stockUnits": 703
+    },
+    {
+      "date": "2026-12-01",
+      "stockVolume": 62.4219,
+      "shipVolume": 2.2953,
+      "stockUnits": 678
+    },
+    {
+      "date": "2026-12-02",
+      "stockVolume": 60.0534,
+      "shipVolume": 1.3653,
+      "stockUnits": 651
+    },
+    {
+      "date": "2026-12-03",
+      "stockVolume": 58.8449,
+      "shipVolume": 1.3104,
+      "stockUnits": 637
+    },
+    {
+      "date": "2026-12-04",
+      "stockVolume": 57.2466,
+      "shipVolume": 1.5983,
+      "stockUnits": 619
+    },
+    {
+      "date": "2026-12-05",
+      "stockVolume": 63.627,
+      "shipVolume": 0.7712,
+      "stockUnits": 687
+    },
+    {
+      "date": "2026-12-06",
+      "stockVolume": 62.7806,
+      "shipVolume": 1.0136,
+      "stockUnits": 678
+    },
+    {
+      "date": "2026-12-07",
+      "stockVolume": 61.6839,
+      "shipVolume": 1.0967,
+      "stockUnits": 666
+    },
+    {
+      "date": "2026-12-08",
+      "stockVolume": 59.7101,
+      "shipVolume": 0.9488,
+      "stockUnits": 646
+    },
+    {
+      "date": "2026-12-09",
+      "stockVolume": 58.465,
+      "shipVolume": 1.0596,
+      "stockUnits": 632
+    },
+    {
+      "date": "2026-12-10",
+      "stockVolume": 56.6253,
+      "shipVolume": 0.6876,
+      "stockUnits": 610
+    },
+    {
+      "date": "2026-12-11",
+      "stockVolume": 55.5929,
+      "shipVolume": 1.1348,
+      "stockUnits": 599
+    },
+    {
+      "date": "2026-12-12",
+      "stockVolume": 55.1917,
+      "shipVolume": 1.302,
+      "stockUnits": 596
+    },
+    {
+      "date": "2026-12-13",
+      "stockVolume": 53.4727,
+      "shipVolume": 1.719,
+      "stockUnits": 577
+    },
+    {
+      "date": "2026-12-14",
+      "stockVolume": 51.3995,
+      "shipVolume": 2.0732,
+      "stockUnits": 554
+    },
+    {
+      "date": "2026-12-15",
+      "stockVolume": 49.8655,
+      "shipVolume": 1.534,
+      "stockUnits": 537
+    },
+    {
+      "date": "2026-12-16",
+      "stockVolume": 48.2296,
+      "shipVolume": 1.6359,
+      "stockUnits": 519
+    },
+    {
+      "date": "2026-12-17",
+      "stockVolume": 46.0624,
+      "shipVolume": 2.1672,
+      "stockUnits": 496
+    },
+    {
+      "date": "2026-12-18",
+      "stockVolume": 44.8356,
+      "shipVolume": 1.3287,
+      "stockUnits": 482
+    },
+    {
+      "date": "2026-12-19",
+      "stockVolume": 45.1344,
+      "shipVolume": 0.93,
+      "stockUnits": 484
+    },
+    {
+      "date": "2026-12-20",
+      "stockVolume": 43.7112,
+      "shipVolume": 1.4232,
+      "stockUnits": 469
+    },
+    {
+      "date": "2026-12-21",
+      "stockVolume": 43.2729,
+      "shipVolume": 1.7759,
+      "stockUnits": 466
+    }
+  ]
+}

@@ -1738,30 +1738,61 @@ body .app .sidebar .nav::-webkit-scrollbar-thumb{background:#4c7fa2;border-radiu
 
 
 /* ===== 产品表现 · 链接内 SKU 趋势对比 ===== */
-.pp-link-section{margin-top:16px;background:#fff;border:1px solid #dfe8f1;border-radius:13px;overflow:hidden}
-.pp-link-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px 11px;border-bottom:1px solid #e8eff6;background:#fbfdff}
-.pp-link-head h3{margin:0;font-size:15px;color:#1c4a6e;font-weight:750}
+.pp-link-section{margin-top:10px;background:#fff;border:1px solid #dfe8f1;border-radius:13px;overflow:hidden}
+.pp-link-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px 8px;border-bottom:1px solid #e8eff6;background:#fbfdff}
+.pp-link-head h3{margin:0;font-size:14px;color:#1c4a6e;font-weight:750}
 .pp-link-sub{display:block;font-size:11px;color:#8097aa;margin-top:2px}
-.pp-link-tabs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:12px 18px 4px}
+.pp-link-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 14px 2px}
 .pp-link-tabs .lab{font-size:11px;color:#7890a4;margin-right:2px}
 .pp-link-tab{border:1px solid #d7e4ef;border-radius:8px;padding:6px 12px;font:inherit;font-weight:650;font-size:12px;color:#3e6481;background:#fff;cursor:pointer;transition:background .15s,color .15s,transform .15s,box-shadow .15s;transform-origin:center}
 .pp-link-tab:hover{background:#f2f9fe;border-color:#9cc6e3;color:#145b89;transform:translateY(-1px)}
 .pp-link-tab.on{background:linear-gradient(180deg,#1789c9 0%,#0a5d95 100%)!important;color:#fff!important;border-color:#0a5d95!important;font-weight:750;box-shadow:0 3px 10px rgba(14,111,168,.38),0 0 0 2px rgba(14,111,168,.16)!important;transform:scale(1.06);filter:brightness(1.06)}
 .pp-link-tab.on:hover{background:linear-gradient(180deg,#1789c9 0%,#0a5d95 100%);color:#fff;border-color:#0a5d95;transform:scale(1.06)}
-.pp-link-metrics{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:6px 18px 10px}
+.pp-link-metrics{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 14px 7px}
 .pp-link-met{border:1px solid #d7e3ee;border-radius:99px;padding:5px 10px;font:inherit;font-size:11.5px;color:#4e6d86;background:#fff;cursor:pointer;transition:background .15s,color .15s,transform .15s,box-shadow .15s;transform-origin:center}
 .pp-link-met:hover{background:#f2f9fe;border-color:#9cc6e3;color:#145b89;transform:translateY(-1px)}
 .pp-link-met.on{border-color:#0a5d95!important;background:linear-gradient(180deg,#1789c9 0%,#0a5d95 100%)!important;color:#fff!important;font-weight:750;box-shadow:0 3px 9px rgba(14,111,168,.35),0 0 0 2px rgba(14,111,168,.15)!important;transform:scale(1.08);filter:brightness(1.06)}
 .pp-link-met.on:hover{background:linear-gradient(180deg,#1789c9 0%,#0a5d95 100%);color:#fff;border-color:#0a5d95;transform:scale(1.08)}
-.pp-link-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 18px 12px}
-.pp-link-sum{background:#f4f9fd;border:1px solid #e1edf6;border-radius:10px;padding:8px 11px}
+.pp-link-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 14px 8px}
+.pp-link-sum{background:#f4f9fd;border:1px solid #e1edf6;border-radius:9px;padding:6px 9px}
 .pp-link-sum span{display:block;color:#738da2;font-size:11px}
-.pp-link-sum b{display:block;font-size:17px;color:#174969;margin-top:2px}
-.pp-link-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 18px 2px;font-size:11px;color:#5b7890}
+.pp-link-sum b{display:block;font-size:16px;color:#174969;margin-top:1px}
+.pp-link-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 14px 1px;font-size:10.5px;color:#5b7890}
 .pp-link-lg{white-space:nowrap;cursor:pointer}
 .pp-link-lg i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .pp-link-chart{position:relative;padding:2px 18px 4px}
-.pp-link-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.pp-link-charts{display:block}
+.pp-link-charts>.pp-link-chart{padding:8px 12px 9px;border:1px solid #dceaf5;border-radius:11px;background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);min-width:0;margin:0 14px 8px;box-shadow:0 3px 12px rgba(24,75,112,.05)}
+.pp-link-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 4px;padding:0 2px;flex-wrap:wrap}
+.pp-link-chart-heading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pp-link-chart-title{font-size:13px;font-weight:800;color:#174969}
+.pp-link-chart-unit{font-size:10.5px;color:#8096a8}
+.pp-link-metric-keys{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pp-link-metric-key{display:inline-flex;align-items:center;gap:5px;border:1px solid #d8e7f2;border-radius:999px;padding:2px 7px;background:#f7fbfe;color:#355f7d;font-size:10px;white-space:nowrap}
+.pp-link-metric-key svg{display:inline-block;flex:0 0 auto;width:22px!important;height:8px!important;overflow:visible}
+.pp-link-metric-key small{font-size:9.5px;color:#8aa0b3}
+.pp-link-metric-key.off{opacity:.42;background:#fff}
+.pp-link-axis-note{display:block;margin:0 0 2px;font-size:9.5px;color:#8499ac;line-height:1.35}
+.pp-link-chart-tip{display:none;position:absolute;z-index:5;pointer-events:none;background:#143552;color:#fff;padding:7px 9px;border-radius:8px;font-size:11px;line-height:1.55;box-shadow:0 6px 18px rgba(20,45,74,.18);max-width:250px}
+.pp-link-chart-tip.show{display:block}
+.pp-link-chart-tip b{display:block;margin-bottom:3px;font-size:11.5px}
+.pp-link-chart-tip .row{display:flex;justify-content:space-between;gap:14px;white-space:nowrap}
+.pp-link-chart-tip .row i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.pp-link-chart-tip.focus{min-width:200px;max-width:280px;background:#0f2f49;border:1px solid rgba(125,190,235,.35);box-shadow:0 8px 22px rgba(10,32,55,.28);padding:10px 12px}
+.pp-link-chart-tip.focus b{font-size:11.5px;color:#bcd9f0;margin-bottom:5px}
+.pp-link-chart-tip .lk-metric{border-top:1px solid rgba(255,255,255,.16);margin-top:5px;padding-top:5px;font-size:12px;align-items:baseline}
+.pp-link-chart-tip .lk-val{font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.pp-link-chart-tip .lk-row-sku{padding:5px 0;border-top:1px solid rgba(255,255,255,.12)}
+.pp-link-chart-tip .lk-row-name{display:flex;align-items:center;gap:5px;margin-bottom:3px;font-weight:700}
+.pp-link-chart-tip .lk-row-name i{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.pp-link-chart-tip .lk-row-name small{margin-left:auto;color:#a9c6dc;font-size:9.5px;font-weight:400}
+.pp-link-chart-tip .lk-row-vals{display:flex;flex-wrap:wrap;gap:3px 9px;color:#cce0ef}
+.pp-link-chart-tip .lk-row-vals span{white-space:nowrap}
+.pp-link-chart-tip .lk-row-vals b{color:#fff;font-variant-numeric:tabular-nums}
+.pp-link-chart-tip .lk-sub{font-size:10px;color:rgba(210,230,245,.62);margin-top:3px}
+.pp-link-chart-tip .lk-sku{font-weight:800}
+.pp-link-chart-tip .lk-focus-tag{font-size:10px;color:#8fd2ff;border:1px solid rgba(143,210,255,.35);border-radius:999px;padding:1px 6px}
+.pp-link-chart>svg{display:block;width:100%;height:auto;max-height:320px;overflow:visible}
 .pp-link-tip{display:none;position:absolute;z-index:5;pointer-events:none;background:#143552;color:#fff;padding:7px 9px;border-radius:8px;font-size:11px;line-height:1.55;box-shadow:0 6px 18px rgba(20,45,74,.18);max-width:250px}
 .pp-link-tip.show{display:block}
 .pp-link-tip b{display:block;margin-bottom:3px;font-size:11.5px}
@@ -1774,43 +1805,49 @@ body .app .sidebar .nav::-webkit-scrollbar-thumb{background:#4c7fa2;border-radiu
 .pp-link-tip .lk-metric{border-top:1px solid rgba(255,255,255,.16);margin-top:5px;padding-top:5px;font-size:12px;align-items:baseline}
 .pp-link-tip .lk-val{font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .pp-link-tip .lk-sub{font-size:10px;color:rgba(210,230,245,.62);margin-top:3px}
-.pp-link-bottom{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;padding:0 18px 6px}
-.pp-link-panel{border:1px solid #e1ebf3;border-radius:11px;padding:11px 12px;background:#fbfdff}
-.pp-link-panel h3{margin:0 0 4px;font-size:12.5px;color:#224d70}
-.pp-link-panel p{margin:0 0 9px;font-size:10.5px;color:#7d93a6;line-height:1.5}
-.pp-link-skus{display:flex;flex-wrap:wrap;gap:6px}
+.pp-link-bottom{display:grid;grid-template-columns:1.05fr .95fr;gap:9px;padding:0 14px 4px;align-items:start}
+.pp-link-panel{border:1px solid #e1ebf3;border-radius:10px;padding:7px 10px;background:#fbfdff;min-height:0}
+.pp-link-panel h3{margin:0 0 3px;font-size:12px;color:#224d70}
+.pp-link-panel p{margin:0 0 5px;font-size:9.5px;color:#7d93a6;line-height:1.4}
+.pp-link-skus{display:flex;flex-wrap:wrap;gap:4px;max-height:58px;overflow-y:auto;padding:0 4px 2px 0;scrollbar-width:thin}
 .pp-link-sku{border:1px solid #d6e3ee;border-radius:7px;background:#fff;padding:5px 8px;font:inherit;font-size:10.5px;color:#47657d;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .pp-link-sku.on{background:#edf7fd;border-color:#75b7dc;color:#144f75}
 .pp-link-sku.off{opacity:.5}
 .pp-link-sku i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.pp-link-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pp-link-actions{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
 .pp-link-act{border:1px solid #d6e3ee;border-radius:7px;background:#fff;padding:4px 8px;font:inherit;font-size:10.5px;color:#47657d;cursor:pointer}
 .pp-link-act:hover{background:#f2f9fe}
-.pp-link-note{padding:0 18px 16px;color:#8096a8;font-size:11px;line-height:1.6}
-.pp-link-focus{margin:2px 18px 8px;padding:10px 12px;border:1px solid #c9e0f2;border-radius:11px;background:linear-gradient(180deg,#f7fbff,#eef7fe);display:flex;flex-direction:column;gap:8px}
+.pp-link-note{padding:0 14px 7px;color:#8096a8;font-size:9.5px;line-height:1.4}
+.pp-link-brief{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#7d93a6;line-height:1.4}
+.pp-link-brief span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-link-brief details{margin-left:auto;flex:0 0 auto}
+.pp-link-brief summary{cursor:pointer;color:#2a74a6;font-weight:700;list-style:none}
+.pp-link-brief summary::-webkit-details-marker{display:none}
+.pp-link-brief details>div{margin-top:5px;font-size:9.5px;line-height:1.45;color:#7d93a6;max-width:420px}
+.pp-link-focus{margin:0 14px 6px;padding:7px 9px;border:1px solid #c9e0f2;border-radius:10px;background:linear-gradient(180deg,#f7fbff,#eef7fe);display:flex;flex-direction:column;gap:5px}
 .pp-lf-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pp-lf-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
-.pp-lf-sku{font-size:15px;font-weight:800;color:#0e4c78;letter-spacing:.2px}
+.pp-lf-sku{font-size:14px;font-weight:800;color:#0e4c78;letter-spacing:.2px}
 .pp-lf-badge{font-size:10.5px;font-weight:650;color:#0b62a0;background:#e0f0fb;border:1px solid #bfdcf0;border-radius:99px;padding:2px 8px}
 .pp-lf-exit{margin-left:auto;border:1px solid #c5daeb;background:#fff;color:#3d6a8c;border-radius:7px;padding:4px 9px;font:inherit;font-size:11px;cursor:pointer}
 .pp-lf-exit:hover{background:#eaf5fd;color:#0b62a0}
-.pp-lf-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.pp-lf-cell{background:#fff;border:1px solid #d9e8f4;border-radius:9px;padding:7px 10px;display:flex;flex-direction:column;gap:1px}
+.pp-lf-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pp-lf-cell{background:#fff;border:1px solid #d9e8f4;border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;gap:0}
 .pp-lf-cell.cur{border-color:#7fb8e0;box-shadow:0 0 0 2px rgba(0,119,200,.10)}
 .pp-lf-cell .k{font-size:11px;color:#6f8ba1}
-.pp-lf-cell b{font-size:18px;font-weight:800;color:#123f63;font-variant-numeric:tabular-nums;line-height:1.25}
+.pp-lf-cell b{font-size:16px;font-weight:800;color:#123f63;font-variant-numeric:tabular-nums;line-height:1.2}
 .pp-lf-cell i{font-style:normal;font-size:10px;color:#8aa0b4}
-.pp-lf-daily{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp-lf-daily{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .pp-lf-dlabel{font-size:10.5px;color:#6f8ba1;margin-right:2px}
-.pp-lf-day{display:inline-flex;gap:5px;align-items:baseline;border:1px solid #d9e8f4;background:#fff;border-radius:7px;padding:3px 7px;font-size:10.5px;color:#7890a4}
+.pp-lf-day{display:inline-flex;gap:4px;align-items:baseline;border:1px solid #d9e8f4;background:#fff;border-radius:6px;padding:2px 6px;font-size:10px;color:#7890a4}
 .pp-lf-day b{font-size:12px;color:#123f63;font-weight:750;font-variant-numeric:tabular-nums}
 .pp-lf-day.miss b{color:#9fb3c4}
-.pp-lf-hint{font-size:10.5px;color:#7f97aa;line-height:1.5}
+.pp-lf-hint{font-size:10px;color:#7f97aa;line-height:1.4}
 .pp-link-lg.on{color:#0e5f96;font-weight:800}
 @media(max-width:720px){.pp-lf-cells{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-link-focus{margin:2px 10px 8px}}
 @media(prefers-reduced-motion:reduce){.pp-link-focus{animation:none}}
 @media(max-width:900px){.pp-link-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-link-bottom{grid-template-columns:1fr}}
-@media(max-width:640px){.pp-link-tabs{padding:10px 12px 4px}.pp-link-summary{margin:0 12px 10px}.pp-link-chart{padding:2px 10px 4px}.pp-link-bottom{padding:0 12px 6px}.pp-link-legend{margin:0 12px 2px}}
+@media(max-width:640px){.pp-link-tabs{padding:10px 12px 4px}.pp-link-summary{margin:0 12px 10px}.pp-link-chart{padding:2px 10px 4px}.pp-link-charts>.pp-link-chart{margin:0 10px 10px;padding:10px}.pp-link-chart-head{display:block}.pp-link-metric-keys{justify-content:flex-start;margin-top:7px}.pp-link-bottom{padding:0 12px 6px}.pp-link-legend{margin:0 12px 2px}}
 
 #sg-export-xlsx{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}
 #sg-export-xlsx:hover{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
@@ -5285,13 +5322,13 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-28T07:21:09.661Z","source"
     {key:'natConv',name:'自然转化',color:'#8b5bd6'}
   ];
   var LINK_METRICS = [
-    {key:'natClicks', name:'自然点击', unit:'次', conv:false},
-    {key:'adClicks', name:'广告点击', unit:'次', conv:false},
-    {key:'natConv', name:'自然转化', unit:'%', conv:true},
-    {key:'adConv', name:'广告转化', unit:'%', conv:true}
+    {key:'natClicks', name:'自然点击', unit:'次', conv:false, dash:''},
+    {key:'adClicks', name:'广告点击', unit:'次', conv:false, dash:'7 4'},
+    {key:'natConv', name:'自然转化', unit:'%', conv:true, dash:'2 4'},
+    {key:'adConv', name:'广告转化', unit:'%', conv:true, dash:'10 4 2 4'}
   ];
   var LINK_PALETTE=['#0077c8','#e07b26','#1b9e77','#7b5cc8','#d64c68','#2d8f96','#b58a2b','#5b7fa8','#9673a8','#3d7a5c','#c05a2e','#3a6ea5','#a86b2d','#4f8f6f','#8d4f7a','#2f7f99','#b55b5b','#6e7d3a','#7a6bb0','#4d8f9a'];
-  var linkState={cat:null, metric:'natClicks', selected:{}, hidden:{}, focus:null, _escHandler:null};
+  var linkState={cat:null, metrics:['natClicks'], selected:{}, hidden:{}, focus:null, _escHandler:null};
   function linkMetricValue(sk,d,key){
     var v=trendVals(sk,d);
     return v[key];
@@ -5299,6 +5336,50 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-28T07:21:09.661Z","source"
   function linkFmt(v,metric){if(v==null||!isFinite(v))return '—';return metric&&metric.conv?nf(v,2)+'%':nf(v,0)}
   function linkDaysFor(sk){return trendDays(sk)}
   function linkDayFor(sk,date){var ds=linkDaysFor(sk);for(var i=0;i<ds.length;i++){if(ds[i].date===date)return ds[i]}return null}
+  function linkSelectedMetrics(){
+    var picked=LINK_METRICS.filter(function(m){return linkState.metrics&&linkState.metrics.indexOf(m.key)>=0});
+    if(!picked.length){picked=[LINK_METRICS[0]];linkState.metrics=[picked[0].key]}
+    return picked;
+  }
+  function linkCombinedTrendSvg(metrics,sub,days,colorOf,focusSku,linkCat){
+    var W=1120,H=390,pl=58,pr=24,pt=20,pb=38,iw=W-pl-pr,ih=H-pt-pb;
+    var maxBy={};
+    metrics.forEach(function(mm){
+      var vals=[];
+      sub.forEach(function(sk){linkDaysFor(sk).forEach(function(d){var v=linkMetricValue(sk,d,mm.key);if(v!=null&&isFinite(v))vals.push(Number(v))})});
+      maxBy[mm.key]=Math.max(0,Math.max.apply(null,vals.length?vals:[0]));
+    });
+    var x=function(i){return pl+iw*(days.length>1?i/(days.length-1):.5)};
+    var y=function(v,key){var mx=maxBy[key]||1;var rel=Math.max(0,Math.min(100,Number(v)/mx*100));return pt+ih-rel/100*ih};
+    var primary=metrics[0],multiple=metrics.length>1;
+    var grid='';
+    for(var gi=0;gi<=4;gi++){
+      var rel=gi/4,gy=pt+ih-rel*ih;
+      var label=multiple?nf(rel*100,0)+'%':linkFmt((maxBy[primary.key]||0)*rel,primary);
+      grid+='<line x1="'+pl+'" y1="'+gy.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+gy.toFixed(1)+'" stroke="#e4edf5"/><text x="'+(pl-10)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" fill="#7b93a8" font-size="11">'+label+'</text>';
+    }
+    var xlabels=days.map(function(d,i){return '<text x="'+x(i).toFixed(1)+'" y="'+(H-11)+'" text-anchor="middle" fill="#7b93a8" font-size="11">'+d.date.slice(5)+'</text>'}).join('');
+    var series='',hits='',clipId='pp-link-combined-clip';
+    sub.forEach(function(sk){
+      var color=colorOf[sk.sku],focusOn=!!focusSku&&focusSku===sk.sku,dim=!!focusSku&&!focusOn;
+      metrics.forEach(function(mm,mi){
+        if(!focusSku&&mi>0)return;
+        if(focusSku&&!focusOn&&mi>0)return;
+        var pts=[];
+        days.forEach(function(d0,i){var d=linkDayFor(sk,d0.date)||d0;var v=linkMetricValue(sk,d,mm.key);if(v==null||!isFinite(v))return;pts.push([x(i),y(v,mm.key),v,i])});
+        if(!pts.length)return;
+        var path=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+        var sw=focusOn?3.3:(dim?1.45:(mi===0?1.9:1.4));
+        var op=dim?'.13':(focusOn?'1':(mi===0?'.82':'.48'));
+        series+='<path class="pp-link-line'+(focusOn?' focus':'')+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+sw+'" stroke-dasharray="'+mm.dash+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+op+'"'+(dim?' clip-path="url(#'+clipId+')"':'')+'/>';
+        pts.forEach(function(p){if(dim)return;var radius=focusOn?4.1:(mi===0?2.7:2.2);series+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+radius+'" fill="#fff" stroke="'+color+'" stroke-width="'+(focusOn?'2.2':'1.6')+'" opacity="'+(focusOn?'1':'.78')+'"><title>'+esc(sk.sku)+' '+esc(days[p[3]].date)+' '+esc(mm.name)+' '+linkFmt(p[2],mm)+(mm.conv?'':' '+esc(mm.unit))+'</title></circle>'});
+        hits+='<path class="pp-link-hit" data-link-line="'+esc(sk.sku)+'" data-link-series-metric="'+mm.key+'" d="'+path+'" fill="none" stroke="#000" stroke-opacity="0" stroke-width="'+(focusOn?'18':'13')+'" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:stroke;cursor:pointer"><title>点击'+(focusOn?'退出聚焦':'聚焦查看')+' '+esc(sk.sku)+' 的多个指标</title></path>';
+      });
+    });
+    var clipDef='<defs><clipPath id="'+clipId+'"><rect x="'+pl+'" y="'+pt+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
+    var guide='<line class="pp-link-guide" data-link-guide="combined" x1="0" x2="0" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="#9fb6c9" stroke-dasharray="3 3" opacity="0"/>';
+    return '<svg class="'+(focusSku?'is-focus':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(linkCat)+' 多指标 SKU 趋势同屏对比">'+clipDef+grid+guide+series+hits+xlabels+'</svg>';
+  }
   function renderLinkTrends(){
     var section=document.getElementById('pp-link-section');if(!section)return;
     var all=rows();if(!all.length)return;
@@ -5307,9 +5388,10 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-28T07:21:09.661Z","source"
     if(catsArr.indexOf(linkCat)<0)linkCat=catsArr[0]||'';
     linkState.cat=linkCat;state.linkCat=linkCat;
     var list=all.filter(function(sk){return sk._cat===linkCat});
-    // stable order by selected metric total desc
-    var metricSel=LINK_METRICS.filter(function(m){return m.key===linkState.metric})[0]||LINK_METRICS[0];
-    function totalFor(sk){return linkDaysFor(sk).reduce(function(t,d){var v=linkMetricValue(sk,d,linkState.metric);return t+(Number(v)||0)},0)}
+    // stable order by the first selected metric total desc
+    var selectedMetrics=linkSelectedMetrics();
+    var primaryMetric=selectedMetrics[0];
+    function totalFor(sk){return linkDaysFor(sk).reduce(function(t,d){var v=linkMetricValue(sk,d,primaryMetric.key);return t+(Number(v)||0)},0)}
     var sorted=list.slice().sort(function(a,b){return totalFor(b)-totalFor(a)||String(a.sku).localeCompare(String(b.sku))});
     var colorOf={};sorted.forEach(function(sk,i){colorOf[sk.sku]=LINK_PALETTE[i%LINK_PALETTE.length]});
     if(!linkState.selected[linkCat])linkState.selected[linkCat]=list.map(function(sk){return sk.sku});
@@ -5324,71 +5406,94 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-28T07:21:09.661Z","source"
     var totalAd=list.reduce(function(t,sk){return t+linkDaysFor(sk).reduce(function(a,d){return a+(Number(d.adClicks)||0)},0)},0);
     var summary='<div class="pp-link-sum"><span>当前链接</span><b>'+esc(linkCat)+'</b></div><div class="pp-link-sum"><span>SKU 数</span><b>'+list.length+'</b></div><div class="pp-link-sum"><span>近7天自然点击</span><b>'+nf(totalNat,0)+'</b></div><div class="pp-link-sum"><span>近7天广告点击</span><b>'+nf(totalAd,0)+'</b></div>';
     var tabs='<div class="pp-link-tabs"><span class="lab">链接</span>'+catsArr.map(function(c){return '<button type="button" class="pp-link-tab'+(c===linkCat?' on':'')+'" data-link-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
-    var mets='<div class="pp-link-metrics"><span class="lab" style="font-size:11px;color:#7890a4;margin-right:2px">指标</span>'+LINK_METRICS.map(function(m){return '<button type="button" class="pp-link-met'+(m.key===linkState.metric?' on':'')+'" data-link-metric="'+m.key+'">'+m.name+'</button>'}).join('')+'</div>';
+    var mets='<div class="pp-link-metrics"><span class="lab" style="font-size:11px;color:#7890a4;margin-right:2px">指标（可多选）</span>'+LINK_METRICS.map(function(m){return '<button type="button" class="pp-link-met'+(linkState.metrics.indexOf(m.key)>=0?' on':'')+'" data-link-metric="'+m.key+'" aria-pressed="'+(linkState.metrics.indexOf(m.key)>=0?'true':'false')+'">'+m.name+'</button>'}).join('')+'</div>';
     var skuButtons=sorted.map(function(sk){var on=selected.indexOf(sk.sku)>=0;return '<button type="button" class="pp-link-sku '+(on?'on':'off')+'" data-link-sku="'+esc(sk.sku)+'" title="点击显示/隐藏 '+esc(sk.sku)+'"><i style="background:'+colorOf[sk.sku]+'"></i>'+esc(sk.sku)+'</button>'}).join('');
     var legend=sub.map(function(sk){return '<span class="pp-link-lg'+(focusSku===sk.sku?' on':'')+'" data-link-sku="'+esc(sk.sku)+'"><i style="background:'+colorOf[sk.sku]+'"></i>'+esc(sk.sku)+'</span>'}).join('');
     var focusBox='';
     if(focusSku){
       var fsk=sub.filter(function(sk){return sk.sku===focusSku})[0];
       if(fsk){
-        var tiles=LINK_METRICS.map(function(mm){var sum=0,n=0;days.forEach(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,mm.key):null;if(v!=null&&isFinite(v)){sum+=Number(v);n++}});var val=mm.conv?(n?sum/n:null):sum;return '<div class="pp-lf-cell'+(mm.key===linkState.metric?' cur':'')+'"><span class="k">'+mm.name+'</span><b>'+linkFmt(val,mm)+'</b><i>'+(mm.conv?'7日均值':'7日合计')+'</i></div>'}).join('');
-        var daily=days.map(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,linkState.metric):null;return '<div class="pp-lf-day'+(v==null?' miss':'')+'"><span>'+esc(d0.date.slice(5))+'</span><b>'+linkFmt(v,metricSel)+'</b></div>'}).join('');
-        focusBox='<div class="pp-link-focus" id="pp-link-focus"><div class="pp-lf-head"><span class="pp-lf-dot" style="background:'+colorOf[fsk.sku]+'"></span><span class="pp-lf-sku">'+esc(fsk.sku)+'</span><span class="pp-lf-badge">已放大 · 聚焦单条</span><button type="button" class="pp-lf-exit" data-link-unfocus="1" aria-label="退出放大">✕ 退出放大</button></div><div class="pp-lf-cells">'+tiles+'</div><div class="pp-lf-daily"><span class="pp-lf-dlabel">'+metricSel.name+' · 逐日</span>'+daily+'</div><div class="pp-lf-hint">纵轴已按该 SKU 数值重新缩放，其他折线变淡；点击其他线可切换，点同一条或按 Esc 退出。</div></div>';
+        var tiles=LINK_METRICS.map(function(mm){var sum=0,n=0;days.forEach(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,mm.key):null;if(v!=null&&isFinite(v)){sum+=Number(v);n++}});var val=mm.conv?(n?sum/n:null):sum;return '<div class="pp-lf-cell'+(linkState.metrics.indexOf(mm.key)>=0?' cur':'')+'"><span class="k">'+mm.name+'</span><b>'+linkFmt(val,mm)+'</b><i>'+(mm.conv?'7日均值':'7日合计')+'</i></div>'}).join('');
+        var dailyGroups=selectedMetrics.map(function(mm){var daily=days.map(function(d0){var dd=linkDayFor(fsk,d0.date);var v=dd?linkMetricValue(fsk,dd,mm.key):null;return '<div class="pp-lf-day'+(v==null?' miss':'')+'"><span>'+esc(d0.date.slice(5))+'</span><b>'+linkFmt(v,mm)+'</b></div>'}).join('');return '<div class="pp-lf-daily"><span class="pp-lf-dlabel">'+mm.name+' · 逐日</span>'+daily+'</div>'}).join('');
+        focusBox='<div class="pp-link-focus" id="pp-link-focus"><div class="pp-lf-head"><span class="pp-lf-dot" style="background:'+colorOf[fsk.sku]+'"></span><span class="pp-lf-sku">'+esc(fsk.sku)+'</span><span class="pp-lf-badge">已聚焦 · 同屏多指标</span><button type="button" class="pp-lf-exit" data-link-unfocus="1" aria-label="退出聚焦">✕ 退出聚焦</button></div><div class="pp-lf-cells">'+tiles+'</div>'+dailyGroups+'<div class="pp-lf-hint">同一画布按各指标自身量程归一化后叠加；该 SKU 的已选指标以同色不同虚线样式显示，其他 SKU 淡化。点击其他线可切换，点同一条或按 Esc 退出。</div></div>';
       }
     }
-    // chart geometry
-    var W=1100,H=360,pl=48,pr=22,pt=22,pb=34,iw=W-pl-pr,ih=H-pt-pb;
-    var vals=[];(focusSku?sub.filter(function(sk){return sk.sku===focusSku}):sub).forEach(function(sk){linkDaysFor(sk).forEach(function(d){var v=linkMetricValue(sk,d,linkState.metric);if(v!=null&&isFinite(v))vals.push(Number(v))})});
-    var maxV=Math.max(1,Math.max.apply(null,vals.length?vals:[1])*1.15);if(metricSel.conv&&!focusSku)maxV=Math.max(100,maxV);
-    maxV=Math.ceil(maxV/5)*5;
-    var x=function(i){return pl+iw*(days.length>1?i/(days.length-1):.5)};
-    var y=function(v){return pt+ih-(Number(v)/maxV)*ih};
-    var grid='';for(var gi=0;gi<=4;gi++){var gv=maxV*gi/4;grid+='<line x1="'+pl+'" y1="'+y(gv).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y(gv).toFixed(1)+'" stroke="#e4edf5"/><text x="'+(pl-10)+'" y="'+(y(gv)+4).toFixed(1)+'" text-anchor="end" fill="#7b93a8" font-size="12">'+(metricSel.conv?nf(gv,0)+'%':nf(gv,0))+'</text>'}
-    var xlabels=days.map(function(d,i){return '<text x="'+x(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle" fill="#7b93a8" font-size="12">'+d.date.slice(5)+'</text>'}).join('');
-    var series='',hits='';sub.forEach(function(sk){var color=colorOf[sk.sku];var focusOn=!!focusSku&&focusSku===sk.sku;var dim=!!focusSku&&!focusOn;var pts=[];days.forEach(function(d0,i){var d=linkDayFor(sk,d0.date)||d0;var v=linkMetricValue(sk,d,linkState.metric);if(v==null||!isFinite(v))return;var vy=dim?Math.max(0,Math.min(maxV,v)):v;pts.push([x(i),y(vy),v,i])});if(!pts.length)return;var path=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');series+='<path class="pp-link-line'+(focusOn?' focus':'')+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(focusOn?'3.6':'2')+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+(dim?'.15':(focusOn?'1':'.86'))+'"'+(dim?' clip-path="url(#pp-link-clip)"':'')+'/>';pts.forEach(function(p){series+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(focusOn?'4.4':'3')+'" fill="#fff" stroke="'+color+'" stroke-width="'+(focusOn?'2.4':'1.8')+'" opacity="'+(dim?'.15':'1')+'"><title>'+esc(sk.sku)+' '+esc(days[p[3]].date)+' '+metricSel.name+' '+linkFmt(p[2],metricSel)+'</title></circle>'});hits+='<path class="pp-link-hit" data-link-line="'+esc(sk.sku)+'" d="'+path+'" fill="none" stroke="#000" stroke-opacity="0" stroke-width="'+(focusOn?'20':'14')+'" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:stroke;cursor:pointer"><title>点击'+(focusOn?'退出放大':'放大查看')+' '+esc(sk.sku)+'</title></path>'});
-    var clipDef='<defs><clipPath id="pp-link-clip"><rect x="'+pl+'" y="'+pt+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
-    var guide='<line id="pp-link-guide" x1="0" x2="0" y1="'+pt+'" y2="'+(pt+ih)+'" stroke="#9fb6c9" stroke-dasharray="3 3" opacity="0"/>';
-    var svg='<svg class="'+(focusSku?'is-focus':'')+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(linkCat)+' '+metricSel.name+' SKU趋势对比">'+clipDef+grid+guide+series+hits+xlabels+'</svg>';
-    var info='<div class="pp-link-bottom"><div class="pp-link-panel"><h3>显示 SKU</h3><p>默认展示当前链接内全部 SKU；点击按钮显示或隐藏。每个 SKU 一条线。</p><div class="pp-link-skus">'+skuButtons+'</div><div class="pp-link-actions"><button type="button" class="pp-link-act" data-link-act="all">全选</button><button type="button" class="pp-link-act" data-link-act="nonzero">只看有数据</button><button type="button" class="pp-link-act" data-link-act="none">至少保留 1 个</button></div></div><div class="pp-link-panel"><h3>这张图的读法</h3><p>纵轴：'+metricSel.name+'（'+(metricSel.conv?'%':'次/天')+'）　横轴：近7天（'+days[0].date.slice(5)+' ~ '+days[days.length-1].date.slice(5)+'）</p><p>'+(focusSku?'<b>当前已放大 '+esc(focusSku)+'。</b>鼠标移到图上任意一天，可查看该 SKU 当日该指标的数值；点击其他折线可切换聚焦，点同一条线或按 Esc 退出放大。':'<b>第一眼先看头部 SKU 的线是否持续高于其他 SKU，再看异常拐点。</b>鼠标移到图上任意一天，可查看该日各 SKU 的数值明细；<b>点击任意一条折线可放大聚焦该 SKU</b>；点击下方 SKU 可隐藏或显示对应折线。')+'</p></div></div>';
-    section.innerHTML='<div class="pp-link-head"><div><h3>链接内 SKU 趋势对比</h3><span class="pp-link-sub">先选链接，再看链接里每一个 SKU 的近7天趋势；点击 SKU 可查看右侧详情</span></div><div><span class="pp-link-sub">产品表现 · 链接对比</span></div></div>'+tabs+mets+'<div class="pp-link-summary">'+summary+'</div><div class="pp-link-legend">'+legend+'</div>'+focusBox+'<div class="pp-link-chart">'+svg+'<div class="pp-link-tip" id="pp-link-tip"></div></div>'+info+'<div class="pp-link-note">近7天周期：'+(PP&&PP.meta&&PP.meta.trend?PP.meta.trend.start+' ~ '+PP.meta.trend.end:'—')+'（不含更新当日）· 当前链接 '+esc(linkCat)+' · 显示 '+sub.length+' / '+list.length+' 个 SKU · 每一张图只展示一个指标，颜色对应 SKU。</div>';
+    var metricKeys=selectedMetrics.map(function(mm){return '<span class="pp-link-metric-key"><svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="#526f87" stroke-width="2.5" stroke-dasharray="'+mm.dash+'"/></svg><span>'+esc(mm.name)+'</span><small>'+(mm.conv?'%':'次/天')+'</small></span>'}).join('');
+    var chart='<div class="pp-link-charts"><div class="pp-link-chart" data-link-chart="combined">'+
+      '<div class="pp-link-chart-head"><div class="pp-link-chart-heading"><span class="pp-link-chart-title">SKU 多指标趋势对比</span><span class="pp-link-chart-unit">'+(selectedMetrics.length>1?'相对趋势 · 各指标按自身量程归一化':'真实数值')+'</span></div><div class="pp-link-metric-keys">'+metricKeys+'</div></div>'+
+      '<span class="pp-link-axis-note">纵轴：'+(selectedMetrics.length>1?'各指标以自身当期最大值为 100%，用于同屏看走势；不能跨指标比较绝对高低':''+esc(selectedMetrics[0].name)+' · '+(selectedMetrics[0].conv?'%':'次/天'))+'　横轴：近7天 '+esc(days[0].date.slice(5))+' ~ '+esc(days[days.length-1].date.slice(5))+'</span>'+
+      linkCombinedTrendSvg(selectedMetrics,sub,days,colorOf,focusSku,linkCat)+
+      '<div class="pp-link-chart-tip" data-link-tip="combined" aria-hidden="true"></div>'+
+    '</div></div>';
+    var info='<div class="pp-link-bottom"><div class="pp-link-panel"><h3>显示 SKU</h3><p>颜色区分 SKU；点击折线聚焦后可查看该 SKU 的全部已选指标。</p><div class="pp-link-skus">'+skuButtons+'</div><div class="pp-link-actions"><button type="button" class="pp-link-act" data-link-act="all">全选</button><button type="button" class="pp-link-act" data-link-act="nonzero">只看有数据</button><button type="button" class="pp-link-act" data-link-act="none">至少保留 1 个</button></div></div><div class="pp-link-panel"><h3>读图提示</h3><div class="pp-link-brief"><span>悬停看真实值；点击折线聚焦 SKU，再点同一条或按 Esc 退出。</span><details><summary>详情</summary><div>横轴：近7天（'+days[0].date.slice(5)+' ~ '+days[days.length-1].date.slice(5)+'）。点击次数和转化率量纲不同，多指标时使用相对趋势。'+(focusSku?'<br><b>当前已聚焦 '+esc(focusSku)+'。</b>同一画布显示该 SKU 的全部已选指标；点击其他折线可切换。':'可同时选择多个指标作对比；悬停图表可查看当日各指标真实值。')+'</div></details></div></div></div>';
+    section.innerHTML='<div class="pp-link-head"><div><h3>链接内 SKU 趋势对比</h3><span class="pp-link-sub">先选链接，再看链接里每一个 SKU 的近7天趋势；点击 SKU 可查看右侧详情</span></div><div><span class="pp-link-sub">产品表现 · 链接对比</span></div></div>'+tabs+mets+'<div class="pp-link-summary">'+summary+'</div><div class="pp-link-legend">'+legend+'</div>'+focusBox+chart+info+'<div class="pp-link-note">近7天周期：'+(PP&&PP.meta&&PP.meta.trend?PP.meta.trend.start+' ~ '+PP.meta.trend.end:'—')+'（不含更新当日）· 当前链接 '+esc(linkCat)+' · 显示 '+sub.length+' / '+list.length+' 个 SKU · 已选 '+selectedMetrics.length+' 个指标，同屏叠加展示；线条颜色对应 SKU，虚线样式对应指标。</div>';
     // bind events
     Array.prototype.forEach.call(section.querySelectorAll('[data-link-cat]'),function(b){b.onclick=function(){linkState.cat=this.getAttribute('data-link-cat');state.linkCat=linkState.cat;renderLinkTrends();}});
-    Array.prototype.forEach.call(section.querySelectorAll('[data-link-metric]'),function(b){b.onclick=function(){linkState.metric=this.getAttribute('data-link-metric');renderLinkTrends();}});
+    Array.prototype.forEach.call(section.querySelectorAll('[data-link-metric]'),function(b){b.onclick=function(){var key=this.getAttribute('data-link-metric');var next=(linkState.metrics||[]).slice();var at=next.indexOf(key);if(at>=0){if(next.length<=1)return;next.splice(at,1)}else next.push(key);linkState.metrics=LINK_METRICS.filter(function(m){return next.indexOf(m.key)>=0}).map(function(m){return m.key});renderLinkTrends();}});
     Array.prototype.forEach.call(section.querySelectorAll('[data-link-sku]'),function(b){b.onclick=function(){var sku=this.getAttribute('data-link-sku');var cur=linkState.selected[linkCat].slice();var i=cur.indexOf(sku);if(i>=0){if(cur.length<=1)return;cur.splice(i,1)}else cur.push(sku);linkState.selected[linkCat]=cur;renderLinkTrends();}});
     Array.prototype.forEach.call(section.querySelectorAll('[data-link-act]'),function(b){b.onclick=function(){var act=this.getAttribute('data-link-act');if(act==='all')linkState.selected[linkCat]=list.map(function(sk){return sk.sku});else if(act==='nonzero'){var nz=list.filter(function(sk){return totalFor(sk)>0}).map(function(sk){return sk.sku});linkState.selected[linkCat]=nz.length?nz:[sorted[0].sku]}renderLinkTrends();}});
     var unf=section.querySelector('[data-link-unfocus]');if(unf)unf.onclick=function(){linkState.focus=null;renderLinkTrends();};
     if(linkState._escHandler){document.removeEventListener('keydown',linkState._escHandler);linkState._escHandler=null;}
     if(focusSku){linkState._escHandler=function(e){if(e.key==='Escape'&&linkState.focus){document.removeEventListener('keydown',linkState._escHandler);linkState._escHandler=null;linkState.focus=null;renderLinkTrends();}};document.addEventListener('keydown',linkState._escHandler);}
-    var chart=section.querySelector('.pp-link-chart'),tip=section.querySelector('#pp-link-tip'),gsvg=chart?chart.querySelector('svg'):null,guideEl=chart?chart.querySelector('#pp-link-guide'):null;
-    if(chart&&gsvg){
-      var hideTip=function(){if(tip)tip.classList.remove('show');if(guideEl)guideEl.setAttribute('opacity','0')};
-      var showAt=function(clientX){
-        var rect=gsvg.getBoundingClientRect();var vx=(clientX-rect.left)/rect.width*W;
-        var idx=Math.round((vx-pl)/iw*(days.length-1));idx=Math.max(0,Math.min(days.length-1,idx));
-        var gx=x(idx);if(guideEl){guideEl.setAttribute('x1',gx);guideEl.setAttribute('x2',gx);guideEl.setAttribute('opacity','.7')}
-        if(tip){
+    var combined=section.querySelector('.pp-link-chart[data-link-chart="combined"]');
+    if(combined){
+      var tip=combined.querySelector('.pp-link-chart-tip');
+      var gsvg=combined.querySelector(':scope > svg');
+      var guideEl=gsvg?gsvg.querySelector('[data-link-guide]'):null;
+      if(tip&&gsvg){
+        var W2=1120,H2=390,pl2=58,pr2=24,pt2=20,pb2=38,iw2=W2-pl2-pr2,ih2=H2-pt2-pb2;
+        var x2=function(i){return pl2+iw2*(days.length>1?i/(days.length-1):.5)};
+        var hideTip=function(){tip.classList.remove('show');if(guideEl)guideEl.setAttribute('opacity','0')};
+        var showAt=function(clientX){
+          var rect=gsvg.getBoundingClientRect();if(!rect.width)return;
+          var vx=(clientX-rect.left)/rect.width*W2;
+          var idx=Math.round((vx-pl2)/iw2*(days.length-1));idx=Math.max(0,Math.min(days.length-1,idx));
+          var gx=x2(idx);if(guideEl){guideEl.setAttribute('x1',gx);guideEl.setAttribute('x2',gx);guideEl.setAttribute('opacity','.7')}
+          var date=days[idx].date;
           if(focusSku){
-            // 聚焦模式：悬停框只展示当前被放大的 SKU，以及该日该指标的数值
-            var frow=null;for(var fi=0;fi<sub.length;fi++){if(sub[fi].sku===focusSku){frow=sub[fi];break}}
-            var fdate=days[idx];var fday=frow?linkDayFor(frow,fdate.date):null;
-            var fval=fday?linkMetricValue(frow,fday,linkState.metric):null;
-            var funit=metricSel.conv?'':' '+(metricSel.unit||'次');
-            tip.innerHTML='<b>'+esc(fdate.date)+' · '+metricSel.name+'</b>'
-              +'<div class="row"><span><i style="background:'+colorOf[focusSku]+'"></i><b class="lk-sku">'+esc(focusSku)+'</b></span><span class="lk-focus-tag">已聚焦</span></div>'
-              +'<div class="row lk-metric"><span>'+metricSel.name+'：</span><span class="lk-val">'+linkFmt(fval,metricSel)+(fval==null?'':funit)+'</span></div>'
-              +'<div class="row lk-sub"><span>'+(fday?'该 SKU 当日数值':'该日无数据')+'</span><span>移出日期可切换</span></div>';
+            var frow=sub.filter(function(sk){return sk.sku===focusSku})[0];
+            var fday=frow?linkDayFor(frow,date):null;
+            var metricRows=selectedMetrics.map(function(mm){
+              var v=fday?linkMetricValue(frow,fday,mm.key):null;
+              return '<div class="row lk-metric"><span>'+esc(mm.name)+'：</span><span class="lk-val">'+linkFmt(v,mm)+(v==null?'':' '+(mm.conv?'':' '+esc(mm.unit||'次')))+'</span></div>';
+            }).join('');
+            tip.innerHTML='<b>'+esc(date)+' · '+esc(focusSku)+'</b><div class="row"><span><i style="background:'+colorOf[focusSku]+'"></i>已聚焦 SKU</span><span>真实数值</span></div>'+metricRows;
             tip.classList.add('focus');
           }else{
-            var rows=[];sub.forEach(function(sk){var d=linkDayFor(sk,days[idx].date)||days[idx];var v=linkMetricValue(sk,d,linkState.metric);rows.push({sku:sk.sku,color:colorOf[sk.sku],v:v})});
-            rows.sort(function(a,b){return (Number(b.v)||0)-(Number(a.v)||0)});
-            var showRows=rows.slice(0,12);var more=rows.length>12?'<div class="row"><span>…还有 '+(rows.length-12)+' 个 SKU</span><span></span></div>':'';
-            tip.innerHTML='<b>'+esc(days[idx].date)+' · '+metricSel.name+'</b>'+showRows.map(function(r){return '<div class="row"><span><i style="background:'+r.color+'"></i>'+esc(r.sku)+'</span><span>'+linkFmt(r.v,metricSel)+'</span></div>'}).join('')+more;
+            var rows=[];sub.forEach(function(sk){
+              var d=linkDayFor(sk,date)||days[idx];
+              rows.push({sku:sk.sku,color:colorOf[sk.sku],d:d,p:linkMetricValue(sk,d,selectedMetrics[0].key)});
+            });
+            rows.sort(function(a,b){return (Number(b.p)||0)-(Number(a.p)||0)});
+            var showRows=rows.slice(0,8);
+            var body=showRows.map(function(r){
+              var vals=selectedMetrics.map(function(mm){var v=r.d?linkMetricValue(r.d,mm.key):null;return '<span>'+esc(mm.name)+' <b>'+linkFmt(v,mm)+(v==null?'':' '+esc(mm.conv?'%':(mm.unit||'次')))+'</b></span>'}).join('');
+              return '<div class="lk-row-sku"><div class="lk-row-name"><i style="background:'+r.color+'"></i>'+esc(r.sku)+'<small>点击折线聚焦</small></div><div class="lk-row-vals">'+vals+'</div></div>';
+            }).join('');
+            var more=rows.length>showRows.length?'<div class="row"><span>…还有 '+(rows.length-showRows.length)+' 个 SKU</span><span></span></div>':'';
+            tip.innerHTML='<b>'+esc(date)+' · 当日真实数值</b>'+body+more;
             tip.classList.remove('focus');
           }
-          var px=(gx/W)*rect.width;var tw=tip.offsetWidth||160;var left=px+12;if(left+tw>rect.width)left=px-tw-12;if(left<0)left=0;tip.style.left=left+'px';tip.style.top='10px';tip.classList.add('show');
-        }
-      };
-      gsvg.addEventListener('mousemove',function(e){showAt(e.clientX)});gsvg.addEventListener('mouseleave',hideTip);gsvg.addEventListener('click',function(e){var hit=e.target&&e.target.closest?e.target.closest('[data-link-line]'):null;if(hit){var sku=hit.getAttribute('data-link-line');linkState.focus=(linkState.focus===sku)?null:sku;renderLinkTrends();return;}showAt(e.clientX);});
+          tip.classList.add('show');
+          var px=(gx/W2)*rect.width;var tw=tip.offsetWidth||220;var left=px+12;if(left+tw>rect.width)left=px-tw-12;if(left<0)left=0;
+          tip.style.left=left+'px';tip.style.top='10px';tip.setAttribute('aria-hidden','false');
+        };
+        gsvg.addEventListener('pointermove',function(e){showAt(e.clientX)});
+        gsvg.addEventListener('pointerleave',hideTip);
+        gsvg.addEventListener('pointercancel',hideTip);
+        gsvg.addEventListener('touchstart',function(e){if(e.touches&&e.touches[0])showAt(e.touches[0].clientX)},{passive:true});
+        gsvg.addEventListener('touchmove',function(e){if(e.touches&&e.touches[0])showAt(e.touches[0].clientX)},{passive:true});
+        gsvg.addEventListener('touchend',hideTip);
+        Array.prototype.forEach.call(gsvg.querySelectorAll('[data-link-line]'),function(hit){
+          hit.addEventListener('click',function(e){
+            e.preventDefault();e.stopPropagation();
+            var sku=hit.getAttribute('data-link-line');
+            linkState.focus=(linkState.focus===sku)?null:sku;
+            renderLinkTrends();
+          });
+        });
+        gsvg.addEventListener('click',function(e){showAt(e.clientX);});
+      }
     }
   }
   function linkDays(sk){if(!sk)return [];return trendDays(sk)}
@@ -6848,7 +6953,7 @@ function sfRender(){
  const extra=`.caFee .mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.caFee .mode-tabs button{float:none;border:1px solid #cdddec;border-radius:8px;background:#f5f9fc;color:#285171;padding:6px 12px;font:inherit;font-size:13px}.caFee .mode-tabs button.on{background:#0b4169;color:#fff;border-color:#0b4169}`; const extra2=`:host{--dsw-alias-label-primary:#14304a;--dsw-alias-label-secondary:#456078;--dsw-alias-brand-primary:#006b92;--dsw-alias-state-error-primary:#ad391e;--dsw-alias-bg-layer-1:#fff;--dsw-alias-bg-layer-2:#ebf6fc;--dsw-alias-border-l1:#dae6ef;--dsw-alias-border-l2:#b7cedf}.caFee{background:white;border:1px solid #d7e4ef;border-radius:16px;max-width:none;padding:clamp(12px,2vw,28px);max-height:none;box-sizing:border-box}.caFee h2{margin:0;font-size:21px}.caFee small{font-size:13px}.caFee article:first-child{background:#0b4169;color:white}.caFee button{padding:6px 12px;color:#07577d}.caFee table th{background:#f5f8fb}.caFee tr.on{font-weight:bold}.caFee :is(input,select):focus{outline:2px solid #12a6ce}.caFee .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.caFee .grid[aria-live]{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:800px){.caFee .grid,.caFee .grid[aria-live]{grid-template-columns:repeat(2,minmax(0,1fr))}.caFee strong{font-size:17px}}`;
  async function request(req){const res=await fetch('/ca-storage',{method:'POST',headers:{'Content-Type':'application/json','X-CA-Session':token},body:JSON.stringify(req)});if(!res.ok)throw Error('请检查飞书授权和本机连接');return res.json()}
  const sync=createSync(request,t);
-const FBA_AGE_FALLBACK={"fetchedAt":"2026-12-21T23:59:59+08:00","source":"库存分类账 2026-12-21（CA 可售在库）；库龄结构来自领星 FBA 库龄 2026-12-23","rows":[{"sku":"AT-PB26-14P","style":"AT-350","total":60,"q":[0,6,0,56,0,0,0,0]},{"sku":"AT-PB26-07B","style":"AT-320","total":57,"q":[0,0,0,19,0,0,0,0]},{"sku":"AT-PB26-04P","style":"AT-320","total":53,"q":[0,0,0,54,0,0,0,0]},{"sku":"AT-PB-01","style":"AT-350","total":48,"q":[0,2,1,8,0,0,0,0]},{"sku":"AT-PB25-03","style":"AT-350","total":44,"q":[0,15,0,36,0,0,0,0]},{"sku":"AT-PB26-03P","style":"AT-320","total":36,"q":[0,0,0,39,0,0,0,0]},{"sku":"AT-PB26-09B","style":"AT-320","total":28,"q":[0,0,0,29,0,0,0,0]},{"sku":"AT-PB26-02P","style":"AT-320","total":19,"q":[0,0,0,19,0,0,0,0]},{"sku":"AT-PB26-19M","style":"AT-366","total":18,"q":[0,0,0,1,16,0,0,0]},{"sku":"AT-PB26-05B","style":"AT-320","total":16,"q":[0,0,0,16,0,0,0,0]},{"sku":"AT-PB26-15P","style":"AT-350","total":16,"q":[0,1,1,15,0,0,0,0]},{"sku":"AT-PB26-09P","style":"AT-320","total":15,"q":[0,0,0,15,0,0,0,0]},{"sku":"AT-PB26-21M","style":"AT-366","total":14,"q":[0,1,13,1,0,0,0,0]},{"sku":"AT-PB26-23M","style":"AT-366","total":14,"q":[1,0,0,13,0,0,0,0]},{"sku":"AT-PB25-03PS","style":"AT-366","total":8,"q":[2,0,0,6,0,0,0,0]},{"sku":"AT-PB26-03B","style":"AT-320","total":6,"q":[0,0,0,6,0,0,0,0]},{"sku":"AT-PB26-02B","style":"AT-320","total":4,"q":[0,0,0,4,0,0,0,0]},{"sku":"AT-PB-03","style":"AT-350","total":3,"q":[0,0,0,3,0,0,0,0]},{"sku":"AT-PB25-05","style":"AT-350","total":2,"q":[0,0,0,2,0,0,0,0]},{"sku":"AT-PB25-07","style":"AT-350","total":2,"q":[0,0,0,2,0,0,0,0]},{"sku":"AT-PB26-12B","style":"AT-320","total":1,"q":[1,0,0,0,0,0,0,0]}]};
+const FBA_AGE_FALLBACK={"fetchedAt":"2026-12-28T23:59:59+08:00","source":"库存分账 2026-12-30（CA 可售在库，数据截至 2026-12-28）；库龄结构来自领星 FBA 库龄 2026-12-28 15:21:13","rows":[{"sku":"AT-PB26-14P","style":"AT-350","total":60,"q":[0,6,0,54,0,0,0,0]},{"sku":"AT-PB26-04P","style":"AT-320","total":51,"q":[0,0,0,52,0,0,0,0]},{"sku":"AT-PB26-07B","style":"AT-320","total":51,"q":[0,0,0,52,0,0,0,0]},{"sku":"AT-PB-01","style":"AT-350","total":47,"q":[0,0,3,43,0,0,0,0]},{"sku":"AT-PB25-03","style":"AT-350","total":39,"q":[0,0,15,24,0,0,0,0]},{"sku":"AT-PB26-03P","style":"AT-320","total":32,"q":[0,0,0,33,0,0,0,0]},{"sku":"AT-PB26-09B","style":"AT-320","total":26,"q":[0,0,0,27,0,0,0,0]},{"sku":"AT-PB26-02P","style":"AT-320","total":17,"q":[0,0,0,18,0,0,0,0]},{"sku":"AT-PB26-19M","style":"AT-366","total":17,"q":[0,0,0,1,16,0,0,0]},{"sku":"AT-PB26-09P","style":"AT-320","total":15,"q":[0,0,0,15,0,0,0,0]},{"sku":"AT-PB26-21M","style":"AT-366","total":15,"q":[0,1,13,0,0,0,0,0]},{"sku":"AT-PB26-15P","style":"AT-350","total":14,"q":[0,0,2,12,0,0,0,0]},{"sku":"AT-PB26-05B","style":"AT-320","total":13,"q":[0,0,0,14,0,0,0,0]},{"sku":"AT-PB26-23M","style":"AT-366","total":13,"q":[1,0,0,12,0,0,0,0]},{"sku":"AT-PB25-03PS","style":"AT-366","total":8,"q":[2,0,0,6,0,0,0,0]},{"sku":"AT-PB26-03B","style":"AT-320","total":5,"q":[0,0,0,5,0,0,0,0]},{"sku":"AT-PB25-07","style":"AT-350","total":2,"q":[0,0,0,2,0,0,0,0]},{"sku":"AT-PB-03","style":"AT-350","total":1,"q":[0,0,0,1,0,0,0,0]},{"sku":"AT-PB26-02B","style":"AT-320","total":1,"q":[0,0,0,1,0,0,0,0]},{"sku":"AT-PB26-12B","style":"AT-320","total":1,"q":[1,0,0,0,0,0,0,0]}]};
  function monthPanel(){
   const el=document.createElement('section');el.className='monthBoard';
   el.innerHTML=`<style>
@@ -6977,7 +7082,7 @@ const legacyMonthlyBoard=legacyPanel();
 
 
 window.LEGACY_VOLUMES={"AT-PB25-03":0.1037,"AT-PB25-07":0.1037,"AT-PB25-05":0.1057,"AT-PB-01":0.094,"AT-PB-03":0.1117,"AT-PB26-04P":0.0929,"AT-PB26-02P":0.0861,"AT-PB26-05B":0.0786,"AT-PB26-03B":0.0725,"AT-PB26-01B":0.0725,"AT-PB26-03P":0.0899,"AT-PB26-02B":0.0845,"AT-PB26-01P":0.0939,"AT-PB26-07B":0.0757,"AT-PB26-14P":0.1021,"AT-PB26-21M":0.1077,"AT-PB26-15P":0.1035,"AT-PB26-19M":0.0994,"AT-PB26-23M":0.1023,"AT-PB25-03PS":0.105,"AT-PB26-09P":0.0902,"AT-PB26-09B":0.0795};
-window.STORAGE_UTIL_DATA={"meta":{"appId":"WJV4btBwAaFN6ksS1mXc9LxznPf","tableId":"tbl1UgOCaLwp7Exc","viewId":"vew5GSWBw5","title":"FBA仓储利用率滚动监控","evaluationDate":"2026-12-21","windowStart":"2026-09-22","windowEnd":"2026-12-21","windowDays":91,"source":"库存分类账 · 亚马逊库存分类账 CA 站（库存分类账.csv）","fetchedAt":"2026-12-23T11:35:24Z","sheetUpdated":"2026-12-23"},"current":[{"style":"AT-320","weeks":13.900500277932183,"stock":235.0,"rate":0,"avgVolume":45.94692747252746,"days":91,"shipVolume":42.9704,"warn":"🟢 安全","stockDays":41.60505836575875,"weeklyShip":3.3054153846153844,"tier":"22 周以内（安全）","surcharge":0.0,"quality":"数据完整","volume":0.0836},{"style":"AT-350","weeks":18.28755364806867,"stock":176.0,"rate":0,"avgVolume":33.56356923076923,"days":91,"shipVolume":23.8592,"warn":"🟢 安全","stockDays":68.7381974248927,"weeklyShip":1.835323076923077,"tier":"22 周以内（安全）","surcharge":0.0,"quality":"数据完整","volume":0.1024},{"style":"AT-366","weeks":10.18835304822566,"stock":55.0,"rate":0,"avgVolume":12.538179120879121,"days":91,"shipVolume":15.9983,"warn":"🟢 安全","stockDays":31.87898089171975,"weeklyShip":1.2306384615384616,"tier":"22 周以内（安全）","surcharge":0.0,"quality":"数据完整","volume":0.1019}],"trend":[{"date":"2026-09-28","AT320":5.543393975544289,"AT350":2.4359961501443697,"AT366":2.8795979469632162},{"date":"2026-10-05","AT320":5.962750716332378,"AT350":2.878944961122122,"AT366":3.1215999999999995},{"date":"2026-10-12","AT320":6.6828298887122415,"AT350":3.927269084351834,"AT366":3.5640109890109892},{"date":"2026-10-19","AT320":8.580933465739822,"AT350":5.7115852011882255,"AT366":4.827008928571428},{"date":"2026-10-26","AT320":9.967547292889757,"AT350":8.296788482834993,"AT366":5.780596350689808},{"date":"2026-11-02","AT320":12.904400606980271,"AT350":12.291970802919709,"AT366":7.640144665461121},{"date":"2026-11-09","AT320":18.541894060995183,"AT350":20.422077922077925,"AT366":10.366386554621847},{"date":"2026-11-16","AT320":27.793974732750243,"AT350":29.49776785714286,"AT366":13.306277056277056},{"date":"2026-11-23","AT320":25.498432601880882,"AT350":38.25412087912087,"AT366":12.2},{"date":"2026-11-30","AT320":22.342857142857145,"AT350":30.114906832298136,"AT366":11.076370170709792},{"date":"2026-12-07","AT320":18.818181818181813,"AT350":27.66543778801843,"AT366":10.637630662020905},{"date":"2026-12-14","AT320":16.372724467756864,"AT350":23.060790273556233,"AT366":10.344434706397896},{"date":"2026-12-21","AT320":13.900500277932183,"AT350":18.28755364806867,"AT366":10.18835304822566}],"rates":[{"min":0,"desc":"不收附加费","tier":"22 周以内（安全）","rate":0},{"min":22,"desc":"库存可卖 5 个月以上","tier":"22–26 周","rate":13},{"min":26,"desc":"备货明显超卖","tier":"26–30 周","rate":25},{"min":30,"desc":"旺季前压货常态","tier":"30–34 周","rate":39},{"min":34,"desc":"滞销信号","tier":"34–38 周","rate":55},{"min":38,"desc":"顶格","tier":"38 周以上","rate":90}],"volumes":{"AT-320":0.0836,"AT-350":0.1024,"AT-366":0.1019},"reverse":[{"style":"AT-320","cap22":869.8461538461539,"cap26":1028.0,"cap30":1186.1538461538462,"cap34":1344.3076923076924,"cap38":1502.4615384615386,"volume":0.0836,"margin22":634.8461538461539,"weekShip":39.53846153846154,"stock":235.0,"status":"🟢 余量 635 件"},{"style":"AT-350","cap22":394.3076923076923,"cap26":466.0,"cap30":537.6923076923077,"cap34":609.3846153846154,"cap38":681.0769230769231,"volume":0.1024,"margin22":218.30769230769232,"weekShip":17.923076923076923,"stock":176.0,"status":"🟢 余量 218 件"},{"style":"AT-366","cap22":265.6923076923077,"cap26":314.0,"cap30":362.3076923076923,"cap34":410.6153846153846,"cap38":458.9230769230769,"volume":0.1019,"margin22":210.69230769230768,"weekShip":12.076923076923077,"stock":55.0,"status":"🟢 余量 211 件"}],"rules":{"formula":"仓储利用率（周）= 过去13周日均在库体积 ÷ 过去13周周均出货体积 = 在库件数 ÷ 周均出货件数","inventory":"库存分类账 CA 站全部在库状态（可售、预留、不可售）的前向填充余额；不含在途、未签收","shipping":"库存分类账 Customer Shipments（买家订单出库），不计移除、弃置和库房调拨","window":"2026-09-22 ~ 2026-12-21，共 91 天，每日连续数据","note":"判定看滚动13周，收费按当月日均在库体积 × 档位费率；与月度仓储费叠加，不互相替代。本表按 ≥22 周开始计费作保守预警，实际以后台费用预览为准。"},"dailyHistory":[{"date":"2026-09-22","stockVolume":116.3913,"shipVolume":0.3062,"stockUnits":1273.0},{"date":"2026-09-23","stockVolume":121.5399,"shipVolume":0.2696,"stockUnits":1325.0},{"date":"2026-09-24","stockVolume":121.066,"shipVolume":0.4739,"stockUnits":1320.0},{"date":"2026-09-25","stockVolume":120.3883,"shipVolume":0.6777,"stockUnits":1313.0},{"date":"2026-09-26","stockVolume":121.6294,"shipVolume":0.1855,"stockUnits":1325.0},{"date":"2026-09-27","stockVolume":121.3885,"shipVolume":0.4081,"stockUnits":1323.0},{"date":"2026-09-28","stockVolume":120.8498,"shipVolume":0.4551,"stockUnits":1317.0},{"date":"2026-09-29","stockVolume":119.9688,"shipVolume":0.881,"stockUnits":1308.0},{"date":"2026-09-30","stockVolume":118.9849,"shipVolume":0.7796,"stockUnits":1298.0},{"date":"2026-10-01","stockVolume":117.6295,"shipVolume":1.3554,"stockUnits":1284.0},{"date":"2026-10-02","stockVolume":117.4806,"shipVolume":0.3532,"stockUnits":1282.0},{"date":"2026-10-03","stockVolume":117.2946,"shipVolume":0.2696,"stockUnits":1280.0},{"date":"2026-10-04","stockVolume":117.4336,"shipVolume":0.0836,"stockUnits":1281.0},{"date":"2026-10-05","stockVolume":117.1279,"shipVolume":0.0,"stockUnits":1278.0},{"date":"2026-10-06","stockVolume":115.9303,"shipVolume":0.9468,"stockUnits":1265.0},{"date":"2026-10-07","stockVolume":114.1851,"shipVolume":1.7452,"stockUnits":1245.0},{"date":"2026-10-08","stockVolume":111.7073,"shipVolume":2.4778,"stockUnits":1218.0},{"date":"2026-10-09","stockVolume":110.4439,"shipVolume":1.1798,"stockUnits":1204.0},{"date":"2026-10-10","stockVolume":109.8676,"shipVolume":0.5763,"stockUnits":1198.0},{"date":"2026-10-11","stockVolume":109.7187,"shipVolume":0.2508,"stockUnits":1196.0},{"date":"2026-10-12","stockVolume":109.041,"shipVolume":0.5758,"stockUnits":1189.0},{"date":"2026-10-13","stockVolume":108.5023,"shipVolume":0.5387,"stockUnits":1183.0},{"date":"2026-10-14","stockVolume":108.3539,"shipVolume":0.3527,"stockUnits":1181.0},{"date":"2026-10-15","stockVolume":107.9819,"shipVolume":0.2696,"stockUnits":1177.0},{"date":"2026-10-16","stockVolume":107.2112,"shipVolume":0.7707,"stockUnits":1168.0},{"date":"2026-10-17","stockVolume":106.8219,"shipVolume":0.3893,"stockUnits":1164.0},{"date":"2026-10-18","stockVolume":106.2654,"shipVolume":0.5565,"stockUnits":1158.0},{"date":"2026-10-19","stockVolume":106.0146,"shipVolume":0.3532,"stockUnits":1155.0},{"date":"2026-10-20","stockVolume":107.1984,"shipVolume":0.4546,"stockUnits":1166.0},{"date":"2026-10-21","stockVolume":107.0312,"shipVolume":0.1672,"stockUnits":1164.0},{"date":"2026-10-22","stockVolume":106.4272,"shipVolume":0.8088,"stockUnits":1157.0},{"date":"2026-10-23","stockVolume":105.7218,"shipVolume":0.7054,"stockUnits":1149.0},{"date":"2026-10-24","stockVolume":105.285,"shipVolume":0.4368,"stockUnits":1144.0},{"date":"2026-10-25","stockVolume":104.8764,"shipVolume":0.4086,"stockUnits":1140.0},{"date":"2026-10-26","stockVolume":104.6553,"shipVolume":0.5095,"stockUnits":1138.0},{"date":"2026-10-27","stockVolume":104.0795,"shipVolume":0.5758,"stockUnits":1132.0},{"date":"2026-10-28","stockVolume":103.7075,"shipVolume":0.2884,"stockUnits":1128.0},{"date":"2026-10-29","stockVolume":103.3365,"shipVolume":0.371,"stockUnits":1124.0},{"date":"2026-10-30","stockVolume":102.8819,"shipVolume":0.4546,"stockUnits":1119.0},{"date":"2026-10-31","stockVolume":102.8819,"shipVolume":0.0,"stockUnits":1119.0},{"date":"2026-11-01","stockVolume":102.6311,"shipVolume":0.2508,"stockUnits":1116.0},{"date":"2026-11-02","stockVolume":102.362,"shipVolume":0.2691,"stockUnits":1113.0},{"date":"2026-11-03","stockVolume":102.2784,"shipVolume":0.1672,"stockUnits":1112.0},{"date":"2026-11-04","stockVolume":102.0924,"shipVolume":0.1024,"stockUnits":1110.0},{"date":"2026-11-05","stockVolume":100.6524,"shipVolume":0.186,"stockUnits":1093.0},{"date":"2026-11-06","stockVolume":96.6277,"shipVolume":0.1672,"stockUnits":1048.0},{"date":"2026-11-07","stockVolume":94.0697,"shipVolume":0.186,"stockUnits":1021.0},{"date":"2026-11-08","stockVolume":97.6393,"shipVolume":0.2696,"stockUnits":1061.0},{"date":"2026-11-09","stockVolume":99.1753,"shipVolume":0.0,"stockUnits":1076.0},{"date":"2026-11-10","stockVolume":98.7385,"shipVolume":0.4368,"stockUnits":1071.0},{"date":"2026-11-11","stockVolume":99.388,"shipVolume":0.2884,"stockUnits":1079.0},{"date":"2026-11-12","stockVolume":99.202,"shipVolume":0.186,"stockUnits":1077.0},{"date":"2026-11-13","stockVolume":98.8493,"shipVolume":0.3527,"stockUnits":1073.0},{"date":"2026-11-14","stockVolume":99.7323,"shipVolume":0.371,"stockUnits":1084.0},{"date":"2026-11-15","stockVolume":99.3608,"shipVolume":0.3715,"stockUnits":1080.0},{"date":"2026-11-16","stockVolume":98.4036,"shipVolume":0.9572,"stockUnits":1069.0},{"date":"2026-11-17","stockVolume":97.4474,"shipVolume":0.9562,"stockUnits":1058.0},{"date":"2026-11-18","stockVolume":96.4907,"shipVolume":0.9567,"stockUnits":1047.0},{"date":"2026-11-19","stockVolume":94.8108,"shipVolume":1.6799,"stockUnits":1028.0},{"date":"2026-11-20","stockVolume":93.2229,"shipVolume":1.5879,"stockUnits":1011.0},{"date":"2026-11-21","stockVolume":90.7258,"shipVolume":2.4971,"stockUnits":984.0},{"date":"2026-11-22","stockVolume":88.7011,"shipVolume":2.0247,"stockUnits":962.0},{"date":"2026-11-23","stockVolume":86.0363,"shipVolume":2.5812,"stockUnits":933.0},{"date":"2026-11-24","stockVolume":85.1543,"shipVolume":0.7801,"stockUnits":924.0},{"date":"2026-11-25","stockVolume":83.6035,"shipVolume":1.5508,"stockUnits":907.0},{"date":"2026-11-26","stockVolume":82.675,"shipVolume":0.9285,"stockUnits":897.0},{"date":"2026-11-27","stockVolume":79.4428,"shipVolume":3.2322,"stockUnits":861.0},{"date":"2026-11-28","stockVolume":77.4161,"shipVolume":2.0267,"stockUnits":839.0},{"date":"2026-11-29","stockVolume":67.2549,"shipVolume":3.0096,"stockUnits":730.0},{"date":"2026-11-30","stockVolume":64.7172,"shipVolume":2.6213,"stockUnits":703.0},{"date":"2026-12-01","stockVolume":62.4219,"shipVolume":2.2953,"stockUnits":678.0},{"date":"2026-12-02","stockVolume":60.0534,"shipVolume":1.3653,"stockUnits":651.0},{"date":"2026-12-03","stockVolume":58.8449,"shipVolume":1.3104,"stockUnits":637.0},{"date":"2026-12-04","stockVolume":57.2466,"shipVolume":1.5983,"stockUnits":619.0},{"date":"2026-12-05","stockVolume":63.627,"shipVolume":0.7712,"stockUnits":687.0},{"date":"2026-12-06","stockVolume":62.7806,"shipVolume":1.0136,"stockUnits":678.0},{"date":"2026-12-07","stockVolume":61.6839,"shipVolume":1.0967,"stockUnits":666.0},{"date":"2026-12-08","stockVolume":59.7101,"shipVolume":0.9488,"stockUnits":646.0},{"date":"2026-12-09","stockVolume":58.465,"shipVolume":1.0596,"stockUnits":632.0},{"date":"2026-12-10","stockVolume":56.6253,"shipVolume":0.6876,"stockUnits":610.0},{"date":"2026-12-11","stockVolume":55.5929,"shipVolume":1.1348,"stockUnits":599.0},{"date":"2026-12-12","stockVolume":55.1917,"shipVolume":1.302,"stockUnits":596.0},{"date":"2026-12-13","stockVolume":53.4727,"shipVolume":1.719,"stockUnits":577.0},{"date":"2026-12-14","stockVolume":51.3995,"shipVolume":2.0732,"stockUnits":554.0},{"date":"2026-12-15","stockVolume":49.8655,"shipVolume":1.534,"stockUnits":537.0},{"date":"2026-12-16","stockVolume":48.2296,"shipVolume":1.6359,"stockUnits":519.0},{"date":"2026-12-17","stockVolume":46.0624,"shipVolume":2.1672,"stockUnits":496.0},{"date":"2026-12-18","stockVolume":44.8356,"shipVolume":1.3287,"stockUnits":482.0},{"date":"2026-12-19","stockVolume":45.1344,"shipVolume":0.93,"stockUnits":484.0},{"date":"2026-12-20","stockVolume":43.7112,"shipVolume":1.4232,"stockUnits":469.0},{"date":"2026-12-21","stockVolume":43.2729,"shipVolume":1.7759,"stockUnits":466.0}]};
+window.STORAGE_UTIL_DATA={"meta":{"appId":"WJV4btBwAaFN6ksS1mXc9LxznPf","tableId":"tbl1UgOCaLwp7Exc","viewId":"vew5GSWBw5","title":"FBA仓储利用率滚动监控","evaluationDate":"2026-12-28","windowStart":"2026-09-29","windowEnd":"2026-12-28","windowDays":91,"source":"库存分账 · 亚马逊库存分账 CA 站（库存分账-12.30.csv）","fetchedAt":"2026-12-30T00:00:00+08:00","sheetUpdated":"2026-12-30"},"current":[{"style":"AT-320","weeks":12.56573597180808,"stock":214,"rate":0,"avgVolume":42.585472527472525,"days":91,"shipVolume":44.057199999999995,"warn":"🟢 安全","stockDays":36.95256166982922,"weeklyShip":3.389015384615384,"tier":"22 周以内（安全）","surcharge":0,"quality":"数据完整","volume":0.0836},{"style":"AT-350","weeks":17.162227602905567,"stock":165,"rate":0,"avgVolume":31.90378901098901,"days":91,"shipVolume":24.1664,"warn":"🟢 安全","stockDays":63.62288135593221,"weeklyShip":1.8589538461538462,"tier":"22 周以内（安全）","surcharge":0,"quality":"数据完整","volume":0.1024},{"style":"AT-366","weeks":9.87065637065637,"stock":53,"rate":0,"avgVolume":11.450872527472528,"days":91,"shipVolume":15.0812,"warn":"🟢 安全","stockDays":32.58783783783784,"weeklyShip":1.1600923076923078,"tier":"22 周以内（安全）","surcharge":0,"quality":"数据完整","volume":0.1019}],"trend":[{"date":"2026-09-28","AT320":5.543393975544289,"AT350":2.4359961501443697,"AT366":2.8795979469632162},{"date":"2026-10-05","AT320":5.962750716332378,"AT350":2.878944961122122,"AT366":3.1215999999999995},{"date":"2026-10-12","AT320":6.6828298887122415,"AT350":3.927269084351834,"AT366":3.5640109890109892},{"date":"2026-10-19","AT320":8.580933465739822,"AT350":5.7115852011882255,"AT366":4.827008928571428},{"date":"2026-10-26","AT320":9.967547292889757,"AT350":8.296788482834993,"AT366":5.780596350689808},{"date":"2026-11-02","AT320":12.904400606980271,"AT350":12.291970802919709,"AT366":7.640144665461121},{"date":"2026-11-09","AT320":18.541894060995183,"AT350":20.422077922077925,"AT366":10.366386554621847},{"date":"2026-11-16","AT320":27.793974732750243,"AT350":29.49776785714286,"AT366":13.306277056277056},{"date":"2026-11-23","AT320":25.498432601880882,"AT350":38.25412087912087,"AT366":12.2},{"date":"2026-11-30","AT320":22.342857142857145,"AT350":30.114906832298136,"AT366":11.076370170709792},{"date":"2026-12-07","AT320":18.818181818181813,"AT350":27.66543778801843,"AT366":10.637630662020905},{"date":"2026-12-14","AT320":16.372724467756864,"AT350":23.060790273556233,"AT366":10.344434706397896},{"date":"2026-12-21","AT320":13.900500277932183,"AT350":18.28755364806867,"AT366":10.18835304822566},{"date":"2026-12-28","AT320":12.56573597180808,"AT350":17.162227602905567,"AT366":9.87065637065637}],"rates":[{"min":0,"desc":"不收附加费","tier":"22 周以内（安全）","rate":0},{"min":22,"desc":"库存可卖 5 个月以上","tier":"22–26 周","rate":13},{"min":26,"desc":"备货明显超卖","tier":"26–30 周","rate":25},{"min":30,"desc":"旺季前压货常态","tier":"30–34 周","rate":39},{"min":34,"desc":"滞销信号","tier":"34–38 周","rate":55},{"min":38,"desc":"顶格","tier":"38 周以上","rate":90}],"volumes":{"AT-320":0.0836,"AT-350":0.1024,"AT-366":0.1019},"reverse":[{"style":"AT-320","cap22":891.8461538461537,"cap26":1053.9999999999998,"cap30":1216.153846153846,"cap34":1378.3076923076922,"cap38":1540.4615384615383,"volume":0.0836,"margin22":677.8461538461537,"weekShip":40.53846153846153,"stock":214,"status":"🟢 余量 678 件"},{"style":"AT-350","cap22":399.38461538461536,"cap26":472,"cap30":544.6153846153846,"cap34":617.2307692307692,"cap38":689.8461538461538,"volume":0.1024,"margin22":234.38461538461536,"weekShip":18.153846153846153,"stock":165,"status":"🟢 余量 234 件"},{"style":"AT-366","cap22":250.46153846153848,"cap26":296,"cap30":341.53846153846155,"cap34":387.0769230769231,"cap38":432.61538461538464,"volume":0.1019,"margin22":197.46153846153848,"weekShip":11.384615384615385,"stock":53,"status":"🟢 余量 197 件"}],"rules":{"formula":"仓储利用率（周）= 过去13周日均在库体积 ÷ 过去13周周均出货体积 = 在库件数 ÷ 周均出货件数","inventory":"库存分类账 CA 站全部在库状态（可售、预留、不可售）的前向填充余额；不含在途、未签收","shipping":"库存分类账 Customer Shipments（买家订单出库），不计移除、弃置和库房调拨","window":"2026-09-29 ~ 2026-12-28，共 91 天，每日连续数据","note":"判定看滚动13周，收费按当月日均在库体积 × 档位费率；与月度仓储费叠加，不互相替代。本表按 ≥22 周开始计费作保守预警，实际以后台费用预览为准。"},"dailyHistory":[{"date":"2026-09-29","stockVolume":119.9688,"shipVolume":0.881,"stockUnits":1308},{"date":"2026-09-30","stockVolume":118.9849,"shipVolume":0.7796000000000001,"stockUnits":1298},{"date":"2026-10-01","stockVolume":117.6295,"shipVolume":1.3554,"stockUnits":1284},{"date":"2026-10-02","stockVolume":117.4806,"shipVolume":0.35319999999999996,"stockUnits":1282},{"date":"2026-10-03","stockVolume":117.2946,"shipVolume":0.2696,"stockUnits":1280},{"date":"2026-10-04","stockVolume":117.4336,"shipVolume":0.0836,"stockUnits":1281},{"date":"2026-10-05","stockVolume":117.1279,"shipVolume":0,"stockUnits":1278},{"date":"2026-10-06","stockVolume":115.9303,"shipVolume":0.9468000000000001,"stockUnits":1265},{"date":"2026-10-07","stockVolume":114.1851,"shipVolume":1.7451999999999999,"stockUnits":1245},{"date":"2026-10-08","stockVolume":111.7073,"shipVolume":2.4778000000000002,"stockUnits":1218},{"date":"2026-10-09","stockVolume":110.4439,"shipVolume":1.1798,"stockUnits":1204},{"date":"2026-10-10","stockVolume":109.8676,"shipVolume":0.5763,"stockUnits":1198},{"date":"2026-10-11","stockVolume":109.7187,"shipVolume":0.25079999999999997,"stockUnits":1196},{"date":"2026-10-12","stockVolume":109.041,"shipVolume":0.5758,"stockUnits":1189},{"date":"2026-10-13","stockVolume":108.50229999999999,"shipVolume":0.5387,"stockUnits":1183},{"date":"2026-10-14","stockVolume":108.3539,"shipVolume":0.35269999999999996,"stockUnits":1181},{"date":"2026-10-15","stockVolume":107.9819,"shipVolume":0.2696,"stockUnits":1177},{"date":"2026-10-16","stockVolume":107.21119999999999,"shipVolume":0.7706999999999999,"stockUnits":1168},{"date":"2026-10-17","stockVolume":106.8219,"shipVolume":0.38930000000000003,"stockUnits":1164},{"date":"2026-10-18","stockVolume":106.2654,"shipVolume":0.5565,"stockUnits":1158},{"date":"2026-10-19","stockVolume":106.0146,"shipVolume":0.35319999999999996,"stockUnits":1155},{"date":"2026-10-20","stockVolume":107.19839999999999,"shipVolume":0.4546,"stockUnits":1166},{"date":"2026-10-21","stockVolume":107.03119999999998,"shipVolume":0.1672,"stockUnits":1164},{"date":"2026-10-22","stockVolume":106.4272,"shipVolume":0.8088,"stockUnits":1157},{"date":"2026-10-23","stockVolume":105.7218,"shipVolume":0.7053999999999999,"stockUnits":1149},{"date":"2026-10-24","stockVolume":105.285,"shipVolume":0.43679999999999997,"stockUnits":1144},{"date":"2026-10-25","stockVolume":104.87639999999999,"shipVolume":0.4086,"stockUnits":1140},{"date":"2026-10-26","stockVolume":104.6553,"shipVolume":0.5095000000000001,"stockUnits":1138},{"date":"2026-10-27","stockVolume":104.07950000000001,"shipVolume":0.5758,"stockUnits":1132},{"date":"2026-10-28","stockVolume":103.7075,"shipVolume":0.2884,"stockUnits":1128},{"date":"2026-10-29","stockVolume":103.3365,"shipVolume":0.371,"stockUnits":1124},{"date":"2026-10-30","stockVolume":102.8819,"shipVolume":0.4546,"stockUnits":1119},{"date":"2026-10-31","stockVolume":102.8819,"shipVolume":0,"stockUnits":1119},{"date":"2026-11-01","stockVolume":102.6311,"shipVolume":0.25079999999999997,"stockUnits":1116},{"date":"2026-11-02","stockVolume":102.36200000000001,"shipVolume":0.2691,"stockUnits":1113},{"date":"2026-11-03","stockVolume":102.27839999999999,"shipVolume":0.1672,"stockUnits":1112},{"date":"2026-11-04","stockVolume":102.0924,"shipVolume":0.1024,"stockUnits":1110},{"date":"2026-11-05","stockVolume":100.6524,"shipVolume":0.186,"stockUnits":1093},{"date":"2026-11-06","stockVolume":96.62769999999999,"shipVolume":0.1672,"stockUnits":1048},{"date":"2026-11-07","stockVolume":94.0697,"shipVolume":0.186,"stockUnits":1021},{"date":"2026-11-08","stockVolume":97.6393,"shipVolume":0.2696,"stockUnits":1061},{"date":"2026-11-09","stockVolume":99.1753,"shipVolume":0,"stockUnits":1076},{"date":"2026-11-10","stockVolume":98.7385,"shipVolume":0.43679999999999997,"stockUnits":1071},{"date":"2026-11-11","stockVolume":99.38799999999999,"shipVolume":0.2884,"stockUnits":1079},{"date":"2026-11-12","stockVolume":99.202,"shipVolume":0.186,"stockUnits":1077},{"date":"2026-11-13","stockVolume":98.8493,"shipVolume":0.35269999999999996,"stockUnits":1073},{"date":"2026-11-14","stockVolume":99.7323,"shipVolume":0.371,"stockUnits":1084},{"date":"2026-11-15","stockVolume":99.3608,"shipVolume":0.3715,"stockUnits":1080},{"date":"2026-11-16","stockVolume":98.4036,"shipVolume":0.9571999999999999,"stockUnits":1069},{"date":"2026-11-17","stockVolume":97.4474,"shipVolume":0.9561999999999999,"stockUnits":1058},{"date":"2026-11-18","stockVolume":96.49069999999999,"shipVolume":0.9567,"stockUnits":1047},{"date":"2026-11-19","stockVolume":94.81079999999999,"shipVolume":1.6799,"stockUnits":1028},{"date":"2026-11-20","stockVolume":93.22290000000001,"shipVolume":1.5879,"stockUnits":1011},{"date":"2026-11-21","stockVolume":90.72579999999999,"shipVolume":2.4970999999999997,"stockUnits":984},{"date":"2026-11-22","stockVolume":88.7011,"shipVolume":2.0247,"stockUnits":962},{"date":"2026-11-23","stockVolume":86.03629999999998,"shipVolume":2.5812,"stockUnits":933},{"date":"2026-11-24","stockVolume":85.15429999999999,"shipVolume":0.7801,"stockUnits":924},{"date":"2026-11-25","stockVolume":83.60350000000001,"shipVolume":1.5508,"stockUnits":907},{"date":"2026-11-26","stockVolume":82.675,"shipVolume":0.9285000000000001,"stockUnits":897},{"date":"2026-11-27","stockVolume":79.44279999999999,"shipVolume":3.2322,"stockUnits":861},{"date":"2026-11-28","stockVolume":77.4161,"shipVolume":2.0267,"stockUnits":839},{"date":"2026-11-29","stockVolume":67.25489999999999,"shipVolume":3.0096,"stockUnits":730},{"date":"2026-11-30","stockVolume":64.7172,"shipVolume":2.6212999999999997,"stockUnits":703},{"date":"2026-12-01","stockVolume":62.4219,"shipVolume":2.2952999999999997,"stockUnits":678},{"date":"2026-12-02","stockVolume":60.0534,"shipVolume":1.3653000000000002,"stockUnits":651},{"date":"2026-12-03","stockVolume":58.844899999999996,"shipVolume":1.3104,"stockUnits":637},{"date":"2026-12-04","stockVolume":57.2466,"shipVolume":1.5983,"stockUnits":619},{"date":"2026-12-05","stockVolume":63.627,"shipVolume":0.7712,"stockUnits":687},{"date":"2026-12-06","stockVolume":62.78060000000001,"shipVolume":1.0135999999999998,"stockUnits":678},{"date":"2026-12-07","stockVolume":61.6839,"shipVolume":1.0967,"stockUnits":666},{"date":"2026-12-08","stockVolume":59.7101,"shipVolume":0.9488000000000001,"stockUnits":646},{"date":"2026-12-09","stockVolume":58.465,"shipVolume":1.0596,"stockUnits":632},{"date":"2026-12-10","stockVolume":56.62530000000001,"shipVolume":0.6876,"stockUnits":610},{"date":"2026-12-11","stockVolume":55.5929,"shipVolume":1.1348,"stockUnits":599},{"date":"2026-12-12","stockVolume":55.1917,"shipVolume":1.302,"stockUnits":596},{"date":"2026-12-13","stockVolume":53.4727,"shipVolume":1.7189999999999999,"stockUnits":577},{"date":"2026-12-14","stockVolume":51.3995,"shipVolume":2.0732,"stockUnits":554},{"date":"2026-12-15","stockVolume":49.865500000000004,"shipVolume":1.534,"stockUnits":537},{"date":"2026-12-16","stockVolume":48.229600000000005,"shipVolume":1.6359000000000001,"stockUnits":519},{"date":"2026-12-17","stockVolume":46.0624,"shipVolume":2.1672000000000002,"stockUnits":496},{"date":"2026-12-18","stockVolume":44.8356,"shipVolume":1.3287,"stockUnits":482},{"date":"2026-12-19","stockVolume":45.1344,"shipVolume":0.9299999999999999,"stockUnits":484},{"date":"2026-12-20","stockVolume":43.711200000000005,"shipVolume":1.4232,"stockUnits":469},{"date":"2026-12-21","stockVolume":43.2729,"shipVolume":1.7759,"stockUnits":466},{"date":"2026-12-22","stockVolume":42.426500000000004,"shipVolume":0.8464,"stockUnits":457},{"date":"2026-12-23","stockVolume":41.450500000000005,"shipVolume":0.976,"stockUnits":446},{"date":"2026-12-24","stockVolume":41.1809,"shipVolume":0.2696,"stockUnits":443},{"date":"2026-12-25","stockVolume":41.1809,"shipVolume":0,"stockUnits":443},{"date":"2026-12-26","stockVolume":40.5586,"shipVolume":0.7895,"stockUnits":436},{"date":"2026-12-27","stockVolume":40.391400000000004,"shipVolume":0.1672,"stockUnits":434},{"date":"2026-12-28","stockVolume":40.1871,"shipVolume":0.2043,"stockUnits":432}]};
 (function(){
 if(window.__storageUtilInit)return;window.__storageUtilInit=true;
 const DATA=window.STORAGE_UTIL_DATA||{meta:{},current:[],trend:[],rates:[],reverse:[],volumes:{},rules:{}};let liveData=DATA;const BASE_RULES=DATA.rules||{};
@@ -7843,7 +7948,7 @@ caLayout();
       return '<div class="v2-health"><div class="v2h-title">V2 发货快照提示</div>页面当前使用<b>本地内嵌旧快照</b>：基准日 <b>2026-12-22</b>，生成于 2026-12-23，距当前日期 2026-12-28 已 <b>6 天</b>。顶层没有同目录的 ship-alerts.json 时不会自动获得新快照；请将本页视为补货复盘参考，并重新导出源表后再决策。</div>';
     }
     if (module === "utilization") {
-      return '<div class="v2-health"><div class="v2h-title">V2 数据日期提示</div>仓储利用率评估日：<b>2026-12-21</b>；飞书抓取日：<b>2026-12-23</b>。评估窗口和抓取时间存在时差，做补货或费用判断前请刷新源表。</div>';
+      return '<div class="v2-health"><div class="v2h-title">V2 数据日期提示</div>仓储利用率评估日：<b>2026-12-28</b>；数据源抓取/导出日：<b>2026-12-30</b>。评估窗口和抓取时间存在时差，做补货或费用判断前请刷新源表。</div>';
     }
     return "";
   }
