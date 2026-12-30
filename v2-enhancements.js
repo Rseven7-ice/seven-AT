@@ -198,7 +198,7 @@
       return '<div class="v2-health"><div class="v2h-title">V2 发货快照提示</div>页面当前使用<b>本地内嵌旧快照</b>：基准日 <b>2026-12-22</b>，生成于 2026-12-23，距当前日期 2026-12-28 已 <b>6 天</b>。顶层没有同目录的 ship-alerts.json 时不会自动获得新快照；请将本页视为补货复盘参考，并重新导出源表后再决策。</div>';
     }
     if (module === "utilization") {
-      return '<div class="v2-health"><div class="v2h-title">V2 数据日期提示</div>仓储利用率评估日：<b>2026-12-21</b>；飞书抓取日：<b>2026-12-23</b>。评估窗口和抓取时间存在时差，做补货或费用判断前请刷新源表。</div>';
+      return '<div class="v2-health"><div class="v2h-title">V2 数据日期提示</div>仓储利用率评估日：<b>2026-12-28</b>；数据源抓取/导出日：<b>2026-12-30</b>。评估窗口和抓取时间存在时差，做补货或费用判断前请刷新源表。</div>';
     }
     return "";
   }
