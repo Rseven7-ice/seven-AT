@@ -5500,7 +5500,7 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-30T07:21:11.696Z","source"
     var combined=section.querySelector('.pp-link-chart[data-link-chart="combined"]');
     if(combined){
       var tip=combined.querySelector('.pp-link-chart-tip');
-      var gsvg=combined.querySelector('svg');
+      var gsvg=combined.querySelector(':scope > svg');
       var guideEl=gsvg?gsvg.querySelector('[data-link-guide]'):null;
       if(tip&&gsvg){
         var W2=1120,H2=390,pl2=58,pr2=24,pt2=20,pb2=38,iw2=W2-pl2-pr2,ih2=H2-pt2-pb2;
@@ -5546,11 +5546,15 @@ const PRODUCT_PERF = {"meta":{"generated_at":"2026-12-30T07:21:11.696Z","source"
         gsvg.addEventListener('touchstart',function(e){if(e.touches&&e.touches[0])showAt(e.touches[0].clientX)},{passive:true});
         gsvg.addEventListener('touchmove',function(e){if(e.touches&&e.touches[0])showAt(e.touches[0].clientX)},{passive:true});
         gsvg.addEventListener('touchend',hideTip);
-        gsvg.addEventListener('click',function(e){
-          var hit=e.target&&e.target.closest?e.target.closest('[data-link-line]'):null;
-          if(hit){var sku=hit.getAttribute('data-link-line');linkState.focus=(linkState.focus===sku)?null:sku;renderLinkTrends();return;}
-          showAt(e.clientX);
+        Array.prototype.forEach.call(gsvg.querySelectorAll('[data-link-line]'),function(hit){
+          hit.addEventListener('click',function(e){
+            e.preventDefault();e.stopPropagation();
+            var sku=hit.getAttribute('data-link-line');
+            linkState.focus=(linkState.focus===sku)?null:sku;
+            renderLinkTrends();
+          });
         });
+        gsvg.addEventListener('click',function(e){showAt(e.clientX);});
       }
     }
   }
