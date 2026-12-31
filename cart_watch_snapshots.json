@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": 1,
     "created_at": "2026-12-28T16:20:00+08:00",
-    "source": "xiyou.get_asin_info_trends",
-    "note": "初始基线只收录西柚已返回的 2026-12-25 与 2026-12-26 两个数据日；checked_at 为 null，不伪造历史检查时刻。空字符串表示西柚未返回。",
+    "source": "amazon_ca_live",
+    "note": "西柚历史记录与旧提醒仅作追溯保留，不参与 Amazon.ca 前台连续比较或当前状态判断。当前数据源为 Amazon.ca 前台，固定配送邮编 J0K1S0。",
     "dates": [
       "2026-12-19",
       "2026-12-20",
@@ -14,7 +14,8 @@
       "2026-12-25",
       "2026-12-26",
       "2026-12-27",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
     "checks": [
       {
@@ -177,9 +178,86 @@
         "data_date_max": "2026-12-28",
         "failures": [],
         "duration_ms": 2311
+      },
+      {
+        "run_id": "9def0d6d-e06f-4a97-850f-6b5e3a4db667",
+        "checked_at": "2026-12-31T09:00:01+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-29",
+        "failures": [],
+        "duration_ms": 2421
+      },
+      {
+        "run_id": "f7b5f119-4f06-4ea8-94c7-4db2be3f7726",
+        "checked_at": "2026-12-31T12:00:01+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-29",
+        "failures": [],
+        "duration_ms": 2402
+      },
+      {
+        "run_id": "93608c79-3bb9-4b85-bd0e-ee2a320d1161",
+        "checked_at": "2026-12-31T15:00:01+08:00",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "data_date_max": "2026-12-29",
+        "failures": [],
+        "duration_ms": 2451
+      },
+      {
+        "run_id": "ac713644-ba58-4910-9483-5853ab047385",
+        "checked_at": "2026-12-31T17:44:24+08:00",
+        "status": "failed",
+        "success_count": 0,
+        "failure_count": 1,
+        "failures": [
+          {
+            "asin": "B0GHRH9X1K",
+            "sku": "AT-PB26-14P",
+            "error": "找不到 Amazon 邮编输入框"
+          }
+        ],
+        "duration_ms": 11889
+      },
+      {
+        "run_id": "4225e1a1-962c-4073-9ebc-db0b36874a50",
+        "checked_at": "2026-12-31T17:45:32+08:00",
+        "status": "ok",
+        "success_count": 1,
+        "failure_count": 0,
+        "failures": [],
+        "duration_ms": 6463
+      },
+      {
+        "run_id": "9d965d3a-7345-4745-bb69-f08c4d124d71",
+        "checked_at": "2026-12-31T17:49:58+08:00",
+        "source": "amazon_ca_live",
+        "postal_code": "J0K1S0",
+        "status": "ok",
+        "success_count": 1,
+        "failure_count": 0,
+        "failures": [],
+        "duration_ms": 2486
+      },
+      {
+        "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0",
+        "checked_at": "2026-12-31T17:50:02+08:00",
+        "source": "amazon_ca_live",
+        "postal_code": "J0K1S0",
+        "status": "ok",
+        "success_count": 23,
+        "failure_count": 0,
+        "failures": [],
+        "duration_ms": 30662
       }
     ],
-    "updated_at": "2026-12-30T17:50:02+08:00"
+    "updated_at": "2026-12-31T17:50:02+08:00",
+    "postal_code": "J0K1S0"
   },
   "records": [
     {
@@ -3171,6 +3249,825 @@
         "prime": "",
         "strikethrough": ""
       }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "219.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "233.99"
+      }
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "259.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "309.99"
+      }
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "329.99"
+      }
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "279.99"
+      }
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "209.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "239.99"
+      }
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": "409.99"
+      }
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "data_date": "2026-12-29",
+      "checked_at": "2026-12-31T09:00:01+08:00",
+      "source": "xiyou_live",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      }
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "checked_at": "2026-12-31T17:44:24+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "",
+      "buybox_available": false,
+      "in_stock": false,
+      "captcha": false,
+      "error": "找不到 Amazon 邮编输入框",
+      "status": "pending",
+      "run_id": "ac713644-ba58-4910-9483-5853ab047385"
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "checked_at": "2026-12-31T17:45:32+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "4225e1a1-962c-4073-9ebc-db0b36874a50"
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "checked_at": "2026-12-31T17:49:58+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "9d965d3a-7345-4745-bb69-f08c4d124d71"
+    },
+    {
+      "asin": "B0GHRH9X1K",
+      "sku": "AT-PB26-14P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQMWCLJ",
+      "sku": "AT-PB26-04P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHR29KVR",
+      "sku": "AT-PB26-07B",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "219.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0CYC249W4",
+      "sku": "AT-PB-01",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "259.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0DTGD8K27",
+      "sku": "AT-PB25-03",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQHVYN1",
+      "sku": "AT-PB26-03P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0H3P9S7V7",
+      "sku": "AT-PB26-09B",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQQMHXR",
+      "sku": "AT-PB26-02P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "239.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GJSKVS7H",
+      "sku": "AT-PB26-19M",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GJPW2DBT",
+      "sku": "AT-PB26-21M",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "399.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0H3P74VHP",
+      "sku": "AT-PB26-09P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "299.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GJQ6L5MG",
+      "sku": "AT-PB26-15P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQVHTMW",
+      "sku": "AT-PB26-05B",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "209.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GJSCPQ97",
+      "sku": "AT-PB26-23M",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GXYSYYBC",
+      "sku": "AT-PB25-03PS",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "389.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQMPYKT",
+      "sku": "AT-PB26-03B",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "269.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0DTGFP3CL",
+      "sku": "AT-PB25-07",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQGGGMB",
+      "sku": "AT-PB26-05P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0CYBXRBM2",
+      "sku": "AT-PB-03",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0DTGDH7T9",
+      "sku": "AT-PB25-05",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "329.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQBKLGN",
+      "sku": "AT-PB26-01B",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHQMXRDR",
+      "sku": "AT-PB26-01P",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
+    },
+    {
+      "asin": "B0GHR1BGR7",
+      "sku": "AT-PB26-02B",
+      "checked_at": "2026-12-31T17:50:02+08:00",
+      "source": "amazon_ca_live",
+      "postal_code": "J0K1S0",
+      "priceDistribution": {
+        "display": "279.99",
+        "deal": "",
+        "prime": "",
+        "strikethrough": ""
+      },
+      "buybox_seller": "ATPROSS",
+      "buybox_available": true,
+      "in_stock": true,
+      "captcha": false,
+      "error": "",
+      "status": "ok",
+      "run_id": "af7e6715-d787-4631-bb6d-515d3da579f0"
     }
   ]
 }
