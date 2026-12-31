@@ -1440,6 +1440,29 @@ table td{color:#3d5e74!important}
 .atp-todo-keep-when{flex:none;font-size:9.5px;color:#b39a5f;white-space:nowrap;margin-top:1px}
 .atp-todo-keep-reset{margin-top:9px;padding:0;border:none;background:none;font-size:10.5px;color:#8a7a55;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .atp-todo-keep-reset:hover{color:#a8761c}
+/* 自定义待办：新增表单 */
+.atp-todo-head-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#mod-todo .atp-todo-addbtn{padding:3px 11px;border:1px solid #b9d8ea!important;border-radius:999px!important;background:#fff!important;color:#0e6fa8!important;font-size:11.5px;line-height:1.5;cursor:pointer;transition:background .15s,border-color .15s}
+#mod-todo .atp-todo-addbtn:hover{background:#eef7fc!important;border-color:#0e6fa8!important}
+.atp-todo-addbox{margin:10px 0 2px;padding:11px 12px;border:1px solid #cfe3f0;border-radius:12px;background:#f7fbfe}
+.atp-todo-addbox[hidden]{display:none}
+.atp-todo-addbox form{margin:0}
+.atp-todo-addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.atp-todo-addrow+.atp-todo-addrow{margin-top:8px}
+#mod-todo .atp-todo-addbox input,#mod-todo .atp-todo-addbox select{height:30px;padding:0 9px;border:1px solid #d5e4ee;border-radius:8px;background:#fff;font-size:12px;color:#23465e;font-family:inherit;box-sizing:border-box}
+#mod-todo .atp-todo-addbox input:focus,#mod-todo .atp-todo-addbox select:focus{outline:none;border-color:#2390c5;box-shadow:0 0 0 2px rgba(35,144,197,.14)}
+#mod-todo .atp-todo-addbox input::placeholder{color:#9db1c0}
+#mod-todo .atp-todo-add-title{flex:1 1 220px;min-width:0}
+#mod-todo .atp-todo-add-note{flex:1 1 180px;min-width:0}
+#mod-todo .atp-todo-add-date{flex:0 0 132px;width:132px}
+#mod-todo .atp-todo-add-prio{flex:0 0 88px;width:88px}
+#mod-todo .atp-todo-addok{padding:5px 13px;border:1px solid #0e6fa8!important;border-radius:8px!important;background:#0e6fa8!important;color:#fff!important;font-size:12px;line-height:1.35;cursor:pointer}
+#mod-todo .atp-todo-addok:hover{background:#0b5f92!important}
+#mod-todo .atp-todo-addcancel{padding:5px 8px;border:none!important;background:none!important;color:#7890a2!important;font-size:11.5px;cursor:pointer}
+#mod-todo .atp-todo-addcancel:hover{color:#284a62!important}
+.atp-todo-adderr{font-size:11px;color:#c5392b}
+.atp-todo-del{margin-top:1px;width:16px;height:16px;padding:0;border:none;border-radius:50%;background:none;color:#b3c3d0;font-size:13px;line-height:1;cursor:pointer}
+.atp-todo-del:hover{background:#fdecea;color:#c5392b}
 @media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}.atp-todo-keep-list{grid-template-columns:minmax(0,1fr)}.atp-todo-week-days{display:flex;overflow-x:auto;padding-bottom:2px}.atp-todo-week-day{flex:0 0 112px}}</style>
 
 <!-- ATPROSS MOTION LAYER (oil-motion-effect) -->
@@ -7530,6 +7553,8 @@ window.__atpSignal=function(){
   var GROUPS=[{k:'12',l:'12月 · 眼前收尾',m:12,y:2026},{k:'1',l:'1月 · 定年度盘子',m:1,y:2027},{k:'2',l:'2月 · 备新品',m:2,y:2027},{k:'3',l:'3月 · 入仓上架',m:3,y:2027},{k:'4',l:'4月 · 启动复盘',m:4,y:2027}];
   /* 长期注意：不排日期，反复适用，想到了就回来过一遍 */
   var KEEP_KEY=STORE_KEY+'_keep';
+  var CUSTOM_KEY=STORE_KEY+'_custom';
+  var PRIO_TAG={blue:'主线',high:'高',mid:'中',gray:'可选'};
   var KEEP=[
     {id:'keep-green',t:'上架前把「绿标」一起传上去',n:'气候友好认证和 Listing 同步走，别等链接跑起来才补',w:'上架时'},
     {id:'keep-sipp',t:'包装按 SIPP 要求做，上架前传好',n:'自带包装出货，包装尺寸、重量和 FBA 口径对一遍',w:'上架时'},
@@ -7539,6 +7564,9 @@ window.__atpSignal=function(){
     {id:'keep-compliance',t:'每季度过一遍类目合规、认证有效期和包装变更',n:'桨板标准会更新，换包装、换供应商也要同步改',w:'每季度'},
     {id:'keep-price',t:'每周扫一眼竞品价格带和自家利润',n:'淡季也别让价格悄悄跑偏',w:'每周'}
   ];
+  function loadCustom(){try{var j=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');return Array.isArray(j)?j.filter(function(x){return x&&x.id&&x.t&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.d||''))}):[]}catch(e){return []}}
+  function saveCustom(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customTasks))}catch(e){}}
+  var customTasks=loadCustom();
   var filter=(window.__atpTodoFilter||'all');
 
   function loadState(){try{var j=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return (j&&typeof j==='object')?j:{}}catch(e){return {}}}
@@ -7560,7 +7588,8 @@ window.__atpSignal=function(){
     var host=document.getElementById('atp-todo-host');
     if(!host||host.querySelector('.atp-todo'))return;
     var now=today0(),todayStr=fmtDate(now);
-    var body=TASKS.map(function(t){return {t:t.t,n:t.n||'',d:t.d,date:parseDate(t.d),p:t.p||'blue',tag:t.tag||'主线',id:t.id}});
+    var tasks=TASKS.concat(customTasks);
+    var body=tasks.map(function(t){return {t:t.t,n:t.n||'',d:t.d,date:parseDate(t.d),p:t.p||'blue',tag:t.tag||'主线',id:t.id,custom:!!t.custom}});
     body.forEach(function(x){x.diff=Math.round((x.date-now)/86400000)});
 
     var doneAll=TASKS.filter(function(t){return !!state[t.id]}).length;
@@ -7586,10 +7615,15 @@ window.__atpSignal=function(){
     }
 
     host.innerHTML='<div class="v3box atp-todo">'
-      +'<div class="atp-todo-head"><h3>Funny · 待办清单</h3><span class="atp-todo-day" data-el="day"></span></div>'
+      +'<div class="atp-todo-head"><h3>Funny · 待办清单</h3><div class="atp-todo-head-right"><button type="button" class="atp-todo-addbtn" data-el="addtoggle">+ 加待办</button><span class="atp-todo-day" data-el="day"></span></div></div>'
       +'<p class="atp-todo-sub">淡季收缩期，把眼前的事收掉，再按 1–4 月节奏往前排；下面那一栏是一直要盯的。</p>'
       +'<div class="atp-todo-bar"><div class="atp-todo-fill" data-el="fill"></div></div>'
-      +'<div class="atp-todo-meta"><span data-el="count"></span><span>'+TASKS.length+' 条排期 · '+KEEP.length+' 条长期</span></div>'
+      +'<div class="atp-todo-meta"><span data-el="count"></span><span>'+tasks.length+' 条排期 · '+KEEP.length+' 条长期</span></div>'
+      +'<div class="atp-todo-addbox" data-el="addbox" hidden>'
+      +'<form data-el="addform" autocomplete="off">'
+      +'<div class="atp-todo-addrow"><input class="atp-todo-add-title" data-el="addtitle" type="text" maxlength="60" placeholder="要加什么待办（必填）" aria-label="待办标题"><input class="atp-todo-add-note" data-el="addnote" type="text" maxlength="120" placeholder="备注（可选）" aria-label="备注"></div>'
+      +'<div class="atp-todo-addrow"><input class="atp-todo-add-date" data-el="adddate" type="date" aria-label="日期"><select class="atp-todo-add-prio" data-el="addprio" aria-label="优先级"><option value="blue">主线</option><option value="high">高</option><option value="mid">中</option><option value="gray">可选</option></select><button type="submit" class="atp-todo-addok">加上</button><button type="button" class="atp-todo-addcancel" data-el="addcancel">取消</button><span class="atp-todo-adderr" data-el="adderr"></span></div>'
+      +'</form></div>'
       +'<div class="atp-todo-tabs" role="tablist" aria-label="待办筛选"></div>'
       +'<div class="atp-todo-week" data-el="week">'
       +'<div class="atp-todo-week-head"><span class="atp-todo-week-title"><i></i><span data-el="weektitle"></span></span>'
@@ -7610,7 +7644,21 @@ window.__atpSignal=function(){
     var root=host.querySelector('.atp-todo');
     var elDay=root.querySelector('[data-el="day"]'),elFill=root.querySelector('[data-el="fill"]'),elCount=root.querySelector('[data-el="count"]'),elList=root.querySelector('[data-el="list"]'),elEmpty=root.querySelector('[data-el="empty"]'),elTabs=root.querySelector('.atp-todo-tabs'),elKeep=root.querySelector('[data-el="keep"]'),elKeepList=root.querySelector('[data-el="keeplist"]'),elKeepReset=root.querySelector('[data-el="keepreset"]');
     var elWeekTitle=root.querySelector('[data-el="weektitle"]'),elWeekHint=root.querySelector('[data-el="weekhint"]'),elWeekDays=root.querySelector('[data-el="weekdays"]'),elWeekPrev=root.querySelector('[data-el="weekprev"]'),elWeekNext=root.querySelector('[data-el="weeknext"]'),elWeekSwitch=root.querySelector('[data-el="weekswitch"]');
+    var elAddToggle=root.querySelector('[data-el="addtoggle"]'),elAddBox=root.querySelector('[data-el="addbox"]'),elAddForm=root.querySelector('[data-el="addform"]'),elAddTitle=root.querySelector('[data-el="addtitle"]'),elAddNote=root.querySelector('[data-el="addnote"]'),elAddDate=root.querySelector('[data-el="adddate"]'),elAddPrio=root.querySelector('[data-el="addprio"]'),elAddCancel=root.querySelector('[data-el="addcancel"]'),elAddErr=root.querySelector('[data-el="adderr"]');
     var weekAnchor=weekStart(now),pickedDay='';
+    elAddDate.value=todayStr;
+    elAddToggle.addEventListener('click',function(){var open=elAddBox.hidden;elAddBox.hidden=!open;elAddToggle.textContent=open?'收起':'+ 加待办';if(open){elAddErr.textContent='';elAddTitle.focus()}});
+    elAddCancel.addEventListener('click',function(){elAddBox.hidden=true;elAddToggle.textContent='+ 加待办'});
+    elAddForm.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var title=elAddTitle.value.trim(),dateStr=elAddDate.value,prio=elAddPrio.value||'blue';
+      if(!title){elAddErr.textContent='标题还没填';elAddTitle.focus();return}
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)){elAddErr.textContent='选个日期';elAddDate.focus();return}
+      customTasks.push({id:'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),t:title,n:elAddNote.value.trim(),d:dateStr,p:prio,tag:PRIO_TAG[prio]||'主线',custom:true});
+      saveCustom();
+      filter='all';window.__atpTodoFilter='all';
+      root.remove();window.__atpTodoMount&&window.__atpTodoMount();
+    });
 
     elDay.textContent=(now.getMonth()+1)+'月'+now.getDate()+'日 '+MON[now.getDay()];
 
@@ -7720,9 +7768,9 @@ window.__atpSignal=function(){
         var dnow=pickedDay?parseDate(pickedDay):now,dd=0;
         body.forEach(function(x){if(fmtDate(x.date)===fmtDate(dnow)&&!x.done)dd++});
         elCount.textContent=(dnow.getMonth()+1)+'月'+dnow.getDate()+'日 '+MON[dnow.getDay()]+' · 还剩 '+dd+' 项';
-        elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';
+        elFill.style.width=(tasks.length?Math.round(done/tasks.length*100):0)+'%';
       }
-      else{elCount.textContent='已完成 '+done+' / '+TASKS.length;elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';}
+      else{elCount.textContent='已完成 '+done+' / '+tasks.length;elFill.style.width=(tasks.length?Math.round(done/tasks.length*100):0)+'%';}
       var showKeep=(filter==='all'||filter==='keep');
       elKeep.hidden=!showKeep;
       drawWeek();
@@ -7741,7 +7789,10 @@ window.__atpSignal=function(){
         rows.forEach(function(x){grid.appendChild(item(x))});
         wrap.appendChild(grid);elList.appendChild(wrap);
       }else if(filter==='all'){
-        GROUPS.forEach(function(g){
+        var groupList=GROUPS.slice();
+        body.forEach(function(x){var gy=x.date.getFullYear(),gm=x.date.getMonth()+1;if(!groupList.some(function(g){return g.y===gy&&g.m===gm})){groupList.push({k:'g'+gy+'-'+gm,l:gy+'年'+gm+'月 · 待办',y:gy,m:gm})}});
+        groupList.sort(function(a,b){return a.y-b.y||a.m-b.m});
+        groupList.forEach(function(g){
           var rows=body.filter(function(x){return x.date.getFullYear()===g.y&&(x.date.getMonth()+1)===g.m});
           if(!rows.length)return;
           rows.sort(function(a,b){return a.date-b.date||a.id.localeCompare(b.id)});
@@ -7771,6 +7822,12 @@ window.__atpSignal=function(){
       if(x.n)div.querySelector('.atp-todo-n').textContent=x.n;
       div.querySelector('.atp-todo-tag').textContent=x.tag;
       div.querySelector('.atp-todo-due').textContent=dueLabel(x);
+      if(x.custom){
+        var del=document.createElement('button');del.type='button';del.className='atp-todo-del';del.textContent='×';del.title='删除这条待办';del.setAttribute('aria-label','删除 '+x.t);
+        del.addEventListener('click',function(e){e.stopPropagation();customTasks=customTasks.filter(function(c){return c.id!==x.id});delete state[x.id];saveState();saveCustom();root.remove();window.__atpTodoMount&&window.__atpTodoMount()});
+        del.addEventListener('keydown',function(e){e.stopPropagation()});
+        div.querySelector('.atp-todo-r').appendChild(del);
+      }
       function toggle(){state[x.id]=!state[x.id];saveState();draw()}
       div.addEventListener('click',toggle);
       div.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
