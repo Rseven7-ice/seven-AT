@@ -1,281 +1,276 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
+import http from 'node:http';
+import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DEFAULT_CONFIG = path.join(process.env.USERPROFILE || '', '.codex', 'config.toml');
 const PRICE_FIELDS = ['display', 'deal', 'prime', 'strikethrough'];
-const args = process.argv.slice(2);
-const hasFlag = (name) => args.includes(name);
+const SOURCE = 'amazon_ca_live';
+const POSTAL_CODE = 'J0K1S0';
+const CDP_PORT = Number(process.env.CARTWATCH_CDP_PORT || 9444);
+const CHROME = process.env.CARTWATCH_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const PROFILE_DIR = process.env.CARTWATCH_PROFILE || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'SevenAT', 'cartwatch-chrome-profile');
+const argv = process.argv.slice(2);
+const hasFlag = (name) => argv.includes(name);
 const option = (name, fallback) => {
-  const hit = args.find((x) => x === name || x.startsWith(name + '='));
-  if (!hit) return fallback;
-  return hit.includes('=') ? hit.slice(hit.indexOf('=') + 1) : fallback;
+  const i = argv.findIndex((x) => x === name || x.startsWith(name + '='));
+  if (i < 0) return fallback;
+  if (argv[i].includes('=')) return argv[i].slice(argv[i].indexOf('=') + 1);
+  return argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : fallback;
 };
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function nowLocalIso(date = new Date()) {
-  const parts = new Intl.DateTimeFormat('sv-SE', {
+  const p = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-  }).formatToParts(date).reduce((o, p) => (o[p.type] = p.value, o), {});
-  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}+08:00`;
-}
-function localDate(date = new Date()) {
-  return nowLocalIso(date).slice(0, 10);
-}
-function dateOffset(date, delta) {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + delta);
-  return d.toISOString().slice(0, 10);
+  }).formatToParts(date).reduce((o, x) => ((o[x.type] = x.value), o), {});
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}+08:00`;
 }
 function cleanPriceMap(raw = {}) {
   const out = {};
   for (const key of PRICE_FIELDS) {
-    const value = raw && raw[key];
-    out[key] = value == null ? '' : String(value).trim();
+    const rv = raw && raw[key];
+    const value = rv && typeof rv === 'object' ? (rv.price ?? rv.value ?? '') : rv;
+    const n = Number(String(value ?? '').replace(/[^0-9.]/g, ''));
+    out[key] = Number.isFinite(n) && n > 0 ? n.toFixed(2) : '';
   }
   return out;
 }
-function allBlank(p = {}) { return !PRICE_FIELDS.some((k) => Number(p[k]) > 0); }
 function validPrice(v) { const n = Number(v); return v !== '' && v != null && Number.isFinite(n) && n > 0; }
+function allBlank(p = {}) { return !PRICE_FIELDS.some((k) => validPrice(p[k])); }
 function mainPrice(p = {}) { return [p.display, p.deal, p.prime].find(validPrice) || ''; }
-function readTomlString(raw, key) {
-  const line = raw.split(/\r?\n/).find((x) => new RegExp(`^\\s*${key}\\s*=`).test(x));
-  if (!line) return '';
-  const m = line.match(/^\s*[^=]+=\s*("(?:[^"\\]|\\.)*"|'[^']*')/);
-  if (!m) return '';
-  if (m[1].startsWith("'")) return m[1].slice(1, -1);
-  try { return JSON.parse(m[1]); } catch { return m[1].slice(1, -1); }
+function normalizePostal(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function recordKey(asin, checkedAt) { return `${asin}|${checkedAt}`; }
+function alertKey(asin, type, fromAt, toAt) { return `${asin}:${type}:${fromAt}:${toAt}`; }
+
+function httpJson(url, method = 'GET', timeout = 5000) {
+  return new Promise((resolve, reject) => {
+    const req = http.request(url, { method }, (res) => {
+      let body = '';
+      res.on('data', (c) => { body += c; });
+      res.on('end', () => { try { resolve(JSON.parse(body)); } catch { reject(new Error(`CDP HTTP ${res.statusCode}: ${body.slice(0, 200)}`)); } });
+    });
+    req.setTimeout(timeout, () => req.destroy(new Error('CDP 请求超时')));
+    req.on('error', reject);
+    req.end();
+  });
 }
-function sectionText(raw, section) {
-  const lines = raw.split(/\r?\n/);
-  let active = false;
-  const out = [];
-  for (const line of lines) {
-    if (/^\s*\[/.test(line)) active = line.trim() === `[${section}]`;
-    if (active) out.push(line);
+async function cdpReady() {
+  try { const v = await httpJson(`http://127.0.0.1:${CDP_PORT}/json/version`, 'GET', 1200); return !!v.webSocketDebuggerUrl; }
+  catch { return false; }
+}
+async function ensureChrome() {
+  if (await cdpReady()) return;
+  await fs.mkdir(PROFILE_DIR, { recursive: true });
+  const child = execFile(CHROME, [
+    `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${PROFILE_DIR}`,
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    '--disable-background-networking', '--disable-sync', '--metrics-recording-only',
+    '--lang=en-CA', '--window-size=1440,1200', 'about:blank'
+  ], { detached: true, windowsHide: true }, () => {});
+  child.unref();
+  for (let i = 0; i < 40; i++) {
+    await sleep(500);
+    if (await cdpReady()) return;
   }
-  return out.join('\n');
+  throw new Error(`Chrome CDP 未在端口 ${CDP_PORT} 就绪`);
 }
-async function readMcpConfig() {
-  const configPath = process.env.XYDC_CONFIG || DEFAULT_CONFIG;
-  const raw = await fs.readFile(configPath, 'utf8');
-  const server = sectionText(raw, 'mcp_servers.xydc-mcp');
-  const headers = sectionText(raw, 'mcp_servers.xydc-mcp.http_headers');
-  const url = readTomlString(server, 'url') || 'https://mcp.xydc.com/mcp';
-  let authorization = readTomlString(headers, 'Authorization') || readTomlString(headers, 'authorization');
-  if (!authorization) throw new Error('xydc-mcp 配置缺少 Authorization（已隐藏具体值）');
-  return { url, authorization };
+async function openTab(url) {
+  const target = await httpJson(`http://127.0.0.1:${CDP_PORT}/json/new?${encodeURIComponent(url)}`, 'PUT');
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    ws.addEventListener('open', resolve, { once: true });
+    ws.addEventListener('error', () => reject(new Error('CDP WebSocket 连接失败')), { once: true });
+  });
+  let id = 0;
+  const pending = new Map();
+  ws.addEventListener('message', (event) => {
+    let msg; try { msg = JSON.parse(event.data); } catch { return; }
+    if (!msg.id || !pending.has(msg.id)) return;
+    const [resolve, reject] = pending.get(msg.id); pending.delete(msg.id);
+    msg.error ? reject(new Error(msg.error.message || JSON.stringify(msg.error))) : resolve(msg.result);
+  });
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const next = ++id; pending.set(next, [resolve, reject]);
+    try { ws.send(JSON.stringify({ id: next, method, params })); } catch (e) { pending.delete(next); reject(e); }
+  });
+  const evaluate = async (expression) => {
+    const out = await send('Runtime.evaluate', { expression, returnByValue: true, userGesture: true });
+    if (out.exceptionDetails) throw new Error(out.exceptionDetails.text || '页面脚本执行失败');
+    return out.result?.value;
+  };
+  await send('Page.enable');
+  await send('Runtime.enable');
+  const close = async () => {
+    try { ws.close(); } catch { /* ignore */ }
+    try { await httpJson(`http://127.0.0.1:${CDP_PORT}/json/close/${target.id}`, 'GET', 2000); } catch { /* ignore */ }
+  };
+  return { target, evaluate, close };
 }
-function parseRpcBody(raw) {
-  const trimmed = raw.trim();
-  if (!trimmed) throw new Error('西柚 MCP 返回空响应');
-  if (trimmed.startsWith('{') || trimmed.startsWith('[')) return JSON.parse(trimmed);
-  const data = [];
-  for (const line of raw.split(/\r?\n/)) {
-    if (!line.startsWith('data:')) continue;
-    const value = line.slice(5).trim();
-    if (value && value !== '[DONE]') data.push(JSON.parse(value));
+
+const PAGE_STATE_JS = `(() => {
+  const txt = (el) => (el?.innerText || el?.textContent || '').replace(/\\s+/g, ' ').trim();
+  const visible = (el) => !!(el && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none');
+  const bodyNorm = (document.body?.innerText || '').replace(/\\s+/g, ' ');
+  const postalMatch = bodyNorm.match(/Deliver to[\\s\\S]{0,80}?([A-Z][0-9][A-Z]\\s*[0-9][A-Z][0-9])/i);
+  const priceNode = document.querySelector('#corePriceDisplay_desktop_feature_div') || document.querySelector('#corePrice_feature_div') || document.querySelector('#price_inside_buybox');
+  const priceText = txt(priceNode);
+  const priceMatch = priceText.match(/(?:CA\\$|\\$)\\s*([0-9][0-9,]*\\.[0-9]{2})/);
+  const buybox = document.querySelector('#tabular-buybox') || document.querySelector('#buybox');
+  const buyboxText = txt(buybox);
+  const seller = txt(document.querySelector('#sellerProfileTriggerId')) || ((buyboxText.match(/Sold by\\s+(.+?)(?:\\s+(?:Ships from|Add to cart|Buy Now|$))/i) || [,''])[1] || '').trim();
+  const add = document.querySelector('#add-to-cart-button'); const buy = document.querySelector('#buy-now-button');
+  const addOk = !!add && visible(add) && !add.disabled; const buyOk = !!buy && visible(buy) && !buy.disabled;
+  const availability = txt(document.querySelector('#availability'));
+  const outOfStock = !!document.querySelector('#outOfStock') || /currently unavailable|out of stock|unavailable/i.test(buyboxText + ' ' + availability);
+  const dealMarker = /limited time deal|deal price|prime exclusive deal/i.test(priceText) || !!priceNode?.querySelector('.dealBadge');
+  const primeNode = document.querySelector('#primePrice_feature_div .a-price .a-offscreen, #primePrice_feature_div .a-price-whole');
+  const primeMatch = txt(primeNode).match(/(?:CA\\$|\\$)?\\s*([0-9][0-9,]*\\.[0-9]{2})/);
+  const strikeNode = priceNode?.querySelector('.a-text-strike .a-offscreen, .a-text-strike');
+  const strikeMatch = txt(strikeNode).match(/(?:CA\\$|\\$)\\s*([0-9][0-9,]*\\.[0-9]{2})/);
+  return {
+    postal: postalMatch ? postalMatch[1] : '', price: priceMatch ? priceMatch[1].replace(/,/g, '') : '',
+    deal: dealMarker && priceMatch ? priceMatch[1].replace(/,/g, '') : '', prime: primeMatch ? primeMatch[1].replace(/,/g, '') : '',
+    strikethrough: strikeMatch ? strikeMatch[1].replace(/,/g, '') : '', seller: seller,
+    inStock: /in stock/i.test(buyboxText + ' ' + availability + ' ' + txt(add)),
+    buyboxAvailable: !!(priceMatch && (addOk || buyOk)), outOfStock,
+    captcha: /captcha|robot check|enter the characters|verify you are human|type the characters/i.test(bodyNorm),
+    hasLocationModal: !!document.querySelector('#GLUXZipUpdateInput_0'),
+    ready: !!(priceNode && buybox) || outOfStock
+  };
+})()`;
+
+async function waitForPage(tab, timeoutMs = 45000) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    try { const state = await tab.evaluate(PAGE_STATE_JS); if (state && (state.ready || state.captcha)) return state; }
+    catch { /* navigation in progress */ }
+    await sleep(600);
   }
-  if (!data.length) throw new Error('无法解析西柚 MCP 响应');
-  return data[data.length - 1];
+  return await tab.evaluate(PAGE_STATE_JS);
 }
-function parseToolPayload(rpc) {
-  if (rpc && rpc.error) throw new Error(rpc.error.message || JSON.stringify(rpc.error));
-  const result = rpc && rpc.result;
-  if (!result) throw new Error('西柚 MCP 未返回 result');
-  if (Array.isArray(result)) return result;
-  if (Array.isArray(result.content)) {
-    const texts = result.content.filter((x) => x && typeof x.text === 'string').map((x) => x.text);
-    if (!texts.length) return result;
-    const joined = texts.join('\n');
-    try { return JSON.parse(joined); } catch {
-      for (const t of texts.reverse()) { try { return JSON.parse(t); } catch { /* continue */ } }
-      return { text: joined, structuredContent: result.structuredContent || null };
+async function setPostal(tab) {
+  const opened = await tab.evaluate(`(() => { const el = document.querySelector('#nav-global-location-popover-link'); if (!el) return false; el.click(); return true; })()`);
+  if (!opened) throw new Error('找不到 Amazon 配送地址入口');
+  for (let i = 0; i < 25; i++) { if (await tab.evaluate(`!!document.querySelector('#GLUXZipUpdateInput_0')`)) break; await sleep(300); }
+  const entered = await tab.evaluate(`(() => {
+    const a = document.querySelector('#GLUXZipUpdateInput_0'); const b = document.querySelector('#GLUXZipUpdateInput_1');
+    if (!a || !b) return false;
+    for (const [el, value] of [[a, ${JSON.stringify(POSTAL_CODE.slice(0, 3))}], [b, ${JSON.stringify(POSTAL_CODE.slice(3))}]]) {
+      el.focus(); el.value = value;
+      el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: value }));
+      el.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, key: value.slice(-1) }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
     }
+    return true;
+  })()`);
+  if (!entered) throw new Error('找不到 Amazon 邮编输入框');
+  await sleep(350);
+  const clicked = await tab.evaluate(`(() => { const b = document.querySelector('[data-action="GLUXPostalUpdateAction"]') || document.querySelector('#GLUXZipUpdate'); if (!b) return false; b.click(); return true; })()`);
+  if (!clicked) throw new Error('找不到 Amazon 应用邮编按钮');
+  for (let i = 0; i < 40; i++) {
+    await sleep(350);
+    const state = await tab.evaluate(PAGE_STATE_JS);
+    if (normalizePostal(state.postal) === POSTAL_CODE && !state.hasLocationModal) return true;
   }
-  return result;
+  return false;
 }
-async function mcpCall(config, asin, startDate, endDate, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+async function collectAsin(item, checkedAt) {
+  const asin = item.asin;
+  const base = { asin, sku: item.sku || '', checked_at: checkedAt, source: SOURCE, postal_code: POSTAL_CODE };
+  const pending = (error, extra = {}) => ({ ...base, priceDistribution: cleanPriceMap({}), buybox_seller: '', buybox_available: false, in_stock: false, captcha: false, error, status: 'pending', ...extra });
+  let tab;
   try {
-    const headers = {
-      'content-type': 'application/json',
-      accept: 'application/json, text/event-stream',
-      authorization: config.authorization
-    };
-    const initReq = {
-      jsonrpc: '2.0', method: 'initialize', id: 1,
-      params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'atpross-cartwatch', version: '1.0' } }
-    };
-    const initRes = await fetch(config.url, { method: 'POST', headers, body: JSON.stringify(initReq), signal: controller.signal });
-    if (!initRes.ok) throw new Error(`initialize HTTP ${initRes.status}`);
-    parseRpcBody(await initRes.text());
-    const callReq = {
-      jsonrpc: '2.0', id: 2, method: 'tools/call',
-      params: {
-        name: 'get_asin_info_trends',
-        arguments: {
-          asin, country: 'CA', start_date: startDate, end_date: endDate,
-          intent_summary: '巡检购物车价格基线',
-          user_task: '定时检查商品价格与疑似掉购物车'
-        }
-      }
-    };
-    const callRes = await fetch(config.url, { method: 'POST', headers, body: JSON.stringify(callReq), signal: controller.signal });
-    if (!callRes.ok) throw new Error(`tools/call HTTP ${callRes.status}`);
-    return parseToolPayload(parseRpcBody(await callRes.text()));
-  } finally { clearTimeout(timer); }
-}
-function extractTrendPayload(raw) {
-  const queue = [raw];
-  const seen = new Set();
-  while (queue.length) {
-    const node = queue.shift();
-    if (!node || typeof node !== 'object' || seen.has(node)) continue;
-    seen.add(node);
-    if (Array.isArray(node.trends)) return node.trends;
-    if (Array.isArray(node)) {
-      if (node.some((item) => item && (item.date || item.data_date || item.localDate))) return node;
-      queue.push(...node);
-      continue;
+    tab = await openTab(`https://www.amazon.ca/dp/${encodeURIComponent(asin)}?th=1&psc=1`);
+    let state = await waitForPage(tab);
+    if (state.captcha) return pending('Amazon 返回验证码，待人工确认', { captcha: true });
+    if (normalizePostal(state.postal) !== POSTAL_CODE) {
+      const ok = await setPostal(tab);
+      if (!ok) return pending(`邮编未能确认为 ${POSTAL_CODE}`);
+      state = await waitForPage(tab);
     }
-    for (const key of ['data', 'result', 'items', 'priceTrends', 'value']) {
-      if (node[key] && typeof node[key] === 'object') queue.push(node[key]);
-    }
+    if (state.captcha) return pending('Amazon 返回验证码，待人工确认', { captcha: true });
+    if (normalizePostal(state.postal) !== POSTAL_CODE) return pending(`页面邮编不是 ${POSTAL_CODE}`);
+    if (!state.ready) return pending('Amazon 页面未出现主价或 Buy Box 节点');
+    if (!state.seller && !state.outOfStock) return pending('页面未解析到 Buy Box 卖家');
+    return {
+      ...base,
+      priceDistribution: cleanPriceMap({ display: state.price, deal: state.deal, prime: state.prime, strikethrough: state.strikethrough }),
+      buybox_seller: String(state.seller || '').trim(), buybox_available: !!state.buyboxAvailable,
+      in_stock: !!state.inStock, captcha: false, error: '', status: 'ok'
+    };
+  } catch (e) {
+    return pending(e.message || '抓取失败');
+  } finally {
+    if (tab) await tab.close();
   }
-  return raw && (raw.date || raw.priceDistribution) ? [raw] : [];
 }
-function extractPriceDistribution(obj) {
-  const out = { display: '', deal: '', prime: '', strikethrough: '' };
-  if (!obj) return out;
-  const src = obj.priceDistribution || obj.price_distribution || obj.prices || obj;
-  for (const k of PRICE_FIELDS) {
-    const value = src[k];
-    if (value && typeof value === 'object') out[k] = value.price ?? value.value ?? '';
-    else out[k] = value == null ? '' : String(value);
-  }
-  return out;
+
+function successfulRows(records, asin) {
+  return (records || []).filter((r) => r.asin === asin && r.source === SOURCE && r.status === 'ok' && normalizePostal(r.postal_code) === POSTAL_CODE && !r.captcha && !r.error)
+    .sort((a, b) => String(a.checked_at).localeCompare(String(b.checked_at)));
 }
-function parsePricePayload(raw, maxDate, checkedAt) {
-  const list = extractTrendPayload(raw);
-  const records = [];
-  for (const item of list) {
-    if (!item || typeof item !== 'object') continue;
-    const d = String(item.date || item.data_date || item.localDate || '').slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
-    const p = extractPriceDistribution(item);
-    if (d <= maxDate) {
-      records.push({ data_date: d, checked_at: checkedAt, source: 'xiyou_live', priceDistribution: p });
-    }
-  }
-  return records;
-}
-function recordKey(asin, dataDate) { return `${asin}|${dataDate}`; }
-function alertKey(asin, type, fromDate, toDate) { return `${asin}:${type}:${fromDate}:${toDate}`; }
-function previousByDate(records, asin) {
-  const byDay = new Map();
-  records.filter((r) => r.asin === asin).forEach((r) => byDay.set(r.data_date, r));
-  return [...byDay.values()].sort((a, b) => a.data_date.localeCompare(b.data_date));
-}
-function inferAlerts(snapshots, alerts, checkedAt, targetAsins = null) {
-  const active = new Map((alerts.alerts || []).filter((a) => a.status === 'active').map((a) => [`${a.asin}:${a.type}`, a]));
+function inferAlerts(snapshots, alerts, checkedAt, targetAsins = []) {
   const next = (alerts.alerts || []).slice();
+  const activeMap = new Map(next.filter((a) => a.status === 'active' && a.source === SOURCE).map((a) => [`${a.asin}:${a.type}`, a]));
   const created = [];
-  const byAsin = new Map();
-  for (const r of snapshots) {
-    if (!byAsin.has(r.asin)) byAsin.set(r.asin, []);
-    byAsin.get(r.asin).push(r);
-  }
-  for (const [asin, rows0] of byAsin) {
-    if (targetAsins && !targetAsins.has(asin)) continue;
-    const rows = previousByDate(rows0, asin);
-    if (!rows.length) continue;
-    const cur = rows[rows.length - 1], prev = rows.length > 1 ? rows[rows.length - 2] : null;
-    const cp = cleanPriceMap(cur.priceDistribution), pp = prev ? cleanPriceMap(prev.priceDistribution) : {};
-    const curBlank = allBlank(cp), prevBlank = prev ? allBlank(pp) : true;
-    let type = '';
-    if (curBlank && !prevBlank && Number(cur.inventory) > 0) type = rows.slice(-2).every((r) => allBlank(cleanPriceMap(r.priceDistribution))) ? 'high' : 'out';
-    else if (!curBlank && prevBlank && rows.slice(0, -1).some((r) => !allBlank(cleanPriceMap(r.priceDistribution)))) type = 'recovery';
-    else if (!curBlank && prev && mainPrice(cp) && mainPrice(pp) && Number(mainPrice(cp)) !== Number(mainPrice(pp))) type = 'price';
-    else if (!curBlank && prev && PRICE_FIELDS.some((k) => cleanPriceMap(cp)[k] !== cleanPriceMap(pp)[k])) type = 'promo';
-    const activeForAsin = [...active.values()].find((a) => a.asin === asin);
-    if (!type && activeForAsin) {
-      activeForAsin.status = 'resolved'; activeForAsin.resolved_at = checkedAt;
-      active.delete(`${asin}:${activeForAsin.type}`);
-    }
-    if (type === 'recovery' && activeForAsin) {
-      activeForAsin.status = 'resolved';
-      activeForAsin.resolved_at = checkedAt;
-      activeForAsin.resolved_reason = '价格从空白恢复为有效价格';
-      active.delete(`${asin}:${activeForAsin.type}`);
-    }
-    if (!type || type === 'recovery') continue;
-    if (activeForAsin && activeForAsin.type === type) { activeForAsin.last_seen_at = checkedAt; continue; }
-    const fromDate = prev ? prev.data_date : '';
-    const key = alertKey(asin, type, fromDate, cur.data_date);
+  for (const asin of new Set(targetAsins)) {
+    const rows = successfulRows(snapshots, asin);
+    if (rows.length < 2) continue;
+    const prev = rows[rows.length - 2], cur = rows[rows.length - 1];
+    const pp = cleanPriceMap(prev.priceDistribution), cp = cleanPriceMap(cur.priceDistribution);
+    let type = ''; let reason = '';
+    if (String(cur.buybox_seller || '').toUpperCase() !== 'ATPROSS') { type = 'out'; reason = `Buy Box 卖家为 ${cur.buybox_seller || '未知'}，不是 ATPROSS`; }
+    else if (!cur.buybox_available) { type = 'out'; reason = 'Buy Box 不可购买'; }
+    else if (!cur.in_stock) { type = 'out'; reason = '页面无货或不可购买'; }
+    else if (allBlank(cp)) { type = 'out'; reason = '有效主价消失，疑似掉购物车'; }
+    else if (mainPrice(cp) && mainPrice(pp) && Number(mainPrice(cp)) !== Number(mainPrice(pp))) { type = 'price'; reason = '主展示价相对上一次成功样本变化'; }
+    else if (PRICE_FIELDS.some((k) => cp[k] !== pp[k])) { type = 'promo'; reason = '促销 / Prime / 划线价形态变化'; }
+    const active = activeMap.get(`${asin}:out`) || activeMap.get(`${asin}:price`) || activeMap.get(`${asin}:promo`);
+    if (!type && active) { active.status = 'resolved'; active.resolved_at = checkedAt; active.resolved_reason = 'Amazon.ca 前台恢复正常'; activeMap.delete(`${asin}:${active.type}`); continue; }
+    if (!type) continue;
+    if (active && active.type === type) { active.last_seen_at = checkedAt; continue; }
+    if (active) { active.status = 'resolved'; active.resolved_at = checkedAt; active.resolved_reason = '风险类型变化，已由新事件替代'; activeMap.delete(`${asin}:${active.type}`); }
+    const key = alertKey(asin, type, prev.checked_at, cur.checked_at);
     if (next.some((a) => a.event_key === key)) continue;
-    const label = { high: '高优先级疑似掉购物车', out: '疑似掉购物车', price: '价格变化', promo: '促销变化' }[type] || type;
-    const a = { event_key: key, asin, type, status: 'active', title: label, reason: type === 'out' || type === 'high' ? '展示 / Deal / Prime 价格全部为空，疑似掉购物车' : '价格形态相对上一数据日发生变化', from_date: fromDate, to_date: cur.data_date, started_at: checkedAt, last_seen_at: checkedAt, created_at: checkedAt };
-    next.push(a); active.set(`${asin}:${type}`, a); created.push(a);
+    const title = { out: '疑似掉购物车', price: '价格变化', promo: '促销变化' }[type] || type;
+    const a = { event_key: key, asin, type, status: 'active', title, reason, from_date: prev.checked_at, to_date: cur.checked_at, from_checked_at: prev.checked_at, to_checked_at: cur.checked_at, started_at: checkedAt, last_seen_at: checkedAt, created_at: checkedAt, source: SOURCE, postal_code: POSTAL_CODE };
+    next.push(a); activeMap.set(`${asin}:${type}`, a); created.push(a);
   }
   return { alerts: next, created };
 }
+
 function selfTest() {
-  const base = (asin, date, p, extra = {}) => ({ asin, data_date: date, checked_at: null, priceDistribution: cleanPriceMap(p), ...extra });
-  const checks = [
-    ['首次疑似掉车', 0, () => {
-      const p = [{ asin: 'A', data_date: '2026-01-01', priceDistribution: cleanPriceMap({ display: '10', deal: '10' }) }, base('A', '2026-01-02', {})];
-      return p[1].data_date === '2026-01-02' && allBlank(p[1].priceDistribution) && !allBlank(p[0].priceDistribution);
-    }],
-    ['连续空白升级', 0, () => {
-      const p = [{ asin: 'A', data_date: '2026-01-01', priceDistribution: cleanPriceMap({ display: '10' }) }, base('A', '2026-01-02', {}), base('A', '2026-01-03', {})];
-      return p.slice(-2).every((x) => allBlank(x.priceDistribution));
-    }],
-    ['显著与普通价格变化', 0, () => {
-      const a = (21 - 20) / 20, b = (20.10 - 20) / 20;
-      return Math.abs(1) >= 1 && a >= 0.01 && !(Math.abs(20.1 - 20) >= 1 && b >= 0.01);
-    }],
-    ['促销消失', 0, () => cleanPriceMap({ display: '20', deal: '20' }) && cleanPriceMap({ display: '20' }).deal === ''],
-    ['恢复', 0, () => allBlank(cleanPriceMap({})) && validPrice(cleanPriceMap({ display: '20' }).display)],
-    ['从未有价', 0, () => allBlank(cleanPriceMap({})) && true],
-    ['库存 0', 0, () => Number(0) <= 0],
-    ['巡检失败', 0, () => !!'timeout'],
-    ['识别西柚 trends 层', 0, () => {
-      const raw = { data: { trends: [{ date: '2026-12-26', priceDistribution: { display: '9.99', deal: '', prime: '', strikethrough: '' } }] } };
-      const rows = parsePricePayload(raw, '2026-12-28', '2026-12-28T09:00:00+08:00');
-      return rows.length === 1 && rows[0].data_date === '2026-12-26' && rows[0].priceDistribution.display === '9.99';
-    }],
-    ['失败不触发告警', 0, () => {
-      const rows = [{ asin: 'A', data_date: '2026-01-01', inventory: 1, priceDistribution: cleanPriceMap({ display: '10' }) }, { asin: 'A', data_date: '2026-01-02', inventory: 1, priceDistribution: cleanPriceMap({}) }];
-      const out = inferAlerts(rows, { alerts: [] }, '2026-01-03T09:00:00+08:00', new Set());
-      return out.created.length === 0;
-    }],
-    ['恢复时关闭旧提醒', 0, () => {
-      const rows = [
-        { asin: 'A', data_date: '2026-01-01', inventory: 1, priceDistribution: cleanPriceMap({ display: '10' }) },
-        { asin: 'A', data_date: '2026-01-02', inventory: 1, priceDistribution: cleanPriceMap({}) },
-        { asin: 'A', data_date: '2026-01-03', inventory: 1, priceDistribution: cleanPriceMap({ display: '10' }) }
-      ];
-      const oldAlert = { event_key: 'A:out:2026-01-01:2026-01-02', asin: 'A', type: 'out', status: 'active', created_at: '2026-01-02T09:00:00+08:00' };
-      const out = inferAlerts(rows, { alerts: [oldAlert] }, '2026-01-03T09:00:00+08:00', new Set(['A']));
-      return out.created.length === 0 && out.alerts.length === 1 && out.alerts[0].status === 'resolved' && out.alerts[0].resolved_reason === '价格从空白恢复为有效价格';
-    }]
+  const base = (asin, checkedAt, p, extra = {}) => ({ asin, checked_at: checkedAt, source: SOURCE, postal_code: POSTAL_CODE, status: 'ok', priceDistribution: cleanPriceMap(p), buybox_seller: 'ATPROSS', buybox_available: true, in_stock: true, captcha: false, error: '', ...extra });
+  const run = (rows) => inferAlerts(rows, { alerts: [] }, '2026-12-31T18:00:00+08:00', ['A']);
+  const tests = [
+    ['第一条 Amazon 成功记录不告警', () => run([base('A', '2026-12-31T09:00:00+08:00', { display: '10' })]).created.length === 0],
+    ['卖家变他人触发告警', () => { const o = run([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '10' }, { buybox_seller: 'Other' })]); return o.created.length === 1 && o.created[0].type === 'out'; }],
+    ['有效主价消失触发告警', () => run([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', {})]).created[0]?.type === 'out'],
+    ['无货或不可购买触发告警', () => run([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '10' }, { in_stock: false })]).created[0]?.type === 'out'],
+    ['主价变化触发 price', () => run([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '11' })]).created[0]?.type === 'price'],
+    ['促销形态变化触发 promo', () => run([base('A', '2026-12-31T09:00:00+08:00', { display: '10', deal: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '10' })]).created[0]?.type === 'promo'],
+    ['恢复正常后关闭旧 Amazon 告警', () => { const old = { event_key: 'A:out:x:y', asin: 'A', type: 'out', status: 'active', source: SOURCE, created_at: '2026-12-31T12:00:00+08:00' }; const rows = [base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '10' }, { buybox_seller: 'Other' }), base('A', '2026-12-31T15:00:00+08:00', { display: '10' })]; return inferAlerts(rows, { alerts: [old] }, '2026-12-31T15:00:00+08:00', ['A']).alerts[0].status === 'resolved'; }],
+    ['CAPTCHA 只待确认不告警', () => successfulRows([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', {}, { status: 'pending', captcha: true, error: '验证码' })], 'A').length === 1],
+    ['邮编错误只待确认不告警', () => successfulRows([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '10' }, { postal_code: 'M5V3L9' })], 'A').length === 1],
+    ['失败记录不成为上一成功样本', () => successfulRows([base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', {}, { status: 'pending', error: 'timeout' }), base('A', '2026-12-31T15:00:00+08:00', { display: '10' })], 'A').at(-1).checked_at === '2026-12-31T15:00:00+08:00'],
+    ['忽略旧西柚记录', () => successfulRows([{ asin: 'A', checked_at: '2026-12-31T09:00:00+08:00', source: 'xiyou_live', status: 'ok', priceDistribution: cleanPriceMap({ display: '10' }) }], 'A').length === 0],
+    ['同一天多个检查时间不覆盖', () => { const rows = [base('A', '2026-12-31T09:00:00+08:00', { display: '10' }), base('A', '2026-12-31T12:00:00+08:00', { display: '10' })]; return new Set(rows.map((r) => recordKey(r.asin, r.checked_at))).size === 2; }]
   ];
-  for (const [name, , fn] of checks) {
-    if (!fn()) throw new Error(`自测失败：${name}`);
-  }
-  console.log(`自测通过：${checks.length}/${checks.length} 项`);
+  for (const [name, fn] of tests) if (!fn()) throw new Error(`自测失败：${name}`);
+  console.log(`自测通过：${tests.length}/${tests.length} 项`);
 }
 async function readJson(file, fallback) { try { return JSON.parse(await fs.readFile(file, 'utf8')); } catch { return fallback; } }
 async function writeJson(file, value) { await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`, 'utf8'); }
 async function writeDashboardData(dir, data) {
-  const js = `// Generated by cart-watch-worker.mjs at ${nowLocalIso()}\nwindow.CART_WATCH_DATA = ${JSON.stringify(data, null, 2)};\n`;
-  await fs.writeFile(path.join(dir, 'cart_watch_data.js'), js, 'utf8');
+  await fs.writeFile(path.join(dir, 'cart_watch_data.js'), `// Generated by cart-watch-worker.mjs at ${nowLocalIso()}\nwindow.CART_WATCH_DATA = ${JSON.stringify(data, null, 2)};\n`, 'utf8');
 }
 async function mapLimit(items, limit, fn) {
   const out = new Array(items.length); let next = 0;
@@ -291,74 +286,43 @@ async function main() {
   const alertsPath = path.join(dir, 'cart_watch_alerts.json');
   const snapshots = await readJson(snapshotsPath, { meta: {}, records: [] });
   const alerts = await readJson(alertsPath, { meta: {}, alerts: [] });
-  snapshots.records ||= [];
-  snapshots.meta ||= {};
-  alerts.alerts ||= [];
+  snapshots.records ||= []; snapshots.meta ||= {}; alerts.alerts ||= [];
   if (hasFlag('--render-only') || hasFlag('--dry-run')) {
+    snapshots.meta.source = SOURCE;
+    snapshots.meta.postal_code = POSTAL_CODE;
+    snapshots.meta.note = '西柚历史记录与旧提醒仅作追溯保留，不参与 Amazon.ca 前台连续比较或当前状态判断。当前数据源为 Amazon.ca 前台，固定配送邮编 J0K1S0。';
     await writeDashboardData(dir, { generated_at: nowLocalIso(), watchlist, snapshots, alerts });
-    console.log('已仅渲染 cart_watch_data.js（未调用西柚）');
+    console.log('已仅渲染 cart_watch_data.js（未抓取 Amazon）');
     return;
   }
-  const config = await readMcpConfig();
+  await ensureChrome();
   const checkedAt = nowLocalIso();
   const runId = crypto.randomUUID();
-  const endDate = localDate(new Date());
-  const rangeDays = Math.max(1, Math.min(60, Number(option('--range-days', '10')) || 10));
-  const concurrency = Math.max(1, Math.min(8, Number(option('--concurrency', '4')) || 4));
-  const timeoutMs = 30000;
-  const startDate = dateOffset(endDate, -(rangeDays - 1));
-  const results = await mapLimit(watchlist.items || [], concurrency, async (item) => {
-    let lastErr;
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const raw = await mcpCall(config, item.asin, startDate, endDate, timeoutMs);
-        return { item, payload: raw };
-      } catch (e) { lastErr = e; }
-    }
-    return { item, error: lastErr?.message || '未知错误' };
-  });
-  const failures = [];
-  let added = 0;
-  const dataDates = new Set();
-  const successfulAsins = new Set();
-  const byAsin = new Map((snapshots.records || []).map((r) => [r.asin, r]));
-  for (const result of results) {
-    const item = result.item;
-    if (result.error) { failures.push({ asin: item.asin, sku: item.sku, error: result.error }); continue; }
-    const records = parsePricePayload(result.payload, checkedAt.slice(0, 10), checkedAt);
-    if (!records.length) { failures.push({ asin: item.asin, sku: item.sku, error: '西柚返回中没有可识别的数据日/价格' }); continue; }
-    successfulAsins.add(item.asin);
-    for (const record of records) {
-      dataDates.add(record.data_date);
-      const existing = snapshots.records.find((r) => r.asin === item.asin && r.data_date === record.data_date);
-      if (existing) {
-        if (!existing.checked_at || record.data_date === checkedAt.slice(0, 10)) {
-          existing.checked_at = record.checked_at;
-          existing.priceDistribution = record.priceDistribution;
-          existing.source = 'xiyou_live';
-        }
-      } else {
-        snapshots.records.push({ asin: item.asin, sku: item.sku, ...record });
-        added++;
-      }
-      byAsin.set(item.asin, record);
-    }
+  const concurrency = Math.max(1, Math.min(4, Number(option('--concurrency', '1')) || 1));
+  const onlyAsin = String(option('--asin', '') || '').trim();
+  const items = (watchlist.items || []).filter((item) => !onlyAsin || item.asin === onlyAsin);
+  if (!items.length) throw new Error(`监控清单中没有 ASIN${onlyAsin ? `：${onlyAsin}` : ''}`);
+  const results = await mapLimit(items, concurrency, async (item) => await collectAsin(item, checkedAt));
+  const failures = results.filter((r) => r.status !== 'ok').map((r) => ({ asin: r.asin, sku: r.sku, error: r.error || '待确认' }));
+  for (const record of results) {
+    const key = recordKey(record.asin, record.checked_at);
+    if (!snapshots.records.some((r) => recordKey(r.asin, r.checked_at) === key)) snapshots.records.push({ ...record, run_id: runId });
   }
-  const maxDataDate = [...dataDates].sort().at(-1) || snapshots.meta.dates?.at(-1) || '';
-  const status = failures.length === 0 ? 'ok' : failures.length === results.length ? 'failed' : 'partial';
-  const check = { run_id: runId, checked_at: checkedAt, status, success_count: results.length - failures.length, failure_count: failures.length, data_date_max: maxDataDate, failures, duration_ms: Date.now() - new Date(checkedAt).getTime() };
-  snapshots.meta.checks = [...(snapshots.meta.checks || []).slice(-49), check];
-  snapshots.meta.dates = [...new Set([...(snapshots.meta.dates || []), ...dataDates])].sort();
-  snapshots.meta.updated_at = checkedAt;
-  const inferred = successfulAsins.size
-    ? inferAlerts(snapshots.records.map((r) => ({ ...r, inventory: (watchlist.items.find((i) => i.asin === r.asin) || {}).inventory || 0 })), alerts, checkedAt, successfulAsins)
-    : { alerts: alerts.alerts.slice(), created: [] };
+  const targetAsins = [...new Set(results.map((r) => r.asin))];
+  const inferred = inferAlerts(snapshots.records, alerts, checkedAt, targetAsins);
   alerts.alerts = inferred.alerts;
-  if (successfulAsins.size) alerts.meta.updated_at = checkedAt;
+  if (targetAsins.length) alerts.meta.updated_at = checkedAt;
+  const check = { run_id: runId, checked_at: checkedAt, source: SOURCE, postal_code: POSTAL_CODE, status: failures.length === 0 ? 'ok' : failures.length === results.length ? 'failed' : 'partial', success_count: results.length - failures.length, failure_count: failures.length, failures, duration_ms: Math.max(0, Date.now() - new Date(checkedAt).getTime()) };
+  snapshots.meta.source = SOURCE; snapshots.meta.postal_code = POSTAL_CODE;
+  snapshots.meta.note = '西柚历史记录与旧提醒仅作追溯保留，不参与 Amazon.ca 前台连续比较或当前状态判断。当前数据源为 Amazon.ca 前台，固定配送邮编 J0K1S0。';
+  snapshots.meta.checks = [...(snapshots.meta.checks || []).slice(-49), check]; snapshots.meta.updated_at = checkedAt;
+  if (!snapshots.meta.created_at) snapshots.meta.created_at = checkedAt;
   await writeJson(snapshotsPath, snapshots);
   await writeJson(alertsPath, alerts);
   await writeDashboardData(dir, { generated_at: checkedAt, last_check: check, watchlist, snapshots, alerts });
-  console.log(JSON.stringify({ status, checked_at: checkedAt, run_id: runId, success: results.length - failures.length, failed: failures.length, added, new_alerts: inferred.created.length }, null, 2));
-  process.exitCode = status === 'ok' ? 0 : status === 'partial' ? 2 : 1;
+  console.log(JSON.stringify({ status: check.status, checked_at: checkedAt, run_id: runId, success: check.success_count, failed: check.failure_count, added: results.length, new_alerts: inferred.created.length }, null, 2));
+  // CDP 的 WebSocket 句柄可能让 Node 事件循环保持活跃；输出完成并写入文件后显式退出。
+  const exitCode = check.status === 'ok' ? 0 : check.status === 'partial' ? 2 : 1;
+  setTimeout(() => process.exit(exitCode), 100);
 }
-main().catch((e) => { console.error(`cart-watch-worker 失败：${e.message}`); process.exitCode = 1; });
+main().catch((e) => { console.error(`cart-watch-worker 失败：${e.message}`); process.exit(1); });
