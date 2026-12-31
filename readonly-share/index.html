@@ -1600,6 +1600,28 @@ table td{color:#3d5e74!important}
 #mod-todo .atp-todo-adderr{color:#b65e54!important}
 #mod-todo .atp-todo-del{color:#c4b2a2!important}
 #mod-todo .atp-todo-del:hover{background:#f3d9d2!important;color:#9f4f46!important}
+/* ---- 待办编辑：小铅笔 + 卡片内编辑表单 ---- */
+.atp-todo-acts{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;margin:-2px -3px -2px 0}
+.atp-todo-editbtn,.atp-todo-del{margin-top:0;width:16px;height:16px;padding:0;border:none;border-radius:50%;background:none;color:#c4b2a2;font-size:12px;line-height:1;cursor:pointer;opacity:.48;transition:opacity .15s,background .15s,color .15s}
+.atp-todo-item:hover .atp-todo-editbtn,.atp-todo-item:hover .atp-todo-del,.atp-todo-item:focus-within .atp-todo-editbtn,.atp-todo-item:focus-within .atp-todo-del{opacity:1}
+.atp-todo-editbtn:hover{background:#e8e0f0;color:#665477}
+.atp-todo-item.is-editing{cursor:default;grid-column:1/-1;background:#fbf6ef!important;border-color:#c9bbdc!important;box-shadow:0 5px 14px rgba(92,70,54,.08)!important}
+.atp-todo-editform{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.atp-todo-editrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#mod-todo .atp-todo-editform input,#mod-todo .atp-todo-editform select{height:30px;padding:0 9px;border:1px solid #d9cabd;border-radius:8px;background:#fffdf9;font-size:12px;color:#5c4636;font-family:inherit;box-sizing:border-box}
+#mod-todo .atp-todo-editform input:focus,#mod-todo .atp-todo-editform select:focus{outline:none;border-color:#b9a8cf;box-shadow:0 0 0 2px rgba(169,149,193,.20)}
+#mod-todo .atp-todo-editform input::placeholder{color:#b3a394}
+#mod-todo .atp-todo-edit-title{flex:1 1 200px;min-width:0}
+#mod-todo .atp-todo-edit-note{flex:1 1 200px;min-width:0}
+#mod-todo .atp-todo-edit-date{flex:0 0 128px;width:128px}
+#mod-todo .atp-todo-edit-prio{flex:0 0 86px;width:86px}
+#mod-todo .atp-todo-edit-ok{padding:5px 12px;border:1px solid #a995c1!important;border-radius:8px!important;background:#a995c1!important;color:#fffaf5!important;font-size:12px;line-height:1.35;cursor:pointer}
+#mod-todo .atp-todo-edit-ok:hover{background:#927db0!important}
+.atp-todo-edit-cancel{padding:5px 8px;border:none!important;background:none!important;color:#9a8a7a!important;font-size:11.5px;cursor:pointer}
+.atp-todo-edit-cancel:hover{color:#5c4636!important}
+.atp-todo-edit-err{font-size:11px;color:#b65e54!important}
+.atp-todo-item.atp-todo-flash{animation:atpTodoFlash .9s cubic-bezier(.23,1,.32,1) 1 both}
+@keyframes atpTodoFlash{0%{box-shadow:0 0 0 0 rgba(169,149,193,.55)}100%{box-shadow:0 0 0 9px rgba(169,149,193,0)}}
 @media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}.atp-todo-keep-list{grid-template-columns:minmax(0,1fr)}.atp-todo-week-days{display:flex;overflow-x:auto;padding-bottom:2px}.atp-todo-week-day{flex:0 0 112px}}</style>
 
 <!-- ATPROSS MOTION LAYER (oil-motion-effect) -->
@@ -7715,6 +7737,7 @@ window.__atpSignal=function(){
   /* 长期注意：不排日期，反复适用，想到了就回来过一遍 */
   var KEEP_KEY=STORE_KEY+'_keep';
   var CUSTOM_KEY=STORE_KEY+'_custom';
+  var EDIT_KEY=STORE_KEY+'_edit';
   var PRIO_TAG={blue:'主线',high:'高',mid:'中',gray:'可选'};
   var KEEP=[
     {id:'keep-green',t:'上架前把「绿标」一起传上去',n:'气候友好认证和 Listing 同步走，别等链接跑起来才补',w:'上架时'},
@@ -7727,7 +7750,11 @@ window.__atpSignal=function(){
   ];
   function loadCustom(){try{var j=JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');return Array.isArray(j)?j.filter(function(x){return x&&x.id&&x.t&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.d||''))}):[]}catch(e){return []}}
   function saveCustom(){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customTasks))}catch(e){}}
+  function loadEdit(){try{var j=JSON.parse(localStorage.getItem(EDIT_KEY)||'{}');return (j&&typeof j==='object'&&!Array.isArray(j))?j:{}}catch(e){return {}}}
+  function saveEdit(){try{localStorage.setItem(EDIT_KEY,JSON.stringify(edits))}catch(e){}}
   var customTasks=loadCustom();
+  var edits=loadEdit();
+  var editingId='';
   var filter=(window.__atpTodoFilter||'all');
 
   function loadState(){try{var j=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return (j&&typeof j==='object')?j:{}}catch(e){return {}}}
@@ -7750,7 +7777,7 @@ window.__atpSignal=function(){
     if(!host||host.querySelector('.atp-todo'))return;
     var now=today0(),todayStr=fmtDate(now);
     var tasks=TASKS.concat(customTasks);
-    var body=tasks.map(function(t){return {t:t.t,n:t.n||'',d:t.d,date:parseDate(t.d),p:t.p||'blue',tag:t.tag||'主线',id:t.id,custom:!!t.custom}});
+    var body=tasks.map(function(t){var e=edits[t.id]||{};var tt=e.t!=null&&e.t!==''?e.t:t.t,nn=e.n!=null?e.n:(t.n||''),dd=/^\d{4}-\d{2}-\d{2}$/.test(String(e.d||''))?e.d:t.d,pp=(e.p&&PRIO_TAG[e.p])?e.p:(t.p||'blue'),tg=(e.p&&PRIO_TAG[e.p])?PRIO_TAG[e.p]:(t.tag||'主线');return {t:tt,n:nn,d:dd,date:parseDate(dd),p:pp,tag:tg,id:t.id,custom:!!t.custom}});
     body.forEach(function(x){x.diff=Math.round((x.date-now)/86400000)});
 
     var doneAll=TASKS.filter(function(t){return !!state[t.id]}).length;
@@ -7799,7 +7826,7 @@ window.__atpSignal=function(){
       +'<div class="atp-todo-keep-list" data-el="keeplist"></div>'
       +'<button type="button" class="atp-todo-keep-reset" data-el="keepreset">清掉已勾选的，重新来一遍</button>'
       +'</div>'
-      +'<p class="atp-todo-foot">点一下勾掉 · 状态保存在这台电脑的浏览器里</p>'
+      +'<p class="atp-todo-foot">点一下勾掉 · 点右下角 ✎ 改内容 / 日期 / 优先级（周视图里长按任务也能改）· 状态存在这台电脑的浏览器里</p>'
       +'</div>';
 
     var root=host.querySelector('.atp-todo');
@@ -7905,7 +7932,11 @@ window.__atpSignal=function(){
             t.textContent=x.t;t.title=x.t+' · 点一下勾掉 / 取消';
             t.tabIndex=0;t.setAttribute('role','checkbox');t.setAttribute('aria-checked',String(!!x.done));
             var toggleWeek=(function(id){return function(ev){ev.stopPropagation();state[id]=!state[id];saveState();draw()}})(x.id);
-            t.addEventListener('click',toggleWeek);
+            var pressTimer=null,longDone=false;
+            function clearPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null}}
+            t.addEventListener('pointerdown',function(ev){if(ev.button&&ev.button!==0)return;longDone=false;clearPress();pressTimer=setTimeout(function(){longDone=true;pressTimer=null;editingId=x.id;root.remove();window.__atpTodoMount&&window.__atpTodoMount()},550)});
+            t.addEventListener('pointerup',clearPress);t.addEventListener('pointerleave',clearPress);t.addEventListener('pointercancel',clearPress);
+            t.addEventListener('click',function(ev){if(longDone){longDone=false;ev.stopPropagation();return}toggleWeek(ev)});
             t.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();toggleWeek(ev)}});
             list.appendChild(t);
           });
@@ -7975,7 +8006,38 @@ window.__atpSignal=function(){
     }
     function item(x){
       var div=document.createElement('div');
+      /* 正在编辑：整卡切换成表单，不参与勾选 */
+      if(editingId===x.id){
+        div.className='atp-todo-item is-editing';
+        var ef=document.createElement('form');ef.className='atp-todo-editform';ef.setAttribute('autocomplete','off');
+        ef.innerHTML='<div class="atp-todo-editrow"><input class="atp-todo-edit-title" data-el="etitle" type="text" maxlength="60" placeholder="待办标题（必填）" aria-label="待办标题"><input class="atp-todo-edit-note" data-el="enote" type="text" maxlength="120" placeholder="备注（可选）" aria-label="备注"></div>'
+          +'<div class="atp-todo-editrow"><input class="atp-todo-edit-date" data-el="edate" type="date" aria-label="日期"><select class="atp-todo-edit-prio" data-el="eprio" aria-label="优先级"><option value="blue">主线</option><option value="high">高</option><option value="mid">中</option><option value="gray">可选</option></select><button type="submit" class="atp-todo-edit-ok">保存</button><button type="button" class="atp-todo-edit-cancel" data-el="ecancel">取消</button><span class="atp-todo-edit-err" data-el="eerr"></span></div>';
+        div.appendChild(ef);
+        var eiTitle=ef.querySelector('[data-el="etitle"]'),eiNote=ef.querySelector('[data-el="enote"]'),eiDate=ef.querySelector('[data-el="edate"]'),eiPrio=ef.querySelector('[data-el="eprio"]'),eiErr=ef.querySelector('[data-el="eerr"]'),eiCancel=ef.querySelector('[data-el="ecancel"]');
+        eiTitle.value=x.t;eiNote.value=x.n||'';eiDate.value=fmtDate(x.date);eiPrio.value=x.p||'blue';
+        ef.addEventListener('submit',function(ev){
+          ev.preventDefault();
+          var nt=eiTitle.value.trim(),nd=eiDate.value,np=eiPrio.value||'blue';
+          if(!nt){eiErr.textContent='标题还没填';eiTitle.focus();return}
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(nd)){eiErr.textContent='选个日期';eiDate.focus();return}
+          if(x.custom){
+            var cm=customTasks.filter(function(c){return c.id===x.id})[0];
+            if(cm){cm.t=nt;cm.n=eiNote.value.trim();cm.d=nd;cm.p=np;cm.tag=PRIO_TAG[np]||'主线';saveCustom();}
+          }else{
+            edits[x.id]={t:nt,n:eiNote.value.trim(),d:nd,p:np};
+            saveEdit();
+          }
+          editingId='';
+          root.remove();window.__atpTodoMount&&window.__atpTodoMount();
+          setTimeout(function(){var q=document.querySelector('#atp-todo-host .atp-todo-item[data-task-id="'+x.id+'"]');if(q){q.scrollIntoView({block:'nearest'});q.classList.add('atp-todo-flash');setTimeout(function(){q.classList.remove('atp-todo-flash')},1000)}},30);
+        });
+        eiCancel.addEventListener('click',function(){editingId='';root.remove();window.__atpTodoMount&&window.__atpTodoMount()});
+        ef.addEventListener('keydown',function(ev){if(ev.key==='Escape'){ev.preventDefault();editingId='';root.remove();window.__atpTodoMount&&window.__atpTodoMount()}});
+        setTimeout(function(){try{eiTitle.focus();eiTitle.select()}catch(e){}},0);
+        return div;
+      }
       div.className='atp-todo-item'+(x.done?' is-done':'')+(!x.done&&x.diff<0?' is-over':'')+(!x.done&&x.diff===0?' is-today':'');
+      div.dataset.taskId=x.id;
       div.tabIndex=0;div.setAttribute('role','checkbox');div.setAttribute('aria-checked',String(!!x.done));
       div.innerHTML='<span class="atp-todo-chk"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.7 9 10 3.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
         +'<span class="atp-todo-body"><span class="atp-todo-t"></span>'+(x.n?'<span class="atp-todo-n"></span>':'')+'</span>'
@@ -7984,15 +8046,21 @@ window.__atpSignal=function(){
       if(x.n)div.querySelector('.atp-todo-n').textContent=x.n;
       div.querySelector('.atp-todo-tag').textContent=x.tag;
       div.querySelector('.atp-todo-due').textContent=dueLabel(x);
+      var acts=document.createElement('span');acts.className='atp-todo-acts';
+      var edb=document.createElement('button');edb.type='button';edb.className='atp-todo-editbtn';edb.textContent='✎';edb.title='编辑这条待办';edb.setAttribute('aria-label','编辑 '+x.t);
+      edb.addEventListener('click',function(e){e.stopPropagation();editingId=x.id;root.remove();window.__atpTodoMount&&window.__atpTodoMount()});
+      edb.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'||e.key===' '){e.preventDefault();editingId=x.id;root.remove();window.__atpTodoMount&&window.__atpTodoMount()}});
+      acts.appendChild(edb);
       if(x.custom){
         var del=document.createElement('button');del.type='button';del.className='atp-todo-del';del.textContent='×';del.title='删除这条待办';del.setAttribute('aria-label','删除 '+x.t);
         del.addEventListener('click',function(e){e.stopPropagation();customTasks=customTasks.filter(function(c){return c.id!==x.id});delete state[x.id];saveState();saveCustom();root.remove();window.__atpTodoMount&&window.__atpTodoMount()});
         del.addEventListener('keydown',function(e){e.stopPropagation()});
-        div.querySelector('.atp-todo-r').appendChild(del);
+        acts.appendChild(del);
       }
+      div.appendChild(acts);
       function toggle(){state[x.id]=!state[x.id];saveState();draw()}
-      div.addEventListener('click',toggle);
-      div.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+      div.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.atp-todo-acts'))return;toggle()});
+      div.addEventListener('keydown',function(e){if(e.target!==div)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
       return div;
     }
 
@@ -9844,9 +9912,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 <script data-codex-src="cart_watch_data.js">
-// Generated by cart-watch-worker.mjs at 2026-12-31T17:59:51+08:00
+// Generated by cart-watch-worker.mjs at 2026-12-31T18:02:59+08:00
 window.CART_WATCH_DATA = {
-  "generated_at": "2026-12-31T17:59:51+08:00",
+  "generated_at": "2026-12-31T18:02:59+08:00",
   "watchlist": {
     "meta": {
       "name": "ATPROSS 加拿大站购物车监控清单",
@@ -14563,9 +14631,9 @@ function buildView(data) {
     #mod-cartwatch .cw-tools button{border:1px solid #d1e0ec;background:#f9fcff;border-radius:7px;padding:6px 10px;color:#294d6c;font:inherit;font-size:12px;cursor:pointer;min-height:32px}
     #mod-cartwatch .cw-tools button[aria-pressed="true"]{background:#0d4d7a;border-color:#0d4d7a;color:#fff}
     #mod-cartwatch .cw-table-wrap{overflow:auto;border:1px solid #e0eaf3;border-radius:9px;max-width:100%;max-height:620px}
-    #mod-cartwatch table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:900px;font-size:12px}
-    #mod-cartwatch th{position:sticky;top:0;z-index:1;background:#f0f6fb;text-align:left;padding:8px 9px;color:#3c5872;font-size:11.5px;white-space:nowrap}
-    #mod-cartwatch td{border-top:1px solid #e8eff5;padding:8px 9px;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+    #mod-cartwatch table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:12px}
+    #mod-cartwatch th{position:sticky;top:0;z-index:1;background:#f0f6fb;text-align:left!important;padding:8px 9px;color:#3c5872;font-size:11.5px;white-space:nowrap}
+    #mod-cartwatch td{border-top:1px solid #e8eff5;padding:8px 9px;vertical-align:top;line-height:1.45;overflow-wrap:anywhere;text-align:left!important}
     #mod-cartwatch td small{display:block;color:#6a8197;font-size:11px;margin-top:3px}
     #mod-cartwatch .cw-obj b{display:block}
     #mod-cartwatch .cw-obj code{font-size:10.5px;color:#6b8196;background:#f2f7fb;padding:1px 4px;border-radius:4px}
@@ -14623,7 +14691,7 @@ function buildView(data) {
     html += '</div><div class="cw-note" style="margin-top:11px"><b>数据源：</b>Amazon.ca 前台　<b>固定邮编：</b>' + esc(POSTAL_CODE) + '　<b>本次检查：</b>' + esc(isoTime(last && last.checked_at)) + '　<b>状态：</b>' + esc(lastState) + (last && last.failures && last.failures.length ? '（' + last.failures.length + ' 个 ASIN 待确认）' : '') + '<br>只有成功确认邮编、页面和 Buy Box 的 Amazon.ca 样本才参与连续比较；验证码、超时、解析失败或邮编错误一律标为待确认，不触发疑似掉购物车。第一条成功样本只建立基线。</div></section>';
     html += '<section class="cw-panel"><div class="cw-panel-head"><div><h3>价格形态与变化</h3><div class="cw-sub">最近成功样本日期 ' + esc(successDate) + '；与上一条成功 Amazon.ca 样本比较</div></div><span class="cw-muted">成功样本日 ' + view.dataDates.length + ' 个</span></div><div class="cw-tools" role="group" aria-label="按状态筛选">';
     FILTERS.forEach(function (f) { html += '<button type="button" data-cw-filter="' + f[0] + '" aria-pressed="' + (f[0] === 'all' ? 'true' : 'false') + '">' + f[1] + (f[0] === 'all' ? ' ' + view.counts.total : ' ' + (view.counts[f[0]] || 0)) + '</button>'; });
-    html += '</div><div class="cw-table-wrap"><table><colgroup><col style="width:19%"><col style="width:13%"><col style="width:18%"><col style="width:14%"><col style="width:36%"></colgroup><thead><tr><th>SKU / ASIN</th><th>状态 / 巡检</th><th>价格形态</th><th>Buy Box / 库存</th><th>变化 / 判断</th></tr></thead><tbody>';
+    html += '</div><div class="cw-table-wrap"><table><colgroup><col style="width:20%"><col style="width:15%"><col style="width:18%"><col style="width:14%"><col style="width:33%"></colgroup><thead><tr><th>SKU / ASIN</th><th>状态 / 巡检</th><th>价格形态</th><th>Buy Box / 库存</th><th>变化 / 判断</th></tr></thead><tbody>';
     view.rows.forEach(function (row) {
       var r = row.result, p = r.current ? r.current.priceDistribution : null;
       var c = r.current || null;
@@ -14665,7 +14733,7 @@ function buildView(data) {
         else if (!visibleRows && tbody) {
           emptyRow = document.createElement('tr');
           emptyRow.setAttribute('data-cw-empty', '');
-          emptyRow.innerHTML = '<td colspan="8"><div class="cw-empty"></div></td>';
+          emptyRow.innerHTML = '<td colspan="5"><div class="cw-empty"></div></td>';
           emptyRow.firstChild.firstChild.textContent = '\u5f53\u524d\u7b5b\u9009\u4e0b\u6682\u65e0\u8bb0\u5f55';
           tbody.appendChild(emptyRow);
         }
@@ -14676,6 +14744,8 @@ function buildView(data) {
   global.CartWatchRender = render;
   if (typeof module !== 'undefined' && module.exports) module.exports = global.CartWatch;
 })(typeof window !== 'undefined' ? window : globalThis);
+
+
 
 </script>
 <script data-codex-boot="cartwatch">(function(){try{if(location.hash.slice(1)==='cartwatch'&&window.CartWatchRender){window.CartWatchRender();}}catch(e){}})();</script>
