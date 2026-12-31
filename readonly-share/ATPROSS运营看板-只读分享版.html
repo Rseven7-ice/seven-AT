@@ -1390,7 +1390,49 @@ table td{color:#3d5e74!important}
   .atp-signal{flex-direction:column;align-items:flex-start}
   .atp-signal .right{text-align:left}
 }
-</style>
+/* ---- Funny 待办清单（经营总览底部） ---- */
+#mod-overview .atp-todo{margin-top:15px}
+.atp-todo-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.atp-todo-head h3{margin:0;font-size:15px;font-weight:650;color:#18364f}
+.atp-todo-day{font-size:11px;color:#7890a2;white-space:nowrap}
+.atp-todo-sub{margin:4px 0 11px;font-size:11.5px;color:#7890a2;line-height:1.5}
+.atp-todo-bar{height:6px;border-radius:999px;background:#e9f0f6;overflow:hidden}
+.atp-todo-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3aa5d9,#1b8a5a);transition:width .3s cubic-bezier(.23,1,.32,1)}
+.atp-todo-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 12px;font-size:11px;color:#7890a2}
+.atp-todo-meta b{color:#284a62;font-weight:650}
+.atp-todo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+#mod-overview .atp-todo-tab{font-size:11.5px;padding:5px 11px;border-radius:999px!important;border:1px solid #dfe8f0!important;background:#fff!important;color:#557187!important;line-height:1.4;transition:border-color .15s,color .15s,background .15s}
+#mod-overview .atp-todo-tab:hover{border-color:#0e6fa8!important;color:#0e6fa8!important}
+#mod-overview .atp-todo-tab.on{background:#0e6fa8!important;border-color:#0e6fa8!important;color:#fff!important}
+.atp-todo-group{margin:14px 0 0}
+.atp-todo-gt{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;color:#7890a2;letter-spacing:.2px;margin-bottom:8px}
+.atp-todo-gt:after{content:'';flex:1;height:1px;background:#e8f0f6}
+.atp-todo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.atp-todo-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #e3ecf3;border-radius:11px;background:#fff;cursor:pointer;min-width:0;transition:border-color .15s,background .15s,box-shadow .15s}
+.atp-todo-item:hover{border-color:#c6dcec;box-shadow:0 4px 12px rgba(17,46,70,.06)}
+.atp-todo-item:focus-visible{outline:3px solid #128dc6;outline-offset:2px}
+.atp-todo-item.is-today{border-color:#f0c9a8;background:#fffaf5}
+.atp-todo-item.is-over{border-color:#f0b6b2;background:#fff8f7}
+.atp-todo-item.is-done{opacity:.55;background:#f4f8fa}
+.atp-todo-item.is-done .atp-todo-t{text-decoration:line-through}
+.atp-todo-chk{flex:none;width:17px;height:17px;margin-top:1px;border:1.6px solid #c3d2de;border-radius:6px;display:grid;place-items:center;background:#fff;transition:background .15s,border-color .15s}
+.atp-todo-item.is-done .atp-todo-chk{background:#1b8a5a;border-color:#1b8a5a}
+.atp-todo-chk svg{width:11px;height:11px;opacity:0;transition:opacity .15s}
+.atp-todo-item.is-done .atp-todo-chk svg{opacity:1}
+.atp-todo-body{min-width:0;flex:1}
+.atp-todo-t{display:block;font-size:12.5px;font-weight:550;color:#1e3a52;line-height:1.45;word-break:break-word}
+.atp-todo-n{display:block;font-size:11px;color:#7890a2;line-height:1.45;margin-top:2px;word-break:break-word}
+.atp-todo-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-left:2px}
+.atp-todo-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:#e8f2fb;color:#0e6fa8;white-space:nowrap}
+.atp-todo-tag.p-high{background:#fdecea;color:#c5392b}
+.atp-todo-tag.p-mid{background:#fdf3e2;color:#a86c0c}
+.atp-todo-tag.p-gray{background:#eef2f6;color:#6b8296}
+.atp-todo-due{font-size:10.5px;color:#7890a2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.atp-todo-item.is-today .atp-todo-due{color:#c98a16;font-weight:600}
+.atp-todo-item.is-over .atp-todo-due{color:#d94a3d;font-weight:600}
+.atp-todo-empty{display:none;text-align:center;font-size:11.5px;color:#7890a2;padding:18px 0}
+.atp-todo-foot{margin:12px 0 0;font-size:10.5px;color:#93a7b7;text-align:center}
+@media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}}</style>
 
 <!-- ATPROSS MOTION LAYER (oil-motion-effect) -->
 <style id="atpross-motion-layer">
@@ -3349,7 +3391,7 @@ function goMod(m){
   if(m==='storagefee')sfRender();if(m==='utilization'&&window.StorageUtilRender)StorageUtilRender();if(m==='ad'){v3Ads();var af=document.getElementById('ad-live-frame');if(af)af.src=((location.protocol==='http:'||location.protocol==='https:')?location.protocol+'//'+location.hostname+':43863':'http://127.0.0.1:43863')+'/atpross-ads/view?t='+Date.now();}if(m==='shipalert'&&window.ShipAlertRender)ShipAlertRender();
   if(m==='products')pbRender();if(m==='product'){if(window.__ppReady)window.__ppReady();}
   if(m==='profit'){PF_PROD_CACHE=null;pfRender();}
-  if(m==='overview'&&window.__atpSignal)window.__atpSignal();
+  if(m==='overview'){if(window.__atpSignal)window.__atpSignal();if(window.__atpTodoMount)window.__atpTodoMount();}
 }
 document.getElementById('nav').addEventListener('click',e=>{
   const it=e.target.closest('.nav-item'); if(!it||it.classList.contains('disabled'))return;
@@ -3667,11 +3709,12 @@ function renderOverview(){
  <button class="v3warn" data-view="risk:low"><b>${low.length} 款可售不足 30 天</b><span>${urgent.length} 款不足 7 天　·　在途 ${stats.in_transit_total} 件</span></button></div></div>
  <div class="v3facts"><button data-view="sales"><span>近 7 日销售额 · CAD</span><b>${v3Fmt(DAILY.summary.total_amount,2)}</b><small>${DAILY.summary.total_volume} 件 · 日均 ${v3Fmt(DAILY.summary.total_volume/ds.length,2)} 件</small></button><button data-view="sales"><span>${day.slice(5)} 销量变化</span><b><em class="v3up">+${moves(inc)}</em>　<em class="v3down">${moves(dec)}</em></b><small>${inc.length} 款增长 · ${dec.length} 款下降</small></button><button data-view="ad"><span>近 7 日广告花费 · CAD</span><b>${v3Fmt(sp,2)}</b><small>ACOS ${sa?v3Fmt(sp/sa*100,2)+'%':'—'} · 至 ${ADS.meta.date_max.slice(5)}</small></button></div>
  <div class="v3box v3d-card" id="v3dinv"><div class="v3d-head"><div class="v3d-title"><h3>库存地形 · 3D</h3><span class="v3d-sub">柱高 = FBA 可售件数 · 颜色 = 库存风险</span></div><div class="v3d-legend"><span><i style="background:#1B8A5A"></i>健康</span><span><i style="background:#C98A16"></i>偏高</span><span><i style="background:#8B95A1"></i>积压</span><span><i style="background:#D94A3D"></i>低库存</span><span><i style="background:#EDF1F5"></i>无销量</span></div></div><div class="v3d-stage" id="v3d-stage"><canvas id="v3d-canvas" tabindex="0" aria-label="3D 库存地形：拖动旋转、滚轮缩放、点击柱子查看 SKU"></canvas><div class="v3d-tip" id="v3d-tip"></div><div class="v3d-hint" id="v3d-hint">拖动旋转 · 滚轮缩放 · 点击柱子定位 SKU</div></div></div>
- <div class="v3box" id="v3leaders"></div>`;
+ <div class="v3box" id="v3leaders"></div>
+ <div id="atp-todo-host"></div>`;
  box.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>v3Go(b.dataset.view));
  $('v3motion').onclick=()=>{const next=!document.documentElement.classList.contains('v3still');v3Write('.motion',next);document.documentElement.classList.toggle('v3still',next);$('v3motion').textContent='动效 · '+(next?'关':'开');$('v3motion').setAttribute('aria-pressed',String(!next))};
  box.querySelectorAll('[data-num]').forEach((el,i)=>{const value=kpis[i][2].at(-1),prev=v3Prev[i];v3Prev[i]=value;if(prev==null||prev===value||still)return;el.parentElement.classList.add('v3pulse');const start=performance.now();function tick(t){const x=Math.max(0,Math.min(1,(t-start)/600));el.textContent=v3Fmt(prev+(value-prev)*(1-(1-x)**3),i?0:2);if(x<1&&el.isConnected)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
- v3Chart($('v3trend'),v3Days);v3Sku($('v3leaders'),DAILY,true);requestAnimationFrame(function(){if(window.__V3D_MOUNT__)window.__V3D_MOUNT__();});
+ v3Chart($('v3trend'),v3Days);v3Sku($('v3leaders'),DAILY,true);requestAnimationFrame(function(){if(window.__V3D_MOUNT__)window.__V3D_MOUNT__();});if(window.__atpTodoMount)window.__atpTodoMount();
 }
 function v3Sales(){const el=$('sale-trend');el.previousElementSibling.hidden=true;el.previousElementSibling.previousElementSibling.hidden=true;v3Chart(el,v3Days);let list=$('v3list');if(!list){list=document.createElement('div');list.id='v3list';list.className='v3box';list.style.marginBottom='16px';el.parentElement.after(list)}v3Sku(list,DAILY,false)}
 function v3Attach(){caCount();v3Stock(v3History);v3Ads();const live=document.querySelector('.topbar .live');if(live)live.textContent=location.protocol==='file:'?'本地快照':'本机数据';}
@@ -7456,7 +7499,159 @@ window.__atpSignal=function(){
 /* 每次总览重绘后自动恢复结论带（刷新数据 / 窗口变化 / 模块切换） */
 (function(){var box=document.getElementById('mod-overview');if(!box)return;new MutationObserver(function(){if(!box.querySelector('.atp-signal'))window.__atpSignal();}).observe(box,{childList:true});})();
 
+/* ============================================================
+   Funny 待办清单 — 挂在「经营总览」底部
+   状态存 localStorage（atp_todo_state_v1），可按日期筛选；
+   renderOverview() 每次重绘后用 __atpTodoMount() 重新挂载。
+   ============================================================ */
+(function(){
+  var STORE_KEY='atp_todo_state_v1';
+  var TASKS=[
+    {id:'now-pb03',t:'看一眼 AT-PB-03 库存问题',n:'断货、在途，还是库存数据对不上',d:'2026-12-31',p:'high',tag:'高'},
+    {id:'now-pc',t:'清理台式电脑的文件',n:'上午没动，别再往后拖',d:'2026-12-31',p:'high',tag:'高'},
+    {id:'now-zip',t:'看 7 月订单邮编数据',n:'确认 J0K / V0B 两个区域的广告观察',d:'2026-12-31',p:'mid',tag:'中'},
+    {id:'now-12',t:"12'：用 19M 的 299.99 引流",n:'',d:'2027-01-01',p:'blue',tag:'主线'},
+    {id:'now-price',t:'对比其他链接价格与自身利润',n:'',d:'2027-01-02',p:'blue',tag:'主线'},
+    {id:'now-106',t:"10'6'' 05B：降价仍没起色，定明年是否淘汰",n:'',d:'2027-01-04',p:'blue',tag:'主线'},
+    {id:'now-116',t:"11'6''：收尾 BD 和广告，留库存做主推",n:'',d:'2027-01-05',p:'blue',tag:'主线'},
+    {id:'now-map',t:'把 QC、BC 邮编分布做成图，周会好展示',n:'',d:'2027-01-08',p:'gray',tag:'可选'},
+    {id:'plan-goal',t:'定稿 2027 年度目标、预算和 KPI',n:'先把全年盘子定清楚',d:'2027-01-12',p:'blue',tag:'主线'},
+    {id:'plan-sku',t:'完成年度 SKU 淘汰 / 保留清单',n:'承接 05B 和低效款判断',d:'2027-01-14',p:'blue',tag:'主线'},
+    {id:'plan-profit',t:'更新各尺寸利润模型',n:'采购、头程、FBA、仓储、广告统一口径',d:'2027-01-18',p:'blue',tag:'主线'},
+    {id:'plan-product',t:'定 2027 主推款与新品方向',n:'同步更新竞品价格带、头部 ASIN 和关键词库',d:'2027-01-26',p:'blue',tag:'主线'},
+    {id:'plan-sample',t:'确认新品打样与供应商交期',n:'把交期和改样节点确认下来',d:'2027-02-05',p:'blue',tag:'主线'},
+    {id:'plan-order',t:'定首单数量、补货节奏和资金安排',n:'结合利润模型和 4 月启动节点',d:'2027-02-12',p:'blue',tag:'主线'},
+    {id:'plan-listing',t:'完成 Listing 文案、尺寸表、关键词布局',n:'标题、五点、搜索词和尺寸表一次定稿',d:'2027-02-19',p:'blue',tag:'主线'},
+    {id:'plan-creative',t:'主图 / A+ / 视频 / 品牌素材准备',n:'按上架节奏产出并确认终稿',d:'2027-02-26',p:'blue',tag:'主线'},
+    {id:'plan-ship',t:'FBA 发货计划、头程订舱和入仓节点',n:'按 4 月启动时间倒排',d:'2027-03-08',p:'blue',tag:'主线'},
+    {id:'plan-compliance',t:'合规、包装、说明书、入仓标签终检',n:'上架前把硬错误清干净',d:'2027-03-15',p:'blue',tag:'主线'},
+    {id:'plan-preflight',t:'上架前 QA，并排优惠券 / BD 活动节点',n:'检查 Listing、价格、库存和活动日历',d:'2027-03-22',p:'blue',tag:'主线'},
+    {id:'plan-ads',t:'搭基础广告结构、否词库和测试预算',n:'自动 + 精准词 + 头部 ASIN 定投提前备好',d:'2027-03-29',p:'blue',tag:'主线'},
+    {id:'launch-start',t:'新品上架启动，小预算测试广告',n:'自动广告 + 精准词 + 头部 ASIN 定投',d:'2027-04-05',p:'blue',tag:'主线'},
+    {id:'launch-ad-review',t:'首轮广告周复盘',n:'看搜索词，做完否词、调价和定位调整',d:'2027-04-12',p:'blue',tag:'主线'},
+    {id:'launch-sales-review',t:'首批销售与利润复盘，判断二批补货',n:'把售价、广告、库存和利润一起看',d:'2027-04-20',p:'blue',tag:'主线'},
+    {id:'launch-month-review',t:'4 月复盘，排 5–8 月旺季准备计划',n:'定下一阶段备货、广告和活动节奏',d:'2027-04-28',p:'blue',tag:'主线'}
+  ];
+  var MON=['周日','周一','周二','周三','周四','周五','周六'];
+  var FILTERS=[{k:'all',l:'全部'},{k:'today',l:'今天'},{k:'over',l:'逾期'},{k:'week',l:'7 天内'},{k:'m1',l:'1月'},{k:'m2',l:'2月'},{k:'m3',l:'3月'},{k:'m4',l:'4月'}];
+  var GROUPS=[{k:'12',l:'12月 · 眼前收尾',m:12,y:2026},{k:'1',l:'1月 · 定年度盘子',m:1,y:2027},{k:'2',l:'2月 · 备新品',m:2,y:2027},{k:'3',l:'3月 · 入仓上架',m:3,y:2027},{k:'4',l:'4月 · 启动复盘',m:4,y:2027}];
+  var filter=(window.__atpTodoFilter||'all');
 
+  function loadState(){try{var j=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return (j&&typeof j==='object')?j:{}}catch(e){return {}}}
+  function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}}
+  var state=loadState();
+
+  function today0(){var d=new Date();d.setHours(0,0,0,0);return d}
+  function parseDate(str){var p=String(str).split('-').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1)}
+  function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+  window.__atpTodoMount=function(){
+    var host=document.getElementById('atp-todo-host');
+    if(!host||host.querySelector('.atp-todo'))return;
+    var now=today0(),todayStr=fmtDate(now);
+    var body=TASKS.map(function(t){return {t:t.t,n:t.n||'',d:t.d,date:parseDate(t.d),p:t.p||'blue',tag:t.tag||'主线',id:t.id}});
+    body.forEach(function(x){x.diff=Math.round((x.date-now)/86400000)});
+
+    var doneAll=TASKS.filter(function(t){return !!state[t.id]}).length;
+
+    function dueLabel(x){
+      if(x.done)return '已完成';
+      if(x.diff<0)return '已逾期 '+(-x.diff)+' 天';
+      if(x.diff===0)return '今天';
+      if(x.diff===1)return '明天';
+      return (x.date.getMonth()+1)+'月'+x.date.getDate()+'日 '+MON[x.date.getDay()];
+    }
+    function match(x){
+      if(filter==='today')return x.diff===0;
+      if(filter==='over')return x.diff<0;
+      if(filter==='week')return x.diff>=0&&x.diff<=7;
+      if(filter==='m1'||filter==='m2'||filter==='m3'||filter==='m4'){
+        var mm=Number(filter.slice(1));
+        return x.date.getFullYear()===2027&&(x.date.getMonth()+1)===mm;
+      }
+      return true;
+    }
+
+    host.innerHTML='<div class="v3box atp-todo">'
+      +'<div class="atp-todo-head"><h3>Funny · 待办清单</h3><span class="atp-todo-day" data-el="day"></span></div>'
+      +'<p class="atp-todo-sub">淡季收缩期，把眼前的事收掉，再按 1–4 月节奏往前排。</p>'
+      +'<div class="atp-todo-bar"><div class="atp-todo-fill" data-el="fill"></div></div>'
+      +'<div class="atp-todo-meta"><span data-el="count"></span><span>共 '+TASKS.length+' 条</span></div>'
+      +'<div class="atp-todo-tabs" role="tablist" aria-label="待办筛选"></div>'
+      +'<div data-el="list"></div>'
+      +'<p class="atp-todo-empty" data-el="empty">这个筛选下没有任务</p>'
+      +'<p class="atp-todo-foot">点一下勾掉 · 状态保存在这台电脑的浏览器里</p>'
+      +'</div>';
+
+    var root=host.querySelector('.atp-todo');
+    var elDay=root.querySelector('[data-el="day"]'),elFill=root.querySelector('[data-el="fill"]'),elCount=root.querySelector('[data-el="count"]'),elList=root.querySelector('[data-el="list"]'),elEmpty=root.querySelector('[data-el="empty"]'),elTabs=root.querySelector('.atp-todo-tabs');
+
+    elDay.textContent=(now.getMonth()+1)+'月'+now.getDate()+'日 '+MON[now.getDay()];
+
+    FILTERS.forEach(function(f){
+      var b=document.createElement('button');
+      b.type='button';b.className='atp-todo-tab'+(f.k===filter?' on':'');
+      b.dataset.filter=f.k;b.textContent=f.l;
+      b.setAttribute('aria-pressed',String(f.k===filter));
+      b.addEventListener('click',function(){filter=f.k;window.__atpTodoFilter=filter;paintTabs();draw()});
+      elTabs.appendChild(b);
+    });
+    function paintTabs(){Array.prototype.forEach.call(elTabs.querySelectorAll('.atp-todo-tab'),function(b){var on=b.dataset.filter===filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+
+    function draw(){
+      var done=0;body.forEach(function(x){x.done=!!state[x.id];if(x.done)done++});
+      elCount.textContent='已完成 '+done+' / '+TASKS.length;
+      elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';
+      var vis=body.filter(match);
+      elList.innerHTML='';
+      elEmpty.style.display=vis.length?'none':'block';
+      if(!vis.length)return;
+      if(filter==='all'){
+        GROUPS.forEach(function(g){
+          var rows=body.filter(function(x){return x.date.getFullYear()===g.y&&(x.date.getMonth()+1)===g.m});
+          if(!rows.length)return;
+          rows.sort(function(a,b){return a.date-b.date||a.id.localeCompare(b.id)});
+          var wrap=document.createElement('div');wrap.className='atp-todo-group';
+          var gt=document.createElement('div');gt.className='atp-todo-gt';gt.textContent=g.l;wrap.appendChild(gt);
+          var grid=document.createElement('div');grid.className='atp-todo-grid';
+          rows.forEach(function(x){grid.appendChild(item(x))});
+          wrap.appendChild(grid);elList.appendChild(wrap);
+        });
+      }else{
+        var rows=vis.slice().sort(function(a,b){return a.date-b.date||a.id.localeCompare(b.id)});
+        var wrap=document.createElement('div');wrap.className='atp-todo-group';
+        var gt=document.createElement('div');gt.className='atp-todo-gt';gt.textContent='共 '+rows.length+' 条';wrap.appendChild(gt);
+        var grid=document.createElement('div');grid.className='atp-todo-grid';
+        rows.forEach(function(x){grid.appendChild(item(x))});
+        wrap.appendChild(grid);elList.appendChild(wrap);
+      }
+    }
+    function item(x){
+      var div=document.createElement('div');
+      div.className='atp-todo-item'+(x.done?' is-done':'')+(!x.done&&x.diff<0?' is-over':'')+(!x.done&&x.diff===0?' is-today':'');
+      div.tabIndex=0;div.setAttribute('role','checkbox');div.setAttribute('aria-checked',String(!!x.done));
+      div.innerHTML='<span class="atp-todo-chk"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.7 9 10 3.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+        +'<span class="atp-todo-body"><span class="atp-todo-t"></span>'+(x.n?'<span class="atp-todo-n"></span>':'')+'</span>'
+        +'<span class="atp-todo-r"><span class="atp-todo-tag p-'+x.p+'"></span><span class="atp-todo-due"></span></span>';
+      div.querySelector('.atp-todo-t').textContent=x.t;
+      if(x.n)div.querySelector('.atp-todo-n').textContent=x.n;
+      div.querySelector('.atp-todo-tag').textContent=x.tag;
+      div.querySelector('.atp-todo-due').textContent=dueLabel(x);
+      function toggle(){state[x.id]=!state[x.id];saveState();draw()}
+      div.addEventListener('click',toggle);
+      div.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+      return div;
+    }
+
+    var ticks=setInterval(function(){
+      if(!document.body.contains(root)){clearInterval(ticks);return}
+      var n=today0();
+      if(fmtDate(n)!==todayStr){clearInterval(ticks);root.remove();window.__atpTodoMount&&window.__atpTodoMount()}
+    },60000);
+
+    draw();
+  };
+})();
 renderAll();
 if(window.__atpSignal)window.__atpSignal();
 (function(){const m=location.hash.slice(1);if(MODNAMES[m])goMod(m);})();
