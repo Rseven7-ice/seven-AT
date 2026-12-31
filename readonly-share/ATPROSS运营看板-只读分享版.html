@@ -1390,8 +1390,8 @@ table td{color:#3d5e74!important}
   .atp-signal{flex-direction:column;align-items:flex-start}
   .atp-signal .right{text-align:left}
 }
-/* ---- Funny 待办清单（经营总览底部） ---- */
-#mod-overview .atp-todo{margin-top:15px}
+/* ---- Funny 待办清单（独立 TO DO LIST 看板） ---- */
+#mod-todo .atp-todo{margin-top:0;padding:22px 24px}
 .atp-todo-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .atp-todo-head h3{margin:0;font-size:15px;font-weight:650;color:#18364f}
 .atp-todo-day{font-size:11px;color:#7890a2;white-space:nowrap}
@@ -1401,9 +1401,9 @@ table td{color:#3d5e74!important}
 .atp-todo-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 12px;font-size:11px;color:#7890a2}
 .atp-todo-meta b{color:#284a62;font-weight:650}
 .atp-todo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
-#mod-overview .atp-todo-tab{font-size:11.5px;padding:5px 11px;border-radius:999px!important;border:1px solid #dfe8f0!important;background:#fff!important;color:#557187!important;line-height:1.4;transition:border-color .15s,color .15s,background .15s}
-#mod-overview .atp-todo-tab:hover{border-color:#0e6fa8!important;color:#0e6fa8!important}
-#mod-overview .atp-todo-tab.on{background:#0e6fa8!important;border-color:#0e6fa8!important;color:#fff!important}
+#mod-todo .atp-todo-tab{font-size:11.5px;padding:5px 11px;border-radius:999px!important;border:1px solid #dfe8f0!important;background:#fff!important;color:#557187!important;line-height:1.4;transition:border-color .15s,color .15s,background .15s}
+#mod-todo .atp-todo-tab:hover{border-color:#0e6fa8!important;color:#0e6fa8!important}
+#mod-todo .atp-todo-tab.on{background:#0e6fa8!important;border-color:#0e6fa8!important;color:#fff!important}
 .atp-todo-group{margin:14px 0 0}
 .atp-todo-gt{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;color:#7890a2;letter-spacing:.2px;margin-bottom:8px}
 .atp-todo-gt:after{content:'';flex:1;height:1px;background:#e8f0f6}
@@ -2228,6 +2228,7 @@ input.ro-locked,textarea.ro-locked,select.ro-locked{
       <div data-page-node-id="1WbOFJmJke9EaDbcEKH4se" class="nav-label"><!--pnid:nWk9XXVIcI5my7hBhSrHhI-->总览</div>
       <div data-page-node-id="zSSbFCFGpcpcB8xmJMHzvy" class="nav-item active" data-mod="overview"><span data-page-node-id="DiXQmi1WnfdETqBvvQgFNO" class="ico"><svg data-page-node-id="XN1bFu8WF5RR7mNtclV7qB" aria-hidden="true" class="ic" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path data-page-node-id="OAitSMN6zcY7Ki53NJvFbL" d="M12 21a9 9 0 1 0-9-9"/><path data-page-node-id="6ySD2QXyGyeqY7owFgVe7p" d="m12 12 4-4"/></svg></span><!--pnid:0QE0euRiUje9vhKQgeCpHq-->经营总览</div>
       <div data-page-node-id="J1rWfh3LrVh2G0RIsffrFh" class="nav-item" data-mod="products"><span data-page-node-id="4xCWM5kKhdArZvF6HdNx1U" class="ico"><svg data-page-node-id="479JIsVjqb3hDjWhCAPnJ3" aria-hidden="true" class="ic" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path data-page-node-id="oLFs8Jc8AJbuWYkBpqExj0" d="m7.5 4.3 9 5.2v9L7.5 22l-4.5-2.6V6.9z"/><path data-page-node-id="NGVhFSX8oGhW9ZvV4MxILG" d="m3 6.9 4.5 2.6L12 6.9"/><path data-page-node-id="3B8yvsCjO5dMumDCX5fCvZ" d="M12 9.5V22"/></svg></span><!--pnid:TNiyzi9rOIEmPbrZfH98c9-->产品表 <span data-page-node-id="YrjhbCDQiyv20XVJbM4yXG" class="tag real"><!--pnid:986DMbO2N6cwoZXtLkvTN7-->飞书</span></div>
+      <div class="nav-item" data-mod="todo"><span class="ico"><svg aria-hidden="true" class="ic" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span>TO DO LIST</div>
       <div data-page-node-id="C7QMHfuobLINyQsNduYWYB" class="nav-label"><!--pnid:qm3u24ZX09v0Iy7HglXNoI-->供应链</div>
       <div data-page-node-id="bZ7fjHZrRYnOnH4ZOBvzMg" class="nav-item" data-mod="inventory"><span data-page-node-id="YWyJmG0kCVLHBWbfUjARRH" class="ico"><svg data-page-node-id="naoJgCn4gn8Q3ijE72ibiJ" aria-hidden="true" class="ic" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><path data-page-node-id="vnxRxzDjDsNikP5Lmb6ADV" d="m7.5 4.3 9 5.2v9L7.5 22l-4.5-2.6V6.9z"/><path data-page-node-id="W9buXfp9eox3g9e0sSnobQ" d="m3 6.9 4.5 2.6L12 6.9"/><path data-page-node-id="Z3J4Bae979eC98Wu7MCpRy" d="M12 9.5V22"/></svg></span><!--pnid:LdSDun6HOUmVIJPJE2JoKD-->库存动销 <span data-page-node-id="LHBEoSRjvqxLlb2LRuSwPt" class="tag real"><!--pnid:IoiAFlJG7ah09Zxds6tcqN-->实时</span></div>
       <div data-page-node-id="SAGE_NAV" class="nav-item" data-mod="stockage"><span data-page-node-id="SAGE_NAV_ICO" class="ico"><svg data-page-node-id="UOGxCvA1olNH8Yi2leIJ6D" aria-hidden="true" class="ic" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16"><rect data-page-node-id="gWgB7WiCqG9uwpvnYH94FA" height="16" rx="2" width="18" x="3" y="5"/><path data-page-node-id="yZcZPMCznuR3GBEZndTLr2" d="M8 3v4M16 3v4M3 10h18"/></svg></span><!--pnid:rzI7opZ5rsW7jalTQuMNUd-->库龄分析 <span data-page-node-id="SAGE_NAV_TAG" class="tag real"><!--pnid:KH7LkkoBVj5qZjEhGlN7Sn-->领星</span></div>
@@ -2290,6 +2291,12 @@ input.ro-locked,textarea.ro-locked,select.ro-locked{
 
       <!--pnid:HD8OpUNEZf5ZOnT043aqiS--><!-- ===== 经营总览 ===== -->
       <section data-page-node-id="xirjskiEqHDNB9J0cAFV00" class="module active" id="mod-overview"></section>
+
+      <!-- ===== TO DO LIST ===== -->
+      <section class="module" id="mod-todo">
+        <div class="sec-head"><h2>TO DO LIST</h2><span class="badge-real">本地任务</span><span class="desc">任务勾选状态保存在这台电脑的浏览器中</span></div>
+        <div id="atp-todo-host"></div>
+      </section>
 
       <section data-page-node-id="5QVaxOzt13x0w93N37F6Tf" class="module" id="mod-products">
         <div data-page-node-id="iiHqYXAcGG7mzzGTYTVqH0" class="pb-wrap">
@@ -3373,6 +3380,7 @@ pcLoadSaved();
 
 /* ================= NAV SWITCH ================= */
 const MODNAMES={overview:'经营总览',products:'产品表',inventory:'库存动销',stockage:'库龄分析',sales:'销售统计',competitor:'竞品动作',risk:'危险预警',ad:'广告投放',profit:'利润情况',product:'产品表现',weekly:'周会分析',profitdetail:'利润细分',tools:'小工具',profitcalc:'利润测算',storagefee:'仓储费测算',utilization:'仓储利用率',shipalert:'发货预警',cartwatch:'购物车监控'};
+MODNAMES.todo='TO DO LIST';
 function goMod(m){
   if(!MODNAMES[m]||!document.getElementById('mod-'+m))return;
   if(typeof window.dsbRender==='function')setTimeout(window.dsbRender,0);
@@ -3391,7 +3399,8 @@ function goMod(m){
   if(m==='storagefee')sfRender();if(m==='utilization'&&window.StorageUtilRender)StorageUtilRender();if(m==='ad'){v3Ads();var af=document.getElementById('ad-live-frame');if(af)af.src=((location.protocol==='http:'||location.protocol==='https:')?location.protocol+'//'+location.hostname+':43863':'http://127.0.0.1:43863')+'/atpross-ads/view?t='+Date.now();}if(m==='shipalert'&&window.ShipAlertRender)ShipAlertRender();
   if(m==='products')pbRender();if(m==='product'){if(window.__ppReady)window.__ppReady();}
   if(m==='profit'){PF_PROD_CACHE=null;pfRender();}
-  if(m==='overview'){if(window.__atpSignal)window.__atpSignal();if(window.__atpTodoMount)window.__atpTodoMount();}
+  if(m==='todo'&&window.__atpTodoMount)window.__atpTodoMount();
+  if(m==='overview'){if(window.__atpSignal)window.__atpSignal();}
 }
 document.getElementById('nav').addEventListener('click',e=>{
   const it=e.target.closest('.nav-item'); if(!it||it.classList.contains('disabled'))return;
@@ -3709,12 +3718,11 @@ function renderOverview(){
  <button class="v3warn" data-view="risk:low"><b>${low.length} 款可售不足 30 天</b><span>${urgent.length} 款不足 7 天　·　在途 ${stats.in_transit_total} 件</span></button></div></div>
  <div class="v3facts"><button data-view="sales"><span>近 7 日销售额 · CAD</span><b>${v3Fmt(DAILY.summary.total_amount,2)}</b><small>${DAILY.summary.total_volume} 件 · 日均 ${v3Fmt(DAILY.summary.total_volume/ds.length,2)} 件</small></button><button data-view="sales"><span>${day.slice(5)} 销量变化</span><b><em class="v3up">+${moves(inc)}</em>　<em class="v3down">${moves(dec)}</em></b><small>${inc.length} 款增长 · ${dec.length} 款下降</small></button><button data-view="ad"><span>近 7 日广告花费 · CAD</span><b>${v3Fmt(sp,2)}</b><small>ACOS ${sa?v3Fmt(sp/sa*100,2)+'%':'—'} · 至 ${ADS.meta.date_max.slice(5)}</small></button></div>
  <div class="v3box v3d-card" id="v3dinv"><div class="v3d-head"><div class="v3d-title"><h3>库存地形 · 3D</h3><span class="v3d-sub">柱高 = FBA 可售件数 · 颜色 = 库存风险</span></div><div class="v3d-legend"><span><i style="background:#1B8A5A"></i>健康</span><span><i style="background:#C98A16"></i>偏高</span><span><i style="background:#8B95A1"></i>积压</span><span><i style="background:#D94A3D"></i>低库存</span><span><i style="background:#EDF1F5"></i>无销量</span></div></div><div class="v3d-stage" id="v3d-stage"><canvas id="v3d-canvas" tabindex="0" aria-label="3D 库存地形：拖动旋转、滚轮缩放、点击柱子查看 SKU"></canvas><div class="v3d-tip" id="v3d-tip"></div><div class="v3d-hint" id="v3d-hint">拖动旋转 · 滚轮缩放 · 点击柱子定位 SKU</div></div></div>
- <div class="v3box" id="v3leaders"></div>
- <div id="atp-todo-host"></div>`;
+  <div class="v3box" id="v3leaders"></div>`;
  box.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>v3Go(b.dataset.view));
  $('v3motion').onclick=()=>{const next=!document.documentElement.classList.contains('v3still');v3Write('.motion',next);document.documentElement.classList.toggle('v3still',next);$('v3motion').textContent='动效 · '+(next?'关':'开');$('v3motion').setAttribute('aria-pressed',String(!next))};
  box.querySelectorAll('[data-num]').forEach((el,i)=>{const value=kpis[i][2].at(-1),prev=v3Prev[i];v3Prev[i]=value;if(prev==null||prev===value||still)return;el.parentElement.classList.add('v3pulse');const start=performance.now();function tick(t){const x=Math.max(0,Math.min(1,(t-start)/600));el.textContent=v3Fmt(prev+(value-prev)*(1-(1-x)**3),i?0:2);if(x<1&&el.isConnected)requestAnimationFrame(tick)}requestAnimationFrame(tick)});
- v3Chart($('v3trend'),v3Days);v3Sku($('v3leaders'),DAILY,true);requestAnimationFrame(function(){if(window.__V3D_MOUNT__)window.__V3D_MOUNT__();});if(window.__atpTodoMount)window.__atpTodoMount();
+ v3Chart($('v3trend'),v3Days);v3Sku($('v3leaders'),DAILY,true);requestAnimationFrame(function(){if(window.__V3D_MOUNT__)window.__V3D_MOUNT__();});
 }
 function v3Sales(){const el=$('sale-trend');el.previousElementSibling.hidden=true;el.previousElementSibling.previousElementSibling.hidden=true;v3Chart(el,v3Days);let list=$('v3list');if(!list){list=document.createElement('div');list.id='v3list';list.className='v3box';list.style.marginBottom='16px';el.parentElement.after(list)}v3Sku(list,DAILY,false)}
 function v3Attach(){caCount();v3Stock(v3History);v3Ads();const live=document.querySelector('.topbar .live');if(live)live.textContent=location.protocol==='file:'?'本地快照':'本机数据';}
@@ -7500,7 +7508,7 @@ window.__atpSignal=function(){
 (function(){var box=document.getElementById('mod-overview');if(!box)return;new MutationObserver(function(){if(!box.querySelector('.atp-signal'))window.__atpSignal();}).observe(box,{childList:true});})();
 
 /* ============================================================
-   Funny 待办清单 — 挂在「经营总览」底部
+   Funny 待办清单 — 独立「TO DO LIST」看板
    状态存 localStorage（atp_todo_state_v1），可按日期筛选；
    renderOverview() 每次重绘后用 __atpTodoMount() 重新挂载。
    ============================================================ */
