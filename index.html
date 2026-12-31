@@ -1388,6 +1388,38 @@ table td{color:#3d5e74!important}
 .atp-todo-item.is-over .atp-todo-due{color:#d94a3d;font-weight:600}
 .atp-todo-empty{display:none;text-align:center;font-size:11.5px;color:#7890a2;padding:18px 0}
 .atp-todo-foot{margin:12px 0 0;font-size:10.5px;color:#93a7b7;text-align:center}
+/* 本周节奏条 */
+.atp-todo-week{margin:13px 0 2px;padding:11px 12px 12px;border:1px solid #dfeaf2;border-radius:14px;background:linear-gradient(135deg,#f8fbfd,#f2f8fc)}
+.atp-todo-week-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.atp-todo-week-title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;color:#23465e}
+.atp-todo-week-title i{flex:none;width:7px;height:7px;border-radius:50%;background:#2390c5;box-shadow:0 0 0 3px rgba(35,144,197,.12)}
+.atp-todo-week-hint{font-size:10.5px;color:#7d97a9}
+.atp-todo-week-nav{display:flex;align-items:center;gap:3px;margin-left:auto}
+#mod-todo .atp-todo-week-btn{width:23px;height:23px;padding:0;border:1px solid #d9e7f0!important;border-radius:8px!important;background:#fff!important;color:#668398!important;font-size:14px;line-height:1}
+#mod-todo .atp-todo-week-btn:hover{border-color:#2390c5!important;color:#167ba9!important}
+.atp-todo-week-today{margin-left:3px;padding:0 2px;border:none;background:none;color:#167ba9;font-size:10.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.atp-todo-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+#mod-todo .atp-todo-week-day{position:relative;display:flex;flex-direction:column;min-width:0;min-height:118px;padding:8px 8px 7px;border:1px solid #e1ebf2!important;border-radius:11px!important;background:#fff!important;color:#456277!important;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+#mod-todo .atp-todo-week-day:hover{border-color:#b8d8ea!important;box-shadow:0 4px 12px rgba(19,62,92,.07)}
+#mod-todo .atp-todo-week-day.is-empty{background:#fbfdfe!important}
+#mod-todo .atp-todo-week-day.is-today{border-color:#7dbde0!important;background:#f4fbfe!important;box-shadow:inset 0 0 0 1px rgba(35,144,197,.12)}
+#mod-todo .atp-todo-week-day.on{border-color:#0e6fa8!important;box-shadow:inset 0 0 0 1px rgba(14,111,168,.28),0 4px 12px rgba(14,111,168,.10)}
+.atp-todo-week-top{display:flex;align-items:baseline;justify-content:space-between;gap:3px;padding-bottom:5px;border-bottom:1px solid #edf3f7}
+.atp-todo-week-wd{font-size:11px;font-weight:650;color:#395a71}
+.atp-todo-week-day.is-today .atp-todo-week-wd{color:#0e6fa8}
+.atp-todo-week-date{font-size:10px;color:#8aa0b0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.atp-todo-week-count{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:9.5px;color:#8aa0b0}
+.atp-todo-week-count b{font-size:10px;font-weight:650;color:#53768d}
+.atp-todo-week-day.is-today .atp-todo-week-count b{color:#0e6fa8}
+.atp-todo-week-list{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:0}
+.atp-todo-week-task{position:relative;display:block;min-width:0;padding-left:8px;font-size:10px;line-height:1.35;color:#35566d;word-break:break-word;cursor:pointer}
+.atp-todo-week-task:before{content:'';position:absolute;left:0;top:4px;width:4px;height:4px;border-radius:50%;background:#a9c2d5}
+.atp-todo-week-task.is-p-high:before{background:#df5d50}
+.atp-todo-week-task.is-p-mid:before{background:#dfa32b}
+.atp-todo-week-task.is-done{color:#99abb8;text-decoration:line-through}
+.atp-todo-week-more{margin-top:1px;padding:0;border:none;background:none;font-size:9.5px;color:#7d97a9;text-align:left;cursor:pointer}
+.atp-todo-week-more:hover{color:#0e6fa8}
+.atp-todo-week-empty{display:block;margin-top:7px;font-size:10px;color:#a6b8c5}
 /* 长期注意栏 */
 .atp-todo-keep{margin:14px 0 2px;padding:13px 15px 12px;border:1px solid #f0e0bd;border-radius:14px;background:linear-gradient(180deg,#fffdf8,#fffaf0)}
 .atp-todo-keep-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
@@ -1408,7 +1440,7 @@ table td{color:#3d5e74!important}
 .atp-todo-keep-when{flex:none;font-size:9.5px;color:#b39a5f;white-space:nowrap;margin-top:1px}
 .atp-todo-keep-reset{margin-top:9px;padding:0;border:none;background:none;font-size:10.5px;color:#8a7a55;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .atp-todo-keep-reset:hover{color:#a8761c}
-@media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}.atp-todo-keep-list{grid-template-columns:minmax(0,1fr)}}</style>
+@media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}.atp-todo-keep-list{grid-template-columns:minmax(0,1fr)}.atp-todo-week-days{display:flex;overflow-x:auto;padding-bottom:2px}.atp-todo-week-day{flex:0 0 112px}}</style>
 
 <!-- ATPROSS MOTION LAYER (oil-motion-effect) -->
 <style id="atpross-motion-layer">
@@ -7520,6 +7552,10 @@ window.__atpSignal=function(){
   function parseDate(str){var p=String(str).split('-').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1)}
   function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
+  function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x}
+  function weekStart(d){return addDays(d,-((d.getDay()+6)%7))}
+  function shortDate(d){return (d.getMonth()+1)+'/'+d.getDate()}
+  function weekTitle(d,e){var same=d.getFullYear()===e.getFullYear();var a=(same?'':'')+(d.getMonth()+1)+'月'+d.getDate()+'日';var b=(same?'':e.getFullYear()+'年')+(e.getMonth()+1)+'月'+e.getDate()+'日';return a+' – '+b}
   window.__atpTodoMount=function(){
     var host=document.getElementById('atp-todo-host');
     if(!host||host.querySelector('.atp-todo'))return;
@@ -7538,6 +7574,7 @@ window.__atpSignal=function(){
     }
     function match(x){
       if(filter==='keep')return false;
+      if(filter==='day')return !!pickedDay&&fmtDate(x.date)===pickedDay;
       if(filter==='today')return x.diff===0;
       if(filter==='over')return x.diff<0;
       if(filter==='week')return x.diff>=0&&x.diff<=7;
@@ -7554,6 +7591,12 @@ window.__atpSignal=function(){
       +'<div class="atp-todo-bar"><div class="atp-todo-fill" data-el="fill"></div></div>'
       +'<div class="atp-todo-meta"><span data-el="count"></span><span>'+TASKS.length+' 条排期 · '+KEEP.length+' 条长期</span></div>'
       +'<div class="atp-todo-tabs" role="tablist" aria-label="待办筛选"></div>'
+      +'<div class="atp-todo-week" data-el="week">'
+      +'<div class="atp-todo-week-head"><span class="atp-todo-week-title"><i></i><span data-el="weektitle"></span></span>'
+      +'<span class="atp-todo-week-hint"><span data-el="weekhint">本周节奏</span> · 点日期看当天</span>'
+      +'<span class="atp-todo-week-nav"><button type="button" class="atp-todo-week-btn" data-el="weekswitch" aria-label="查看本周" title="回到本周">↺</button><button type="button" class="atp-todo-week-btn" data-el="weekprev" aria-label="上一周" title="上一周">‹</button><button type="button" class="atp-todo-week-btn" data-el="weeknext" aria-label="下一周" title="下一周">›</button></span></div>'
+      +'<div class="atp-todo-week-days" data-el="weekdays"></div>'
+      +'</div>'
       +'<div data-el="list"></div>'
       +'<p class="atp-todo-empty" data-el="empty">这个筛选下没有任务</p>'
       +'<div class="atp-todo-keep" data-el="keep" hidden>'
@@ -7566,6 +7609,8 @@ window.__atpSignal=function(){
 
     var root=host.querySelector('.atp-todo');
     var elDay=root.querySelector('[data-el="day"]'),elFill=root.querySelector('[data-el="fill"]'),elCount=root.querySelector('[data-el="count"]'),elList=root.querySelector('[data-el="list"]'),elEmpty=root.querySelector('[data-el="empty"]'),elTabs=root.querySelector('.atp-todo-tabs'),elKeep=root.querySelector('[data-el="keep"]'),elKeepList=root.querySelector('[data-el="keeplist"]'),elKeepReset=root.querySelector('[data-el="keepreset"]');
+    var elWeekTitle=root.querySelector('[data-el="weektitle"]'),elWeekHint=root.querySelector('[data-el="weekhint"]'),elWeekDays=root.querySelector('[data-el="weekdays"]'),elWeekPrev=root.querySelector('[data-el="weekprev"]'),elWeekNext=root.querySelector('[data-el="weeknext"]'),elWeekSwitch=root.querySelector('[data-el="weekswitch"]');
+    var weekAnchor=weekStart(now),pickedDay='';
 
     elDay.textContent=(now.getMonth()+1)+'月'+now.getDate()+'日 '+MON[now.getDay()];
 
@@ -7574,7 +7619,7 @@ window.__atpSignal=function(){
       b.type='button';b.className='atp-todo-tab'+(f.k===filter?' on':'');
       b.dataset.filter=f.k;b.textContent=f.l;
       b.setAttribute('aria-pressed',String(f.k===filter));
-      b.addEventListener('click',function(){filter=f.k;window.__atpTodoFilter=filter;paintTabs();draw()});
+      b.addEventListener('click',function(){pickedDay='';filter=f.k;window.__atpTodoFilter=filter;paintTabs();draw()});
       elTabs.appendChild(b);
     });
     function paintTabs(){Array.prototype.forEach.call(elTabs.querySelectorAll('.atp-todo-tab'),function(b){var on=b.dataset.filter===filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
@@ -7605,17 +7650,97 @@ window.__atpSignal=function(){
       saveKeep();drawKeep();draw();
     });
 
+    function setFilter(k){
+      filter=k;window.__atpTodoFilter=filter;
+      paintTabs();
+    }
+    function pickWeekDay(day){pickedDay=day;filter='day';window.__atpTodoFilter=filter;paintTabs();draw()}
+    elWeekPrev.addEventListener('click',function(){weekAnchor=addDays(weekAnchor,-7);pickedDay='';if(filter==='day')filter='all';paintTabs();draw()});
+    elWeekNext.addEventListener('click',function(){weekAnchor=addDays(weekAnchor,7);pickedDay='';if(filter==='day')filter='all';paintTabs();draw()});
+    elWeekSwitch.addEventListener('click',function(){weekAnchor=weekStart(now);pickedDay='';if(filter==='day')filter='all';paintTabs();draw()});
+
+    function drawWeek(){
+      var end=addDays(weekAnchor,6);
+      elWeekTitle.textContent=weekTitle(weekAnchor,end);
+      elWeekHint.textContent=(fmtDate(weekAnchor)===fmtDate(weekStart(now)))?'本周节奏':'这周安排';
+      elWeekSwitch.style.display=(fmtDate(weekAnchor)===fmtDate(weekStart(now)))?'none':'';
+      elWeekDays.innerHTML='';
+      for(var i=0;i<7;i++){
+        var day=addDays(weekAnchor,i),key=fmtDate(day);
+        var rows=body.filter(function(x){return fmtDate(x.date)===key});
+        rows.sort(function(a,b){
+          var pa=a.p==='high'?0:a.p==='mid'?1:2,pb=b.p==='high'?0:b.p==='mid'?1:2;
+          return pa-pb||a.id.localeCompare(b.id);
+        });
+        var cell=document.createElement('div');
+        cell.className='atp-todo-week-day'+(key===todayStr?' is-today':'')+(pickedDay===key?' on':'')+(!rows.length?' is-empty':'');
+        cell.dataset.day=key;cell.tabIndex=0;cell.setAttribute('role','button');cell.setAttribute('aria-label',key+' '+rows.length+' 项待办，点开当天清单');
+        var top=document.createElement('span');top.className='atp-todo-week-top';
+        var wd=document.createElement('span');wd.className='atp-todo-week-wd';wd.textContent=MON[day.getDay()];
+        var dt=document.createElement('span');dt.className='atp-todo-week-date';dt.textContent=shortDate(day);
+        top.appendChild(wd);top.appendChild(dt);cell.appendChild(top);
+        var cnt=document.createElement('span');cnt.className='atp-todo-week-count';
+        if(rows.length){
+          var left=rows.length-rows.filter(function(x){return x.done}).length;
+          var b=document.createElement('b');b.textContent=String(left);cnt.appendChild(b);
+          cnt.appendChild(document.createTextNode(left===rows.length?' 项':' 未完成 · 共 '+rows.length+' 项'));
+        }else cnt.textContent='空闲';
+        cell.appendChild(cnt);
+        if(!rows.length){
+          var e=document.createElement('span');e.className='atp-todo-week-empty';e.textContent='留白';cell.appendChild(e);
+        }else{
+          var list=document.createElement('span');list.className='atp-todo-week-list';
+          var show=2;
+          rows.slice(0,show).forEach(function(x){
+            var t=document.createElement('span');t.className='atp-todo-week-task is-p-'+(x.p||'blue')+(x.done?' is-done':'');
+            t.textContent=x.t;t.title=x.t+' · 点一下勾掉 / 取消';
+            t.tabIndex=0;t.setAttribute('role','checkbox');t.setAttribute('aria-checked',String(!!x.done));
+            var toggleWeek=(function(id){return function(ev){ev.stopPropagation();state[id]=!state[id];saveState();draw()}})(x.id);
+            t.addEventListener('click',toggleWeek);
+            t.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();toggleWeek(ev)}});
+            list.appendChild(t);
+          });
+          if(rows.length>show){
+            var more=document.createElement('button');more.type='button';more.className='atp-todo-week-more';more.textContent='+ '+(rows.length-show)+' 项';
+            more.addEventListener('click',function(ev){ev.stopPropagation();pickWeekDay(this.closest('.atp-todo-week-day').dataset.day)});
+            list.appendChild(more);
+          }
+          cell.appendChild(list);
+        }
+        cell.addEventListener('click',function(){pickWeekDay(this.dataset.day)});
+        cell.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();pickWeekDay(this.dataset.day)}});
+        elWeekDays.appendChild(cell);
+      }
+    }
+
     function draw(){
       var done=0;body.forEach(function(x){x.done=!!state[x.id];if(x.done)done++});
       if(filter==='keep'){var kd=0;KEEP.forEach(function(k){if(keepState[k.id])kd++});elCount.textContent='长期注意 已勾 '+kd+' / '+KEEP.length;elFill.style.width=(KEEP.length?Math.round(kd/KEEP.length*100):0)+'%';}
+      else if(filter==='day'){
+        var dnow=pickedDay?parseDate(pickedDay):now,dd=0;
+        body.forEach(function(x){if(fmtDate(x.date)===fmtDate(dnow)&&!x.done)dd++});
+        elCount.textContent=(dnow.getMonth()+1)+'月'+dnow.getDate()+'日 '+MON[dnow.getDay()]+' · 还剩 '+dd+' 项';
+        elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';
+      }
       else{elCount.textContent='已完成 '+done+' / '+TASKS.length;elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';}
       var showKeep=(filter==='all'||filter==='keep');
       elKeep.hidden=!showKeep;
+      drawWeek();
       var vis=body.filter(match);
       elList.innerHTML='';
       elEmpty.style.display=(!vis.length&&!showKeep)?'block':'none';
+      elEmpty.textContent=(filter==='day')?'这天没有排待办，留个空白':(filter==='keep'?'':'这个筛选下没有任务');
       if(!vis.length)return;
-      if(filter==='all'){
+      if(filter==='day'){
+        var dnow2=pickedDay?parseDate(pickedDay):now;
+        var rows=vis.slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)||a.id.localeCompare(b.id)});
+        var wrap=document.createElement('div');wrap.className='atp-todo-group';
+        var gt=document.createElement('div');gt.className='atp-todo-gt';gt.textContent=(dnow2.getMonth()+1)+'月'+dnow2.getDate()+'日 '+MON[dnow2.getDay()]+' · 当天待办';
+        wrap.appendChild(gt);
+        var grid=document.createElement('div');grid.className='atp-todo-grid';
+        rows.forEach(function(x){grid.appendChild(item(x))});
+        wrap.appendChild(grid);elList.appendChild(wrap);
+      }else if(filter==='all'){
         GROUPS.forEach(function(g){
           var rows=body.filter(function(x){return x.date.getFullYear()===g.y&&(x.date.getMonth()+1)===g.m});
           if(!rows.length)return;
