@@ -189,9 +189,9 @@ function buildView(data) {
     #mod-cartwatch .cw-tools button{border:1px solid #d1e0ec;background:#f9fcff;border-radius:7px;padding:6px 10px;color:#294d6c;font:inherit;font-size:12px;cursor:pointer;min-height:32px}
     #mod-cartwatch .cw-tools button[aria-pressed="true"]{background:#0d4d7a;border-color:#0d4d7a;color:#fff}
     #mod-cartwatch .cw-table-wrap{overflow:auto;border:1px solid #e0eaf3;border-radius:9px;max-width:100%;max-height:620px}
-    #mod-cartwatch table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:900px;font-size:12px}
-    #mod-cartwatch th{position:sticky;top:0;z-index:1;background:#f0f6fb;text-align:left;padding:8px 9px;color:#3c5872;font-size:11.5px;white-space:nowrap}
-    #mod-cartwatch td{border-top:1px solid #e8eff5;padding:8px 9px;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+    #mod-cartwatch table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:12px}
+    #mod-cartwatch th{position:sticky;top:0;z-index:1;background:#f0f6fb;text-align:left!important;padding:8px 9px;color:#3c5872;font-size:11.5px;white-space:nowrap}
+    #mod-cartwatch td{border-top:1px solid #e8eff5;padding:8px 9px;vertical-align:top;line-height:1.45;overflow-wrap:anywhere;text-align:left!important}
     #mod-cartwatch td small{display:block;color:#6a8197;font-size:11px;margin-top:3px}
     #mod-cartwatch .cw-obj b{display:block}
     #mod-cartwatch .cw-obj code{font-size:10.5px;color:#6b8196;background:#f2f7fb;padding:1px 4px;border-radius:4px}
@@ -249,7 +249,7 @@ function buildView(data) {
     html += '</div><div class="cw-note" style="margin-top:11px"><b>数据源：</b>Amazon.ca 前台　<b>固定邮编：</b>' + esc(POSTAL_CODE) + '　<b>本次检查：</b>' + esc(isoTime(last && last.checked_at)) + '　<b>状态：</b>' + esc(lastState) + (last && last.failures && last.failures.length ? '（' + last.failures.length + ' 个 ASIN 待确认）' : '') + '<br>只有成功确认邮编、页面和 Buy Box 的 Amazon.ca 样本才参与连续比较；验证码、超时、解析失败或邮编错误一律标为待确认，不触发疑似掉购物车。第一条成功样本只建立基线。</div></section>';
     html += '<section class="cw-panel"><div class="cw-panel-head"><div><h3>价格形态与变化</h3><div class="cw-sub">最近成功样本日期 ' + esc(successDate) + '；与上一条成功 Amazon.ca 样本比较</div></div><span class="cw-muted">成功样本日 ' + view.dataDates.length + ' 个</span></div><div class="cw-tools" role="group" aria-label="按状态筛选">';
     FILTERS.forEach(function (f) { html += '<button type="button" data-cw-filter="' + f[0] + '" aria-pressed="' + (f[0] === 'all' ? 'true' : 'false') + '">' + f[1] + (f[0] === 'all' ? ' ' + view.counts.total : ' ' + (view.counts[f[0]] || 0)) + '</button>'; });
-    html += '</div><div class="cw-table-wrap"><table><colgroup><col style="width:19%"><col style="width:13%"><col style="width:18%"><col style="width:14%"><col style="width:36%"></colgroup><thead><tr><th>SKU / ASIN</th><th>状态 / 巡检</th><th>价格形态</th><th>Buy Box / 库存</th><th>变化 / 判断</th></tr></thead><tbody>';
+    html += '</div><div class="cw-table-wrap"><table><colgroup><col style="width:20%"><col style="width:15%"><col style="width:18%"><col style="width:14%"><col style="width:33%"></colgroup><thead><tr><th>SKU / ASIN</th><th>状态 / 巡检</th><th>价格形态</th><th>Buy Box / 库存</th><th>变化 / 判断</th></tr></thead><tbody>';
     view.rows.forEach(function (row) {
       var r = row.result, p = r.current ? r.current.priceDistribution : null;
       var c = r.current || null;
@@ -291,7 +291,7 @@ function buildView(data) {
         else if (!visibleRows && tbody) {
           emptyRow = document.createElement('tr');
           emptyRow.setAttribute('data-cw-empty', '');
-          emptyRow.innerHTML = '<td colspan="8"><div class="cw-empty"></div></td>';
+          emptyRow.innerHTML = '<td colspan="5"><div class="cw-empty"></div></td>';
           emptyRow.firstChild.firstChild.textContent = '\u5f53\u524d\u7b5b\u9009\u4e0b\u6682\u65e0\u8bb0\u5f55';
           tbody.appendChild(emptyRow);
         }
@@ -302,3 +302,5 @@ function buildView(data) {
   global.CartWatchRender = render;
   if (typeof module !== 'undefined' && module.exports) module.exports = global.CartWatch;
 })(typeof window !== 'undefined' ? window : globalThis);
+
+
