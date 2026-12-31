@@ -1432,7 +1432,27 @@ table td{color:#3d5e74!important}
 .atp-todo-item.is-over .atp-todo-due{color:#d94a3d;font-weight:600}
 .atp-todo-empty{display:none;text-align:center;font-size:11.5px;color:#7890a2;padding:18px 0}
 .atp-todo-foot{margin:12px 0 0;font-size:10.5px;color:#93a7b7;text-align:center}
-@media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}}</style>
+/* 长期注意栏 */
+.atp-todo-keep{margin:14px 0 2px;padding:13px 15px 12px;border:1px solid #f0e0bd;border-radius:14px;background:linear-gradient(180deg,#fffdf8,#fffaf0)}
+.atp-todo-keep-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.atp-todo-keep-title{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;color:#8a6416}
+.atp-todo-keep-title i{flex:none;width:7px;height:7px;border-radius:50%;background:#dfa32b}
+.atp-todo-keep-hint{font-size:10.5px;color:#a8966c}
+.atp-todo-keep-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.atp-todo-keep-item{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid #f1e4c8;border-radius:10px;background:#fff;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s}
+.atp-todo-keep-item:hover{border-color:#e2c68c;box-shadow:0 4px 12px rgba(120,90,20,.07)}
+.atp-todo-keep-item:focus-visible{outline:3px solid #c99a2a;outline-offset:2px}
+.atp-todo-keep-item .atp-todo-chk{border-color:#e0cd9f}
+.atp-todo-keep-item.is-done{opacity:.58;background:#faf7ee}
+.atp-todo-keep-item.is-done .atp-todo-keep-t{text-decoration:line-through}
+.atp-todo-keep-item.is-done .atp-todo-chk{background:#ab842a;border-color:#ab842a}
+.atp-todo-keep-item.is-done .atp-todo-chk svg{opacity:1}
+.atp-todo-keep-t{display:block;font-size:12px;font-weight:550;color:#4a3b16;line-height:1.45;word-break:break-word}
+.atp-todo-keep-n{display:block;font-size:10.5px;color:#9a8a63;line-height:1.45;margin-top:2px;word-break:break-word}
+.atp-todo-keep-when{flex:none;font-size:9.5px;color:#b39a5f;white-space:nowrap;margin-top:1px}
+.atp-todo-keep-reset{margin-top:9px;padding:0;border:none;background:none;font-size:10.5px;color:#8a7a55;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.atp-todo-keep-reset:hover{color:#a8761c}
+@media (max-width:900px){.atp-todo-grid{grid-template-columns:minmax(0,1fr)}.atp-todo-keep-list{grid-template-columns:minmax(0,1fr)}}</style>
 
 <!-- ATPROSS MOTION LAYER (oil-motion-effect) -->
 <style id="atpross-motion-layer">
@@ -7542,13 +7562,27 @@ window.__atpSignal=function(){
     {id:'launch-month-review',t:'4 月复盘，排 5–8 月旺季准备计划',n:'定下一阶段备货、广告和活动节奏',d:'2027-04-28',p:'blue',tag:'主线'}
   ];
   var MON=['周日','周一','周二','周三','周四','周五','周六'];
-  var FILTERS=[{k:'all',l:'全部'},{k:'today',l:'今天'},{k:'over',l:'逾期'},{k:'week',l:'7 天内'},{k:'m1',l:'1月'},{k:'m2',l:'2月'},{k:'m3',l:'3月'},{k:'m4',l:'4月'}];
+  var FILTERS=[{k:'all',l:'全部'},{k:'today',l:'今天'},{k:'over',l:'逾期'},{k:'week',l:'7 天内'},{k:'m1',l:'1月'},{k:'m2',l:'2月'},{k:'m3',l:'3月'},{k:'m4',l:'4月'},{k:'keep',l:'长期注意'}];
   var GROUPS=[{k:'12',l:'12月 · 眼前收尾',m:12,y:2026},{k:'1',l:'1月 · 定年度盘子',m:1,y:2027},{k:'2',l:'2月 · 备新品',m:2,y:2027},{k:'3',l:'3月 · 入仓上架',m:3,y:2027},{k:'4',l:'4月 · 启动复盘',m:4,y:2027}];
+  /* 长期注意：不排日期，反复适用，想到了就回来过一遍 */
+  var KEEP_KEY=STORE_KEY+'_keep';
+  var KEEP=[
+    {id:'keep-green',t:'上架前把「绿标」一起传上去',n:'气候友好认证和 Listing 同步走，别等链接跑起来才补',w:'上架时'},
+    {id:'keep-sipp',t:'包装按 SIPP 要求做，上架前传好',n:'自带包装出货，包装尺寸、重量和 FBA 口径对一遍',w:'上架时'},
+    {id:'keep-insert',t:'说明书 / 吊牌 / 保修卡跟着货走',n:'少配件容易被判不完整，也吃差评',w:'每次发货'},
+    {id:'keep-brand',t:'标题、五点、搜索词里别夹别人品牌词',n:'参考竞品时最容易顺手抄进去',w:'改 Listing'},
+    {id:'keep-size',t:'尺寸表、承重、配件图和实物一致',n:'退换货和差评大多出在这',w:'改 Listing'},
+    {id:'keep-compliance',t:'每季度过一遍类目合规、认证有效期和包装变更',n:'桨板标准会更新，换包装、换供应商也要同步改',w:'每季度'},
+    {id:'keep-price',t:'每周扫一眼竞品价格带和自家利润',n:'淡季也别让价格悄悄跑偏',w:'每周'}
+  ];
   var filter=(window.__atpTodoFilter||'all');
 
   function loadState(){try{var j=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return (j&&typeof j==='object')?j:{}}catch(e){return {}}}
   function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}}
   var state=loadState();
+  function loadKeep(){try{var j=JSON.parse(localStorage.getItem(KEEP_KEY)||'{}');return (j&&typeof j==='object')?j:{}}catch(e){return {}}}
+  function saveKeep(){try{localStorage.setItem(KEEP_KEY,JSON.stringify(keepState))}catch(e){}}
+  var keepState=loadKeep();
 
   function today0(){var d=new Date();d.setHours(0,0,0,0);return d}
   function parseDate(str){var p=String(str).split('-').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1)}
@@ -7571,6 +7605,7 @@ window.__atpSignal=function(){
       return (x.date.getMonth()+1)+'月'+x.date.getDate()+'日 '+MON[x.date.getDay()];
     }
     function match(x){
+      if(filter==='keep')return false;
       if(filter==='today')return x.diff===0;
       if(filter==='over')return x.diff<0;
       if(filter==='week')return x.diff>=0&&x.diff<=7;
@@ -7583,17 +7618,22 @@ window.__atpSignal=function(){
 
     host.innerHTML='<div class="v3box atp-todo">'
       +'<div class="atp-todo-head"><h3>Funny · 待办清单</h3><span class="atp-todo-day" data-el="day"></span></div>'
-      +'<p class="atp-todo-sub">淡季收缩期，把眼前的事收掉，再按 1–4 月节奏往前排。</p>'
+      +'<p class="atp-todo-sub">淡季收缩期，把眼前的事收掉，再按 1–4 月节奏往前排；下面那一栏是一直要盯的。</p>'
       +'<div class="atp-todo-bar"><div class="atp-todo-fill" data-el="fill"></div></div>'
-      +'<div class="atp-todo-meta"><span data-el="count"></span><span>共 '+TASKS.length+' 条</span></div>'
+      +'<div class="atp-todo-meta"><span data-el="count"></span><span>'+TASKS.length+' 条排期 · '+KEEP.length+' 条长期</span></div>'
       +'<div class="atp-todo-tabs" role="tablist" aria-label="待办筛选"></div>'
       +'<div data-el="list"></div>'
       +'<p class="atp-todo-empty" data-el="empty">这个筛选下没有任务</p>'
+      +'<div class="atp-todo-keep" data-el="keep" hidden>'
+      +'<div class="atp-todo-keep-head"><span class="atp-todo-keep-title"><i></i>长期注意 · 不排日期</span><span class="atp-todo-keep-hint">上架 / 发货 / 改 Listing 的时候过一遍</span></div>'
+      +'<div class="atp-todo-keep-list" data-el="keeplist"></div>'
+      +'<button type="button" class="atp-todo-keep-reset" data-el="keepreset">清掉已勾选的，重新来一遍</button>'
+      +'</div>'
       +'<p class="atp-todo-foot">点一下勾掉 · 状态保存在这台电脑的浏览器里</p>'
       +'</div>';
 
     var root=host.querySelector('.atp-todo');
-    var elDay=root.querySelector('[data-el="day"]'),elFill=root.querySelector('[data-el="fill"]'),elCount=root.querySelector('[data-el="count"]'),elList=root.querySelector('[data-el="list"]'),elEmpty=root.querySelector('[data-el="empty"]'),elTabs=root.querySelector('.atp-todo-tabs');
+    var elDay=root.querySelector('[data-el="day"]'),elFill=root.querySelector('[data-el="fill"]'),elCount=root.querySelector('[data-el="count"]'),elList=root.querySelector('[data-el="list"]'),elEmpty=root.querySelector('[data-el="empty"]'),elTabs=root.querySelector('.atp-todo-tabs'),elKeep=root.querySelector('[data-el="keep"]'),elKeepList=root.querySelector('[data-el="keeplist"]'),elKeepReset=root.querySelector('[data-el="keepreset"]');
 
     elDay.textContent=(now.getMonth()+1)+'月'+now.getDate()+'日 '+MON[now.getDay()];
 
@@ -7607,13 +7647,41 @@ window.__atpSignal=function(){
     });
     function paintTabs(){Array.prototype.forEach.call(elTabs.querySelectorAll('.atp-todo-tab'),function(b){var on=b.dataset.filter===filter;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
 
+    function drawKeep(){
+      elKeepList.innerHTML='';
+      var done=0;
+      KEEP.forEach(function(k){
+        var d=!!keepState[k.id]; if(d)done++;
+        var div=document.createElement('div');
+        div.className='atp-todo-keep-item'+(d?' is-done':'');
+        div.tabIndex=0;div.setAttribute('role','checkbox');div.setAttribute('aria-checked',String(d));
+        div.innerHTML='<span class="atp-todo-chk"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.7 9 10 3.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+          +'<span class="atp-todo-body"><span class="atp-todo-keep-t"></span>'+(k.n?'<span class="atp-todo-keep-n"></span>':'')+'</span>'
+          +'<span class="atp-todo-keep-when"></span>';
+        div.querySelector('.atp-todo-keep-t').textContent=k.t;
+        if(k.n)div.querySelector('.atp-todo-keep-n').textContent=k.n;
+        div.querySelector('.atp-todo-keep-when').textContent=k.w||'';
+        function toggle(){keepState[k.id]=!keepState[k.id];saveKeep();drawKeep();draw()}
+        div.addEventListener('click',toggle);
+        div.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+        elKeepList.appendChild(div);
+      });
+      elKeepReset.style.display=done?'':'none';
+    }
+    elKeepReset.addEventListener('click',function(){
+      Object.keys(keepState).forEach(function(k){delete keepState[k]});
+      saveKeep();drawKeep();draw();
+    });
+
     function draw(){
       var done=0;body.forEach(function(x){x.done=!!state[x.id];if(x.done)done++});
-      elCount.textContent='已完成 '+done+' / '+TASKS.length;
-      elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';
+      if(filter==='keep'){var kd=0;KEEP.forEach(function(k){if(keepState[k.id])kd++});elCount.textContent='长期注意 已勾 '+kd+' / '+KEEP.length;elFill.style.width=(KEEP.length?Math.round(kd/KEEP.length*100):0)+'%';}
+      else{elCount.textContent='已完成 '+done+' / '+TASKS.length;elFill.style.width=(TASKS.length?Math.round(done/TASKS.length*100):0)+'%';}
+      var showKeep=(filter==='all'||filter==='keep');
+      elKeep.hidden=!showKeep;
       var vis=body.filter(match);
       elList.innerHTML='';
-      elEmpty.style.display=vis.length?'none':'block';
+      elEmpty.style.display=(!vis.length&&!showKeep)?'block':'none';
       if(!vis.length)return;
       if(filter==='all'){
         GROUPS.forEach(function(g){
@@ -7658,6 +7726,7 @@ window.__atpSignal=function(){
       if(fmtDate(n)!==todayStr){clearInterval(ticks);root.remove();window.__atpTodoMount&&window.__atpTodoMount()}
     },60000);
 
+    drawKeep();
     draw();
   };
 })();
