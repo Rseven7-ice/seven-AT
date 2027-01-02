@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2027-01-02T12:00:02+08:00",
+    "updated_at": "2027-01-02T15:00:02+08:00",
     "note": "疑似风险，不等于已确认掉购物车；最终需 Seller Central Buy Box 或 SP-API 核验。"
   },
   "alerts": [
